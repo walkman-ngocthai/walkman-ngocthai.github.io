@@ -2,9 +2,9 @@
 
 [**Mở trình phát**](https://walkman-ngocthai.github.io/) · [Mã nguồn trên GitHub](https://github.com/walkman-ngocthai/walkman-ngocthai.github.io)
 
-Walkman Player mô phỏng bảy máy cassette Sony trên trình duyệt. Bạn có thể nghe bài mẫu, mở nhạc từ thiết bị, thao tác trên thân máy và quan sát băng TDK MA-X46, kim VU hoặc màn hình VFD.
+Walkman Player mô phỏng tám máy cassette Sony trên trình duyệt. Bạn có thể nghe bài mẫu, mở nhạc từ thiết bị, thao tác trên thân máy và quan sát băng TDK MA-X46, kim VU hoặc màn hình VFD.
 
-**Cả bảy máy dùng chung một trình phát nhạc.** Khi bạn chuyển từ WM-DD sang WM-50 giữa bài, trang giữ nguyên bài hát, thời gian và danh sách phát. Phần thay đổi là thân máy, vị trí phím, góc nhìn băng và bộ âm thanh cơ khí. Máy mới luôn hiện mặt trước. Nếu máy có công tắc PAUSE đang gài, công tắc vẫn có thể chặn phát.
+**Cả tám máy dùng chung một trình phát nhạc.** Khi bạn chuyển từ WM-DD sang WM-50 giữa bài, trang giữ nguyên bài hát, thời gian và danh sách phát. Phần thay đổi là thân máy, vị trí phím, góc nhìn băng và bộ âm thanh cơ khí. Máy mới luôn hiện mặt trước. Nếu máy có công tắc PAUSE đang gài, công tắc vẫn có thể chặn phát.
 
 ## Mục lục
 
@@ -17,7 +17,7 @@ Walkman Player mô phỏng bảy máy cassette Sony trên trình duyệt. Bạn 
 6. [Phát, dừng và tua](#phat)
 7. [Băng cassette và chuyển động của hai cuộn](#bang)
 8. [Đồng hồ VU và màn hình VFD](#vu)
-9. [Từng tệp của bảy mẫu máy](#may)
+9. [Từng tệp của tám mẫu máy](#may)
 10. [Bộ đếm, PAUSE và đèn trên máy](#co)
 11. [Chỉnh sửa và phát hành](#sua)
 12. [Kiểm thử và xử lý lỗi](#thu)
@@ -29,9 +29,11 @@ Lần đầu mở trang, bạn sẽ thấy **WM-DD · Front**, đồng hồ **An
 
 | Bạn muốn | Thao tác |
 | --- | --- |
-| Chọn máy | Bấm tên máy trên thanh công cụ rồi chọn một trong bảy mẫu. Chọn lại đúng máy hiện tại chỉ đóng menu. |
+| Chọn máy | Bấm tên máy trên thanh công cụ rồi chọn một trong tám mẫu. Chọn lại đúng máy hiện tại chỉ đóng menu. |
 | Xem mặt còn lại | Chọn **Front / Back** hoặc bấm vùng trống trên thân máy. Trên màn hình nhỏ, dùng hai biểu tượng tương ứng. |
 | Phát hoặc dừng | Bấm PLAY hoặc STOP trên máy. Bấm cửa sổ băng để chuyển giữa phát và dừng. STOP giữ nguyên vị trí. Bấm PLAY lần nữa khi đang nghe không ngắt nhạc. Bấm STOP khi máy đã dừng không phát tiếng phím. |
+| Mở bảng phím | Ở mặt trước WM-3, nhấn mũi tên bên phải máy. Trên WM-D6C, nhấn mũi tên bên dưới máy. Nhấn lại để thu bảng mà vẫn nghe nhạc. |
+| Mở nắp băng | Trên WM-3 và WM-D6C, nhấn STOP khi băng đã dừng. Nhấn vào phần nắp ngoài cửa sổ để đóng lại. |
 | Tua | Bấm nhanh FF hoặc REW để tua liên tục 10×, bấm lại cùng phím để kết thúc. Nếu giữ từ 260 ms, thả tay để kết thúc. |
 | Đến một đoạn cụ thể | Kéo thanh tiến trình đến đoạn muốn nghe. Bạn có thể chọn vị trí ngay trước lần nhấn PLAY đầu tiên, kể cả trên Safari iPhone. |
 | Thêm bài | Chọn **Add music → Add files** cho một hoặc nhiều tệp, **Add folder** cho cả thư mục. Có thể thả tệp và thư mục vào nền trang. |
@@ -66,7 +68,7 @@ Mở [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Nhấn Ctrl+C trong Termi
 
 ```mermaid
 flowchart TD
-  A["index.html và theme.js"] --> B["Băng dùng chung và giao diện 7 máy"]
+  A["index.html và theme.js"] --> B["Băng dùng chung và giao diện 8 máy"]
   B --> C["Cơ cấu D3, D6C và giao diện VU"]
   C --> D["metadata.js và playlist.js"]
   D --> E["player.js"]
@@ -82,7 +84,7 @@ flowchart TD
 
 1. Trong phần đầu HTML, `theme.js` đặt màu nền theo hệ thống trước khi giao diện chính xuất hiện. Các tệp CSS thiết lập bố cục chung, kiểu riêng từng máy, đồng hồ và thanh công cụ.
 2. Cuối HTML, `cassette/artwork.js` khai báo chuỗi SVG. `cassette/cassette.js` tạo khuôn băng và các hàm dựng cuộn. Các tệp `view.js` cần những hàm này để lắp băng vào cửa sổ riêng.
-3. Các giao diện được nạp theo thứ tự DD, 20, F5, 100, 50, D3, D6C. **Thứ tự nạp khác thứ tự menu.** D6C sao chép một số chi tiết của D3 nên D3 phải được tạo trước. Các máy chưa chọn nằm trong phần nội dung của `<template>`.
+3. Các giao diện được nạp theo thứ tự DD, 20, F5, 100, 3, 50, D3, D6C. **Thứ tự nạp khác thứ tự menu.** D6C sao chép một số chi tiết của D3 nên D3 phải được tạo trước. Các máy chưa chọn nằm trong phần nội dung của `<template>`.
 4. `wm-d3/mechanism.js` tạo hai bộ điều khiển độc lập. Ba tệp `vu/controls.js`, `vu/analog.js`, `vu/vfd.js` dựng các phần tử mà mã đo tín hiệu sẽ tìm đến.
 5. `metadata.js`, `playlist.js` và `player.js` chuẩn bị bộ đọc thẻ, danh sách, phần tử âm thanh và sự kiện phím. `vu/meters.js` liên kết đồng hồ. `liquid-glass.js` cung cấp hiệu ứng cho `controls.js`.
 6. `controls.js` chọn máy đầu tiên, kết nối băng với sự kiện âm thanh, tạo menu và gắn hành động cho các nút. `demo.js` chạy cuối, gọi `installDemo()`, rồi `load(0, false)` để chuẩn bị bài mà chưa tự phát.
@@ -99,7 +101,7 @@ Các thẻ script là **script cổ điển** dùng chung phạm vi toàn trang.
 | [index.html](index.html) | Khung HTML, tiêu đề thẻ trình duyệt, thanh công cụ, vị trí chèn mẫu máy và đồng hồ, nhóm phím dùng chung, thông tin bài, thanh tiến trình, danh sách, bộ chọn tệp và thứ tự nạp tài nguyên. |
 | [theme.js](theme.js) | Đọc lựa chọn sáng/tối của hệ thống lúc mở trang. Việc đổi bằng nút và theo dõi thay đổi về sau nằm trong `controls.js`. |
 | [styles.css](styles.css) | Màu và kiểu chữ toàn trang, kích thước vùng máy, thông tin bài, tiến trình, danh sách và các quy tắc responsive. Đọc các khối `@media` quanh mốc 740 px khi sửa bố cục điện thoại. |
-| [edge-keys.css](edge-keys.css) | Hình và trạng thái nhấn của các phím cạnh máy dùng chung cho WM-50 và WM-100. Vị trí cụ thể còn phụ thuộc CSS của từng mẫu. |
+| [edge-keys.css](edge-keys.css) | Hình và trạng thái nhấn của các phím cạnh máy dùng chung cho WM-3, WM-50 và WM-100. Vị trí cụ thể còn phụ thuộc CSS của từng mẫu. |
 | [liquid-glass.css](liquid-glass.css) | Hình dạng, viền, lớp kính, bóng, màu chữ đang chọn, độ phồng, thanh trượt, bảng nổi và trạng thái sáng/tối của các điều khiển. |
 | [liquid-glass.js](liquid-glass.js) | `setupLensPicker()` xử lý chọn và kéo. `setupLiquidMotion()` điều khiển độ đàn hồi. `setupPanel()` tính vị trí, mở/đóng và chuyển tiêu điểm. Các hàm được sử dụng qua `LiquidGlass`. |
 | [controls.js](controls.js) | Điều phối giao diện. `models` ghép tên, thân, biểu tượng, âm phím, mặt có băng và hướng quay. `chooseView()` đổi mặt, `selectModel()` chọn hiệu ứng, `swapModel()` thay máy. Cũng nối nút cửa sổ băng, giao diện sáng/tối, menu và bộ chọn VU. |
@@ -260,7 +262,7 @@ Khi xóa bài đang chọn, trang chọn bài ở cùng vị trí mới hoặc b
 | `starting` | Lần khởi động đang đợi tiếng PLAY kết thúc. Lưu đoạn âm phím, thời điểm tính góc gần nhất và hàm dọn sự kiện. |
 | `wind` | Trạng thái tua gồm hướng, thời điểm bắt đầu, vị trí xuất phát, phím đang giữ và trạng thái phát trước khi tua. |
 | `context`, `reverseBuffer` | Ngữ cảnh Web Audio và dữ liệu âm thanh đảo chiều dành cho bài hiện tại. |
-| `keySounds` | Bộ âm phím đang được chọn từ `ddSounds` hoặc `wm20Sounds`. |
+| `keySounds` | Bộ âm phím đang được chọn từ `ddSounds` hoặc `wm20Sounds`, hoặc tạo riêng cho WM-3 trong `controls.js`. |
 
 ### PLAY và STOP
 
@@ -286,7 +288,7 @@ Mã thử đặt vị trí tối đa ba lần. Nếu sau 8 giây vẫn chưa xá
 
 Khi phát hết bài cuối, tua nhanh đến cuối bài hoặc tua ngược về đầu bài, `reachTapeEnd()` dừng chuyển động ngay và giữ các phím đang gài trong khoảng 2 giây. Sau đó `stopMusic()` nhả phím và phát tiếng STOP của máy đang hiển thị. Khi chỉ tua từ trạng thái dừng, phím tua được giữ và nhả, PLAY vẫn ở vị trí nghỉ. Tua đến ranh giới bài không tự chuyển bài.
 
-Nhấn STOP trong khoảng chờ sẽ nhả phím ngay và hủy hẹn giờ. Đổi bài, kéo thanh tiến trình hoặc tua theo hướng ngược lại cũng hủy lần Auto Stop đang chờ. Cửa sổ băng vẫn dùng để phát hoặc dừng. Phím PLAY và phím cách chỉ gọi `pressPlay()`. Trên D6C, Auto Stop không bật nắp. Nhấn STOP khi đã dừng mới mở nắp.
+Nhấn STOP trong khoảng chờ sẽ nhả phím ngay và hủy hẹn giờ. Đổi bài, kéo thanh tiến trình hoặc tua theo hướng ngược lại cũng hủy lần Auto Stop đang chờ. Cửa sổ băng vẫn dùng để phát hoặc dừng. Phím PLAY và phím cách chỉ gọi `pressPlay()`. Trên WM-3 và WM-D6C, Auto Stop không bật nắp. Nhấn STOP khi đã dừng mới mở nắp.
 
 ### Hai cách tua 10×
 
@@ -311,7 +313,7 @@ Các cột do `draw()` vẽ trên Canvas bằng tổ hợp sin và cos theo số
 | Tệp trong [cassette/](cassette/) | Vai trò |
 | --- | --- |
 | [tape.svg](cassette/tape.svg) | Hình nguồn của băng TDK MA-X46, phần cửa sổ, nhãn, vùng cắt và vị trí hai cuộn. Sửa tại đây khi đổi thiết kế băng chung. |
-| [reel.svg](cassette/reel.svg) | Các định nghĩa SVG dùng lại cho cuộn, chất liệu, trục và ổ đỡ. Thay đổi họa tiết quay ở đây có thể ảnh hưởng cả bảy máy. |
+| [reel.svg](cassette/reel.svg) | Các định nghĩa SVG dùng lại cho cuộn, chất liệu, trục và ổ đỡ. Thay đổi họa tiết quay ở đây có thể ảnh hưởng cả tám máy. |
 | [build.cjs](cassette/build.cjs) | Công cụ Node.js lấy nội dung `<defs>` của reel, ghép vào tape và đổi tham chiếu ngoài `reel.svg#...` thành tham chiếu nội bộ `#...`. |
 | [artwork.js](cassette/artwork.js) | Kết quả sinh tự động chứa chuỗi `cassetteMarkup`. Trang dùng chuỗi này để tạo SVG ngay cả khi mở tệp trực tiếp. Sửa tay sẽ bị ghi đè trong lần tạo kế tiếp. |
 | [cassette.css](cassette/cassette.css) | Quy tắc hiển thị dùng chung của băng. Kiểu riêng như kích thước cửa sổ, góc đặt và lớp kính nằm cùng mẫu máy. |
@@ -337,7 +339,7 @@ bán kính cuộn thu = √(r² + A × p)
 | Giữa bài | √((R² + r²) / 2) | √((R² + r²) / 2) |
 | Cuối bài | r | R |
 
-Cấu hình thường dùng r = 174, R = 268 theo hệ tọa độ SVG. Hai mẫu băng dọc dùng r = 217,5 và R = 308. Cả hai cuộn phải bằng nhau ở giữa bài. Đây là phép thử nhanh khi nghi ngờ hình băng bị lệch.
+Cấu hình thường dùng r = 174, R = 268 theo hệ tọa độ SVG. WM-50 và WM-100 dùng r = 217,5 và R = 308. Cả hai cuộn phải bằng nhau ở giữa bài. Đây là phép thử nhanh khi nghi ngờ hình băng bị lệch.
 
 `tapePose()` chuyển thời gian thành góc theo bán kính thay đổi. Cùng một vận tốc băng, cuộn nhỏ phải quay nhanh hơn cuộn lớn. `tapeSpeed = 560` là hằng số mô phỏng bằng đơn vị hình vẽ. `phaseL` và `phaseR` giữ góc quay thêm trong tiếng khởi động để nhạc vẫn bắt đầu đúng vị trí. WM-100 dùng `clockwise: true` để khớp hướng FWD.
 
@@ -365,13 +367,12 @@ Cấu hình thường dùng r = 174, R = 268 theo hệ tọa độ SVG. Hai mẫ
 ### Tín hiệu đi đâu?
 
 ```text
-Phần tử audio ───────┐
-                     ├─→ vuBus ─┬─→ đầu ra âm thanh
-Nguồn đảo khi REW ───┘          └─→ tách hai kênh → hai AnalyserNode
-                                                   ├─→ kim Analog
-                                                   ├─→ hai hàng VFD
-                                                   └─→ đèn D3 / D6C
+Nhạc hoặc nguồn đảo khi REW → vuBus → tách kênh trái và phải
+  Mỗi kênh → levelGain ┬→ ghép lại thành stereo → loa hoặc tai nghe
+                       └→ AnalyserNode → Analog, VFD, đèn D3 và D6C
 ```
+
+**Âm lượng WM-3.** Hai thanh LEFT và RIGHT điều chỉnh riêng từng kênh từ 0 đến 10. `syncStereoVolume()` chia giá trị cho 10 rồi thay đổi hệ số của `levelGain` với hằng số thời gian 8 ms. Hạ một bên sẽ giảm cả tiếng lẫn mức đo bên đó. Khi chuyển máy khác, cả hai kênh trở về hệ số 1.
 
 `startVU()` tạo đường âm thanh khi cần rồi dùng lại. Mỗi kênh có bộ đệm 4.096 mẫu. `renderVU()` ước tính số mẫu mới theo thời gian giữa hai khung hình và tần số lấy mẫu, chia thành nhóm tối đa 128 mẫu. Tiếng phím được phát bằng các đối tượng Audio riêng, ngoài đường đo nhạc.
 
@@ -381,19 +382,20 @@ Nguồn đảo khi REW ───┘          └─→ tách hai kênh → hai A
 - **Khi dừng.** Vòng cập nhật chạy thêm đến khi kim và các đỉnh sáng trở về nghỉ. Khi đổi kiểu hiển thị, `chooseMeter()` bật phần đang chọn và dùng ngay giá trị hiện tại, không cần khởi động lại âm thanh.
 
 <a id="may"></a>
-## 9. Từng tệp của bảy mẫu máy
+## 9. Từng tệp của tám mẫu máy
 
-Đọc bảng theo hàng để tìm mã của một máy. Mỗi liên kết dẫn đến **một tệp riêng**. Ảnh PNG giữ phần ngoại hình tĩnh. Tệp giao diện dựng các lớp tương tác và biểu tượng Front/Back. CSS đặt vị trí, tỷ lệ và trạng thái của từng phần.
+Đọc bảng theo hàng để tìm mã của một máy. Mỗi liên kết dẫn đến **một tệp riêng**. Ảnh PNG và SVG giữ phần ngoại hình tĩnh. Tệp giao diện dựng các lớp tương tác và biểu tượng Front/Back. CSS đặt vị trí, tỷ lệ và trạng thái của từng phần.
 
 | Máy | Mã dựng giao diện | Kiểu dáng và phím | Ảnh mặt trước | Ảnh mặt sau |
 | --- | --- | --- | --- | --- |
 | WM-DD | [view.js](wm-dd/view.js) dựng máy mặc định, cụm phím chéo, đèn pin và băng sau | [styles.css](wm-dd/styles.css) đặt nút, đèn, chuyển mặt dọc/ngang | [front.png](wm-dd/front.png) thân máy dọc | [back.png](wm-dd/back.png) vỏ quanh cửa sổ ngang |
 | WM-20 | [view.js](wm-20/view.js) ghép băng trước, tách hai lớp quay và đồng bộ hình phím hai mặt | [styles.css](wm-20/styles.css) căn vùng băng, phím, độ sáng 125% | [front.png](wm-20/front.png) nền mặt có băng | [back.png](wm-20/back.png) nền mặt đối diện |
 | WM-F5 | [view.js](wm-f5/view.js) gắn băng DD vào nhóm SVG `#f5Cassette` phía sau | [styles.css](wm-f5/styles.css) căn thân máy, kính, phím và cửa sổ riêng | [front.png](wm-f5/front.png) mặt điều khiển | [back.png](wm-f5/back.png) mặt cửa sổ băng |
+| WM-3 | [view.js](wm-3/view.js) đồng bộ STOP/EJECT, nắp và hai thanh âm lượng | [styles.css](wm-3/styles.css) đặt phím hai mặt, kính, bản lề và bảng trượt | [front.svg](wm-3/front.svg) mặt trước và dải bạc | [back.svg](wm-3/back.svg) rãnh phím và nắp pin |
 | WM-50 | [view.js](wm-50/view.js) đặt băng dọc, tách hai cuộn quay khỏi ổ đỡ và kính | [styles.css](wm-50/styles.css) căn lớp cuộn trong cửa sổ cong và phím bên | [front.png](wm-50/front.png) mặt có cửa sổ dọc | [back.png](wm-50/back.png) mặt lưng |
 | WM-100 | [view.js](wm-100/view.js) lắp băng dọc vào cửa sổ chéo, tạo biểu tượng máy | [styles.css](wm-100/styles.css) bố trí vùng băng, mặt máy và phím bên | [front.png](wm-100/front.png) mặt AUTO REVERSE | [back.png](wm-100/back.png) mặt lưng |
-| WM-D3 | [view.js](wm-d3/view.js) dựng bộ đếm, reset, PAUSE, dãy đèn và băng sau | [styles.css](wm-d3/styles.css) định vị phím chéo, số cuộn, công tắc và đèn | [front.png](wm-d3/front.png) mặt điều khiển Professional | [back.png](wm-d3/back.png) mặt khoang băng |
-| WM-D6C | [view.js](wm-d6c/view.js) ghép khoang băng, nắp, cạnh điều khiển và công tắc ba nấc | [styles.css](wm-d6c/styles.css) điều khiển lớp nắp, trạng thái đèn, góc nhìn cạnh | [front.png](wm-d6c/front.png) thân trước | [back.png](wm-d6c/back.png) đáy máy có bốn chân |
+| WM-D3 | [view.js](wm-d3/view.js) dựng bộ đếm, reset, PAUSE, dãy đèn và băng sau | [styles.css](wm-d3/styles.css) định vị phím chéo, số cuộn, công tắc và đèn | [front.svg](wm-d3/front.svg) mặt điều khiển Professional | [back.svg](wm-d3/back.svg) mặt khoang băng |
+| WM-D6C | [view.js](wm-d6c/view.js) ghép khoang băng, nắp, cạnh điều khiển và công tắc ba nấc | [styles.css](wm-d6c/styles.css) điều khiển lớp nắp, trạng thái đèn, góc nhìn cạnh | [front.svg](wm-d6c/front.svg) thân trước | [back.svg](wm-d6c/back.svg) đáy máy có bốn chân |
 
 ### Các tệp riêng ngoài bốn tệp cơ bản
 
@@ -406,14 +408,27 @@ Nguồn đảo khi REW ───┘          └─→ tách hai kênh → hai A
 | [wm-20/stop.wav](wm-20/stop.wav) | Tiếng STOP của nhóm WM-20. |
 | [wm-20/keys.png](wm-20/keys.png) | Ảnh cụm phím nhìn từ mặt trước WM-20. |
 | [wm-20/back-keys.png](wm-20/back-keys.png) | Ảnh cùng cụm phím nhìn từ phía sau, giúp biểu diễn thao tác ở đúng góc nhìn. |
+| [wm-3/side.svg](wm-3/side.svg) | Mặt cạnh gồm lưới MIC, rãnh phím và thang chia hai kênh. Các nút và thanh trượt nằm trên lớp này. |
+| [wm-3/bay.svg](wm-3/bay.svg) | Khoang máy và phần vỏ băng MA-X46 nhìn thấy khi mở nắp. |
+| [wm-3/cover-mask.svg](wm-3/cover-mask.svg) | Mặt nạ khoét cửa sổ trên nắp, cho thấy hai cuộn ngay cả khi nắp đóng. |
+| [wm-3/play.wav](wm-3/play.wav), [stop.wav](wm-3/stop.wav), [wind.wav](wm-3/wind.wav) | Ba tiếng phím riêng của WM-3 lần lượt dùng khi phát, dừng và tua hai hướng. |
 | [wm-d3/mechanism.js](wm-d3/mechanism.js) | Hàm `makeRecorder()` tạo hai bộ điều khiển PAUSE, đèn và bộ đếm cho D3 và D6C. Sửa tệp này cần thử cả hai máy. |
-| [wm-d6c/lid.png](wm-d6c/lid.png) | Hình nắp riêng để di chuyển độc lập với thân và băng khi mở. |
-| [wm-d6c/side.png](wm-d6c/side.png) | Hình cạnh điều khiển đặt dưới máy, gồm khu vực âm lượng và nền cụm phím. |
+| [wm-d6c/lid.svg](wm-d6c/lid.svg) | Hình nắp riêng để di chuyển độc lập với thân và băng khi mở. |
+| [wm-d6c/side.svg](wm-d6c/side.svg) | Hình cạnh điều khiển đặt dưới máy, gồm khu vực âm lượng và nền cụm phím. |
 
 **Phạm vi mô phỏng.** WM-F5 dùng OFF để dừng và FM là chi tiết ngoại hình. Các chữ REC, Dolby và AUTO REVERSE trên vỏ không kích hoạt thu âm, xử lý giảm nhiễu hoặc tự đảo mặt bài. Vạch HEADPHONE VOLUME trên WM-D6C cố định ở 8. Trang phát nhạc với âm lượng phần tử audio bằng 100%.
 
 <a id="co"></a>
 ## 10. Bộ đếm, PAUSE và đèn trên máy
+
+### Bảng phím trượt của WM-3 và WM-D6C
+
+Hai máy dùng chung nút `.side-toggle`. [controls.js](controls.js) đổi `aria-expanded` và thu bảng khi chuyển sang máy khác. [styles.css](styles.css) vẽ hai nét mũi tên bằng mặt nạ SVG. CSS từng máy xác định hướng trượt, vị trí phím và hành trình 460 ms. Khi bật giảm chuyển động, bảng đổi trạng thái ngay.
+
+- **WM-3** mở bảng bên phải. Phím đen nhô ở cạnh máy và STOP/EJECT trên bảng cùng kích hoạt `#stop`. Nhấn khi đang phát hoặc tua để dừng, nhấn tiếp để mở nắp sang trái trong im lặng. Bấm cửa sổ vẫn phát hoặc dừng nhạc.
+- **WM-D6C** mở bảng bên dưới. Trên màn hình rộng tối đa 740 px, thân máy dịch lên và cụm VU cùng thông tin bài dịch xuống để chừa chỗ cho bảng. Thu bảng sẽ trả các phần về vị trí cũ. Thao tác này giữ nguyên trạng thái phát và PAUSE.
+
+Cả hai dùng `createExposedCassette()` trong [cassette.js](cassette/cassette.js) để ghép cuộn quay với vỏ băng xanh. Chỉ lớp nắp di chuyển, nên mở nắp vẫn thấy đúng lượng băng tại vị trí đang nghe. WM-3 xoay băng 90° và giữ tỷ lệ SVG bằng `xMidYMid slice` để hai cuộn tròn đều.
 
 ### WM-D3 và WM-D6C
 
@@ -488,8 +503,10 @@ Trang công khai lấy mã từ nhánh `main` của kho liên kết ở đầu t
 - [ ] Mở phiên mới qua HTTP, kiểm tra WM-DD, Front, bài mẫu, Analog và −7 dB.
 - [ ] Trên Safari iPhone, tải lại trang và kéo bài mẫu đến 02:04 trước lần nhấn PLAY đầu tiên. Xác nhận tiếng nhạc đúng đoạn, thời gian tăng qua 02:05 và trạng thái chuyển từ Starting sang Playing. Thử thêm một lần bằng cửa sổ băng sau khi tải lại.
 - [ ] Nhấn PLAY rồi STOP ngay trong tiếng phím. Nhạc không được tự bật sau khi đã dừng.
-- [ ] Thử lần lượt DD → 20 → F5 → 50 → 100 → D3 → D6C. Đổi mặt, bấm cửa sổ và thử cả hai hướng tua trên mỗi máy.
+- [ ] Thử lần lượt DD → 20 → F5 → 3 → 50 → 100 → D3 → D6C. Đổi mặt, bấm cửa sổ và thử cả hai hướng tua trên mỗi máy.
 - [ ] Kiểm tra băng ở đầu, giữa và cuối bài. Ở giữa bài hai cuộn có bán kính bằng nhau. Quan sát cả kim khi băng đang quay, sau khi đổi máy và khi trở về từ thẻ khác.
+- [ ] Thử STOP/EJECT ở cạnh WM-3 và trên bảng. Kéo từng kênh âm lượng, đổi máy và kiểm tra lại âm thanh hai bên.
+- [ ] Mở và thu bảng WM-D6C trên điện thoại khi đang phát. Kiểm tra mũi tên không chạm VU và nhạc vẫn liên tục.
 - [ ] Thử công tắc PAUSE và reset trên D3, D6C. Thử STOP lần hai, cửa sổ, nắp và PEAK/OFF/BATT trên D6C.
 - [ ] Nhập nhiều tệp và thư mục con, thử bài có và thiếu thẻ. Kiểm tra demo được bỏ, danh sách sắp xếp đúng và bài đang nghe không phát lại khi kéo.
 - [ ] Thử Liquid Glass bằng bấm nhanh, bấm rồi kéo ngay, đổi hướng, lăn chuột và vuốt ngang trước lần bấm đầu. Kiểm tra vuốt dọc vẫn cuộn trang.

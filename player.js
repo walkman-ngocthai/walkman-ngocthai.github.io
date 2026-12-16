@@ -588,9 +588,9 @@ stopKey.addEventListener('pointerdown', (e) => {
 });
 stopKey.onclick = () => {
   if (!$('.stopCap').classList.contains('pressed') && !stopKey.matches(':active')) showStopPress();
-  // STOP/EJECT only releases a closed D6C lid when the transport is at rest.
-  if (d6c.active && !transportActive()) {
-    const door = $('#d6Door');
+  // Only the mounted model contributes a lid. Eject is silent.
+  const door = $('#d6Door, #wm3Door');
+  if (door && !transportActive()) {
     if (door.getAttribute('aria-expanded') === 'false') door.click();
     return;
   }

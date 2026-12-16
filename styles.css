@@ -688,3 +688,17 @@ main.changing-model > :is(.machine, section) {
     scale: 0.94;
   }
 }
+
+/* Shared disclosure arrow for the WM-3 and WM-D6C side panels. */
+.side-toggle::after {
+  content:""; display:block; height:clamp(30px,10cqw,42px); aspect-ratio:18/42; margin:auto;
+  background:var(--side-arrow,#333); opacity:.42;
+  --chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 42'%3E%3Cpath d='M3 2L15 21L3 40' stroke='black' stroke-width='1.8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
+  -webkit-mask:var(--chevron) center/contain no-repeat;
+  mask:var(--chevron) center/contain no-repeat;
+  transition:transform .36s var(--ease), opacity .15s;
+}
+.side-toggle[aria-expanded=true]::after {transform:scaleX(-1)}
+.side-toggle:is(:hover,:focus-visible)::after {opacity:.8}
+[data-theme="dark"] .side-toggle {--side-arrow:#b5b5b5}
+@media(prefers-reduced-motion:reduce) { .side-toggle::after {transition:none} }

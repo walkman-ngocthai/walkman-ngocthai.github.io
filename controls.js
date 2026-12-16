@@ -55,12 +55,20 @@ const models = [
   { name: 'WM-DD', body: new DocumentFragment(), icons: new DocumentFragment(), sounds: ddSounds },
   { name: 'WM-20', body: $('#otherModel').content, icons: $('#otherIcons').content, sounds: wm20Sounds, frontTape: true },
   { name: 'WM-F5', body: $('#f5Model').content, icons: $('#f5Icons').content, sounds: ddSounds },
+  { name: 'WM-3', body: $('#wm3Model').content, icons: $('#wm3Icons').content,
+    sounds: makeKeySounds({play:'wm-3/play.wav', stop:'wm-3/stop.wav', wind:'wm-3/wind.wav'}), frontTape:true },
   // Enlarged 1.25× hubs. Keep two half-full rolls inside the 542-unit spindle spacing.
   { name: 'WM-50', roll: verticalRoll, body: $('#wm50Model').content, icons: $('#wm50Icons').content, sounds: wm20Sounds, frontTape: true },
   { name: 'WM-100', roll: verticalRoll, body: $('#wm100Model').content, icons: $('#wm100Icons').content, sounds: wm20Sounds, frontTape: true, clockwise: true },
   { name: 'WM-D3', body: $('#d3Model').content, icons: $('#d3Icons').content, sounds: ddSounds },
   { name: 'WM-D6C', body: $('#d6cModel').content, icons: $('#d6cIcons').content, sounds: ddSounds, frontTape: true },
 ];
+for (const { body } of models) {
+  const toggle = body.querySelector('.side-toggle');
+  if (toggle) toggle.onclick = () => {
+    toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
+  };
+}
 let modelIndex = 0;
 bindTape();
 connectTape();
@@ -72,13 +80,16 @@ function swapModel(index) {
   const model = current.name;
   keySounds = current.sounds;
   if (wind?.suspended) releaseWind(false);
+  $('.side-toggle')?.setAttribute('aria-expanded', 'false');
   old.body.append($('.original'), $('.backcase'));
   deck.prepend(current.body);
+  syncStereoVolume();
   if (current.frontTape) deck.insertBefore(tapeKey, $('.transport'));
   else $('.backcase').append(tapeKey);
   bindTape();
   document.body.classList.toggle('wm20', model === 'WM-20');
   document.body.classList.toggle('wm100', model === 'WM-100');
+  document.body.classList.toggle('wm3', model === 'WM-3');
   document.body.classList.toggle('wm50', model === 'WM-50');
   document.body.classList.toggle('d3', model === 'WM-D3');
   document.body.classList.toggle('d6c', model === 'WM-D6C');
@@ -102,7 +113,7 @@ function swapModel(index) {
 
 // Warm the inactive artwork. The standalone HTML already embeds these images.
 if (document.currentScript?.src) {
-  for (const file of ['wm-20/front.png?v=render1', 'wm-20/back.png?v=rear1', 'wm-20/keys.png?v=render1', 'wm-20/back-keys.png?v=rear1', 'wm-f5/front.png', 'wm-f5/back.png']) {
+  for (const file of ['wm-3/side.svg?v=ticks', 'wm-3/front.svg?v=ddfinish', 'wm-3/back.svg?v=keys7', 'wm-20/front.png?v=render1', 'wm-20/back.png?v=rear1', 'wm-20/keys.png?v=render1', 'wm-20/back-keys.png?v=rear1', 'wm-f5/front.png', 'wm-f5/back.png']) {
     const image = new Image();
     image.decoding = 'async';
     image.src = file;
