@@ -1,0 +1,54 @@
+/* Sony Sports WM-F5 */
+body.f5 .machine { aspect-ratio: 562 / 710; }
+body.f5 .machine::before { inset: 5% 5% 1%; border-radius: 5%; }
+body.f5 .original, body.f5 .backcase {
+  background: url(front.png) center / contain no-repeat;
+  box-shadow: none;
+  border-radius: 0;
+  filter: none;
+}
+body.f5 .original::after, body.f5 .backcase::before { content: none; }
+body.f5 .backcase {
+  background-image: url(back.png);
+  aspect-ratio: 720 / 610;
+  width: min(128%, 47vw);
+  filter: drop-shadow(2px 10px 9px #25160036);
+}
+.f5-art {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  stroke: none;
+  stroke-width: 0;
+  pointer-events: none;
+}
+body.f5 .f5-art :is(.playCap,.stopCap,.rewCap,.ffCap) {
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 2px 1px #000a);
+  transition: transform .16s ease-out, filter .14s;
+}
+body.f5 .machine.running .playCap,
+body.f5 .machine:has(#play:active) .playCap,
+body.f5 .machine .stopCap.pressed,
+body.f5 .machine:has(#stop:active) .stopCap,
+body.f5 .machine:has(#ff:is(:active,[aria-pressed=true])) .ffCap,
+body.f5 .machine:has(#rew:is(:active,[aria-pressed=true])) .rewCap {
+  transform: scale(.95) translateY(1px);
+  filter: brightness(.74);
+  transition-duration: .07s;
+}
+body.f5 .machine .transport button { rotate: -41deg; background: transparent; }
+body.f5 #play { left: 51.6%; top: 38.87%; width: 17%; height: 12%; }
+body.f5 #stop { left: 73.84%; top: 36.2%; width: 22%; height: 8.7%; }
+body.f5 #ff, body.f5 #rew { width: 12.6%; height: 10%; }
+body.f5 #ff { left: 53.74%; top: 26.2%; }
+body.f5 #rew { left: 62.81%; top: 19.72%; }
+body.f5 .machine .led { left: 23.67%; top: 28.31%; width: 3.1%; }
+body.f5 .rear .machine #tapeKey { left: 17.1%; top: 32%; width: 63.6%; height: 21.6%; border-radius: 6% / 22%; }
+@media (max-width: 740px) {
+  body.f5 .machine { width: min(80vw, 40svh, 375px); }
+  body.f5 .rear .machine { width: min(89vw, 49svh, 460px); aspect-ratio: 720/610; }
+  body.f5 .backcase { width: 100%; }
+}
