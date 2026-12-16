@@ -1,0 +1,82 @@
+body.d3 main .machine {
+  width: min(50vw, 670px, 90vh);
+  aspect-ratio: 1080/710;
+  cursor: pointer;
+  pointer-events: auto;
+}
+body.d3 .machine:before { opacity:1; inset: 2% 1%; border-radius: 2%; }
+body.d3 main.rear > section { translate:none; }
+body.d3 .machine :is(.original,.backcase) {
+  width:100%; height:100%; inset:0; aspect-ratio:auto; translate:none;
+  filter:none; background:url(front.png?v=redrec) center/contain no-repeat;
+  box-shadow:none; border-radius:0;
+}
+body.d3 .machine .backcase { background-image:url(back.png); }
+body.d3 .backcase::before, body.d3 .original::after,body.d3 .led { display:none; }
+body.d3 .backcase > svg, body.d3 .d3Keys {
+  position:absolute; stroke:none; fill:none; stroke-width:1;
+  stroke-linejoin:miter; stroke-linecap:butt;
+  width:100%; height:100%; inset:0; pointer-events:none;
+}
+body.d3 .backcase > svg,body.d3 main.rear .machine #tapeKey {
+  left:22.3%; top:16.1%; width:66.4%; height:31.2%; border-radius:1% / 3%;
+}
+body.d3 .backcase > svg { overflow:hidden; filter:brightness(.87); }
+body.d3 .machine .transport :is(#play,#stop,#ff,#rew) {
+  rotate:47deg; width:13%; height:10%; background:none;
+}
+body.d3 .machine #play {left:59.5%;top:54.9%}
+body.d3 .machine #stop {left:61.5%;top:76%}
+body.d3 .machine .transport :is(#ff,#rew) {width:9.4%;height:9.6%}
+body.d3 .machine #ff {left:69.6%;top:54.4%}
+body.d3 .machine #rew {left:75.9%;top:64.7%}
+.d3Keys g[class] { transform-box:fill-box; transform-origin:center; transition:transform .12s,filter .12s; }
+body.d3 .machine:is(.running,.d3Held,:has(#play:active)) .playCap,
+body.d3 .machine .stopCap.pressed,
+body.d3 .machine:has(#ff[aria-pressed=true]) .ffCap,
+body.d3 .machine:has(#rew[aria-pressed=true]) .rewCap {
+  transform:scale(.97,.91);filter:brightness(.62);
+}
+body.d3 .original :is(#d3Reset,#d3Pause) {
+  rotate:none; translate:none; pointer-events:auto; border-radius:3px;
+  touch-action:none; background:none; transform:none;
+}
+body.d3 .rear .original :is(#d3Reset,#d3Pause) { pointer-events:none; }
+#d3Pause {left:59%;top:88.9%;width:21%;height:11%;cursor:grab;user-select:none;-webkit-user-select:none}
+#d3Pause i {
+  position:absolute; bottom:5%; height:39%; width:50%; right:11%; border-radius:2px;
+  background:linear-gradient(#fff3,transparent 40%,#0005),
+    repeating-linear-gradient(90deg,#07080b,#59595c 2px,#1c1d21 4px,#25262a 6px);
+  box-shadow:inset 0 0 0 .5px #0b0b0d,1px 1px 2px #0009;
+  transition:transform .2s cubic-bezier(.22,.84,.26,1.15);
+}
+#d3Pause[aria-pressed=true] i {transform:translateX(-56%)}
+#d3Pause.dragging {cursor:grabbing}
+#d3Pause.dragging i {transition:none;transform:translateX(var(--travel))}
+#d3Pause i {pointer-events:none}
+/* The left tab is fixed. The plunger is beside the units drum. */
+body.d3 .original::before, #d3Reset i {
+  content:""; position:absolute; pointer-events:none; border-radius:18%;
+  background:linear-gradient(#606166,#333538 42%,#111115 53%,#050609 82%,#38383c);
+  box-shadow:-1px 1px 2px black,inset 1px 0 1px #ffffff4a; transition:transform .12s;
+}
+body.d3 .original::before { left:71.91%; top:37.49%; width:1.88%; height:7.13% }
+#d3Reset { left:82.9%; top:35.3%; width:5.65%; height:11.25% }
+#d3Reset i { left:4.5%; top:25.95%; width:31.15%; height:48.83%;
+  background:linear-gradient(#55585c,#313336 77%,#111214 80%);
+  transition:transform .1s,box-shadow .1s,filter .1s }
+#d3Reset:active i,#d3Reset.resetting i {transform:translateY(10%) scaleY(.91); box-shadow:inset 0 1px 2px #000b; filter:brightness(.68)}
+body.d3 .original #d3Count {
+  inset:38.5% auto auto 75.8%; width:7.05%;height:4.8%;display:flex;
+  color:#eee; font:500 2.4cqw/3.16cqw 'Arial Narrow',monospace; overflow:hidden;
+}
+#d3Count span {width:33.333%;text-align:center; border-right:1px solid #000b;background:#343639}
+#d3Count b {display:block;will-change:transform;font-weight:inherit;height:100%;transform-origin:center}
+#d3Count::after {content:''; position:absolute;inset:0;background:linear-gradient(#000c,transparent 30%,#fff1 50%,transparent 68%,#000c)}
+body.d3 .original .d3Levels { inset:23.5% auto auto 65.2%;width:21.8%;height:1.65%;display:flex;justify-content:space-between; }
+.d3Levels i {width:11.8%;border-radius:15%;background:linear-gradient(#414146,#717074); box-shadow:0 0 0 .25cqw #09090b;transition:background .05s,box-shadow .085s}
+.d3Levels i.lit {background:#ff4761;box-shadow:0 0 .55cqw #ff003d,0 0 1.3cqw #ff1235aa,inset 0 0 .2cqw #fff9}
+@media(max-width:740px){body.d3 main .machine{width:min(95vw,61svh,550px)}}
+@media (min-width:741px) {
+  body.d3 main { --gap: clamp(36px,5vw,108px); padding-inline:3%; }
+}
