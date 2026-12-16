@@ -262,7 +262,7 @@ Khi xóa bài đang chọn, trang chọn bài ở cùng vị trí mới hoặc b
 | `starting` | Lần khởi động đang đợi tiếng PLAY kết thúc. Lưu đoạn âm phím, thời điểm tính góc gần nhất và hàm dọn sự kiện. |
 | `wind` | Trạng thái tua gồm hướng, thời điểm bắt đầu, vị trí xuất phát, phím đang giữ và trạng thái phát trước khi tua. |
 | `context`, `reverseBuffer` | Ngữ cảnh Web Audio và dữ liệu âm thanh đảo chiều dành cho bài hiện tại. |
-| `keySounds` | Bộ âm phím đang được chọn từ `ddSounds` hoặc `wm20Sounds`, hoặc tạo riêng cho WM-3 trong `controls.js`. |
+| `keySounds` | Bộ âm phím của máy đang hiện. WM-D6C lấy `play` từ `wm3Sounds`, giữ `stop` và `wind` từ `ddSounds`. |
 
 ### PLAY và STOP
 
@@ -401,9 +401,9 @@ Nhạc hoặc nguồn đảo khi REW → vuBus → tách kênh trái và phải
 
 | Tệp | Dùng ở đâu |
 | --- | --- |
-| [wm-dd/play.wav](wm-dd/play.wav) | Tiếng gài PLAY của WM-DD, WM-F5, WM-D3 và WM-D6C. |
-| [wm-dd/stop.wav](wm-dd/stop.wav) | Tiếng nhả STOP của cùng nhóm máy. Mở nắp D6C lúc đã dừng bỏ qua tiếng này. |
-| [wm-dd/wind.wav](wm-dd/wind.wav) | Tiếng nhấn FF và REW của nhóm DD. Đây là tiếng cơ khí lúc nhấn, tách biệt với âm thanh của bài khi tua. |
+| [wm-dd/play.wav](wm-dd/play.wav) | Tiếng gài PLAY của WM-DD, WM-F5 và WM-D3. |
+| [wm-dd/stop.wav](wm-dd/stop.wav) | Tiếng nhả STOP của WM-DD, WM-F5, WM-D3 và WM-D6C. Mở nắp D6C lúc đã dừng bỏ qua tiếng này. |
+| [wm-dd/wind.wav](wm-dd/wind.wav) | Tiếng nhấn FF và REW của WM-DD, WM-F5, WM-D3 và WM-D6C. Đây là tiếng cơ khí lúc nhấn, tách biệt với âm thanh của bài khi tua. |
 | [wm-20/play.wav](wm-20/play.wav) | Tiếng PLAY cho WM-20, WM-50 và WM-100. Trong `makeKeySounds()`, nếu thiếu âm tua riêng, `sounds.wind` dùng lại `sounds.play`. |
 | [wm-20/stop.wav](wm-20/stop.wav) | Tiếng STOP của nhóm WM-20. |
 | [wm-20/keys.png](wm-20/keys.png) | Ảnh cụm phím nhìn từ mặt trước WM-20. |
@@ -411,7 +411,7 @@ Nhạc hoặc nguồn đảo khi REW → vuBus → tách kênh trái và phải
 | [wm-3/side.svg](wm-3/side.svg) | Mặt cạnh gồm lưới MIC, rãnh phím và thang chia hai kênh. Các nút và thanh trượt nằm trên lớp này. |
 | [wm-3/bay.svg](wm-3/bay.svg) | Khoang máy và phần vỏ băng MA-X46 nhìn thấy khi mở nắp. |
 | [wm-3/cover-mask.svg](wm-3/cover-mask.svg) | Mặt nạ khoét cửa sổ trên nắp, cho thấy hai cuộn ngay cả khi nắp đóng. |
-| [wm-3/play.wav](wm-3/play.wav), [stop.wav](wm-3/stop.wav), [wind.wav](wm-3/wind.wav) | Ba tiếng phím riêng của WM-3 lần lượt dùng khi phát, dừng và tua hai hướng. |
+| [wm-3/play.wav](wm-3/play.wav), [stop.wav](wm-3/stop.wav), [wind.wav](wm-3/wind.wav) | WM-3 dùng ba tệp này khi phát, dừng và tua hai hướng. WM-D6C dùng chung tệp PLAY với WM-3. |
 | [wm-d3/mechanism.js](wm-d3/mechanism.js) | Hàm `makeRecorder()` tạo hai bộ điều khiển PAUSE, đèn và bộ đếm cho D3 và D6C. Sửa tệp này cần thử cả hai máy. |
 | [wm-d6c/lid.svg](wm-d6c/lid.svg) | Hình nắp riêng để di chuyển độc lập với thân và băng khi mở. |
 | [wm-d6c/side.svg](wm-d6c/side.svg) | Hình cạnh điều khiển đặt dưới máy, gồm khu vực âm lượng và nền cụm phím. |

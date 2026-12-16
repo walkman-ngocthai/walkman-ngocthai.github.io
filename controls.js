@@ -51,17 +51,18 @@ document.querySelectorAll('.views, .glass-action, .tools > button, #theme').forE
 const modelSwitch = $('#modelSwitch');
 document.querySelectorAll('.glass-action').forEach(LiquidGlass.button);
 const modelMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const wm3Sounds = makeKeySounds({play:'wm-3/play.wav', stop:'wm-3/stop.wav', wind:'wm-3/wind.wav'});
 const models = [
   { name: 'WM-DD', body: new DocumentFragment(), icons: new DocumentFragment(), sounds: ddSounds },
   { name: 'WM-20', body: $('#otherModel').content, icons: $('#otherIcons').content, sounds: wm20Sounds, frontTape: true },
   { name: 'WM-F5', body: $('#f5Model').content, icons: $('#f5Icons').content, sounds: ddSounds },
   { name: 'WM-3', body: $('#wm3Model').content, icons: $('#wm3Icons').content,
-    sounds: makeKeySounds({play:'wm-3/play.wav', stop:'wm-3/stop.wav', wind:'wm-3/wind.wav'}), frontTape:true },
+    sounds: wm3Sounds, frontTape:true },
   // Enlarged 1.25× hubs. Keep two half-full rolls inside the 542-unit spindle spacing.
   { name: 'WM-50', roll: verticalRoll, body: $('#wm50Model').content, icons: $('#wm50Icons').content, sounds: wm20Sounds, frontTape: true },
   { name: 'WM-100', roll: verticalRoll, body: $('#wm100Model').content, icons: $('#wm100Icons').content, sounds: wm20Sounds, frontTape: true, clockwise: true },
   { name: 'WM-D3', body: $('#d3Model').content, icons: $('#d3Icons').content, sounds: ddSounds },
-  { name: 'WM-D6C', body: $('#d6cModel').content, icons: $('#d6cIcons').content, sounds: ddSounds, frontTape: true },
+  { name: 'WM-D6C', body: $('#d6cModel').content, icons: $('#d6cIcons').content, sounds: { ...ddSounds, play: wm3Sounds.play }, frontTape: true },
 ];
 for (const { body } of models) {
   const toggle = body.querySelector('.side-toggle');
