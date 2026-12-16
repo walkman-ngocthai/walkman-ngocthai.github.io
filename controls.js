@@ -76,7 +76,6 @@ function swapModel(index) {
   reels = tapeParts();
   document.body.classList.toggle('wm20', model === 'WM-20');
   document.body.classList.toggle('f5', model === 'WM-F5');
-  document.title = 'Walkman ' + model;
   modelSwitch.querySelector('span').textContent = model;
   modelSwitch.setAttribute('aria-label', 'Choose model, ' + model);
   modelOptions.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
