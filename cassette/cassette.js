@@ -1,0 +1,176 @@
+// Only the active deck is in the document, keeping SVG references local.
+const tapeTemplate = document.createElement('template');
+tapeTemplate.innerHTML = cassetteMarkup;
+function createCassette() {
+  const tape = tapeTemplate.content.firstElementChild.cloneNode(true);
+  tape.setAttribute('data-cassette', '');
+  return tape;
+}
+const verticalScale = 1.25;
+const verticalRoll = {core: 174 * verticalScale, full: 308};
+const tapeSpeed = 560;
+// Only the active deck is mounted, so each model can use the shared transport IDs.
+function mountVerticalTape(art, selector) {
+  const cassette = tapeTemplate.content;
+  art.querySelector('defs').append(...Array.from(cassette.querySelector('defs').children)
+    .filter(el => ['film','nylon','chrome','tdkWheel','bearing'].includes(el.id))
+    .map(el => el.cloneNode(true)));
+  const tape = art.querySelector(selector);
+  for (const id of ['supply','takeup','wheelL','wheelR']) {
+    const node = cassette.querySelector('#' + id);
+    tape.append((id.startsWith('wheel') ? node.parentElement : node).cloneNode(true));
+  }
+  // Enlarge each reel about its spindle without moving either tape axis.
+  for (const wheel of tape.querySelectorAll('#wheelL, #wheelR')) {
+    const spindle = wheel.parentElement;
+    spindle.setAttribute('transform', spindle.getAttribute('transform') + ` scale(${verticalScale})`);
+  }
+}
+
+let reels, tapeFrame = 0, phaseL = 0, phaseR = 0;
+function bindTape() {
+  cancelHubMotion();
+  reels = {
+    layered: $('#wheelL').classList.contains('hub-layer'),
+    rotorL: $('#wheelL'), rotorR: $('#wheelR'),
+    supply: $('#supply'), takeup: $('#takeup')
+  };
+}
+// The drive is shared. A deck can put a hub on its own composited layer.
+function turnHub(hub, degrees) {
+  const angle = degrees % 360;
+  if (reels.layered) hub.style.transform = 'rotate(' + angle + 'deg)';
+  else hub.setAttribute('transform', 'rotate(' + angle + ')');
+}
+function resetTapePhase() {
+  cancelHubMotion();
+  phaseL = phaseR = 0;
+}
+// Keep the extra rotation from each mechanical start without seeking the song.
+function spinUp() {
+  const now = performance.now();
+  const elapsed = (now - starting.lastSpin) / 1000;
+  starting.lastSpin = now;
+  const p = audio.duration ? Math.min(1, audio.currentTime / audio.duration) : 0;
+  const { l, r } = reelRadii(p, models[modelIndex].roll);
+  const degrees = (tapeSpeed * elapsed * 180) / Math.PI;
+  phaseL = (phaseL + degrees / l) % 360;
+  phaseR = (phaseR + degrees / r) % 360;
+}
+function reelRadii(p, { core = 174, full = 268 } = {}) {
+  const area = full * full - core * core;
+  return { core, full, l: Math.sqrt(full * full - area * p), r: Math.sqrt(core * core + area * p) };
+}
+
+// A single WM-DD angle curve for playback, winding, startup and still frames.
+// Keep the angle unwrapped: a rotation through 360 must never run backwards.
+function tapePose(t, duration, model) {
+  const p = duration ? Math.min(1, Math.max(0, t / duration)) : 0;
+  const { core, full, l, r } = reelRadii(p, model.roll);
+  const travel = (2 * tapeSpeed * duration * p * 180) / Math.PI;
+  const direction = model.clockwise ? 1 : -1;
+  return {l, r,
+    a: 33 + direction * (phaseL + travel / (full + l)),
+    b: -8 + direction * (phaseR + travel / (core + r))
+  };
+}
+
+function cancelHubMotion() {
+  if (!reels?.motion) return;
+  for (const animation of reels.motion) animation.cancel();
+  reels.motion = null;
+}
+
+// Sample the same curve once for the browser's animation timeline. Neither
+// a delayed JS callback nor a quantized audio timestamp should step the hubs.
+function runHubMotion(frame, t, duration, model, rate) {
+  if (!reels.rotorL.animate || !duration || !rate) return false;
+  // Seeking and switching direction only move the playhead. Reuse the
+  // existing pair of effects until a different tape or starting phase.
+  if (!reels.effects || reels.duration !== duration ||
+      reels.phaseL !== phaseL || reels.phaseR !== phaseR) {
+    cancelHubMotion();
+    const count = Math.min(1200, Math.max(32, Math.ceil(14 * Math.sqrt(duration))));
+    const left = [], right = [];
+    for (let i = 0; i <= count; i++) {
+      const {a,b} = tapePose(i * duration / count, duration, model);
+      left.push('rotate(' + a + 'deg)');
+      right.push('rotate(' + b + 'deg)');
+    }
+    const options = { duration: duration * 1000, fill: 'both', easing: 'linear' };
+    reels.effects = [reels.rotorL.animate({transform:left},options),
+                     reels.rotorR.animate({transform:right},options)];
+    reels.duration = duration;
+    reels.phaseL = phaseL;
+    reels.phaseR = phaseR;
+  }
+  if (!reels.motion || reels.rate !== rate || reels.realign) {
+    reels.motion = reels.effects;
+    reels.realign = false;
+    reels.rate = rate;
+    for (const animation of reels.motion) {
+      animation.playbackRate = rate;
+      animation.startTime = frame - t * 1000 / rate;
+    }
+    reels.nextCheck = frame + 500;
+  } else if (frame >= reels.nextCheck) {
+    reels.nextCheck = frame + 500;
+    const drift = t * 1000 - reels.motion[0].currentTime;
+    if (Math.abs(drift) > 120 * Math.abs(rate)) {
+      for (const animation of reels.motion) {
+        animation.playbackRate = rate;
+        animation.startTime = frame - t * 1000 / rate;
+      }
+    } else if (Math.abs(drift) > 20 || reels.motion[0].playbackRate !== rate) {
+      const trim = Math.abs(drift) > 20 ? Math.max(-.02, Math.min(.02, drift / 2000)) : 0;
+      for (const animation of reels.motion) animation.updatePlaybackRate?.(rate + trim);
+    }
+  }
+  return true;
+}
+
+function showTape(frame) {
+  tapeFrame = 0;
+  const model = models[modelIndex];
+  const visible = stage.classList.contains('rear') !== Boolean(model.frontTape);
+  if (document.hidden || !visible) cancelHubMotion();
+  if (document.hidden || (!visible && !recorder.active)) return;
+  const running = !recorder.paused && (starting || wind || (!audio.paused && !audio.ended));
+  if (running) tapeFrame = requestAnimationFrame(showTape);
+  recorder.tick();
+  if (!visible) return;
+  const d = Number.isFinite(audio.duration) ? audio.duration : 0;
+  // Use the paint timestamp for manual wind. Sampling performance.now()
+  // after decoding audio would put the animation ahead of this frame.
+  const manual = wind && !wind.native;
+  const t = Math.max(0, Math.min(d, manual ? windPosition(wind, frame) : audio.currentTime));
+  if (starting) spinUp();
+  const {l,r,a,b} = tapePose(t,d,model);
+  // A quarter unit is below a display pixel. Only repaint visible changes.
+  const left = Math.round(l * 4) / 4, right = Math.round(r * 4) / 4;
+  if (left !== reels.left) reels.supply.setAttribute('r', reels.left = left);
+  if (right !== reels.right) reels.takeup.setAttribute('r', reels.right = right);
+  const rate = manual ? wind.direction * WIND_RATE : audio.playbackRate;
+  const ready = manual || (!audio.seeking && audio.readyState >= 3);
+  if (running && !starting && ready && runHubMotion(frame,t,d,model,rate)) return;
+  cancelHubMotion();
+  turnHub(reels.rotorL,a);
+  turnHub(reels.rotorR,b);
+}
+function refreshTape() {
+  if (!tapeFrame) tapeFrame = requestAnimationFrame(showTape);
+}
+function connectTape() {
+  for (const event of ['seeking', 'waiting', 'pause', 'emptied'])
+    audio.addEventListener(event, () => {
+      // Re-anchor on the next paint, without exposing the old static angle.
+      if (!wind || wind.native) reels.realign = true;
+      refreshTape();
+    });
+  for (const evt of ['play', 'seeked', 'playing', 'loadedmetadata', 'ended', 'ratechange'])
+    audio.addEventListener(evt, refreshTape);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) cancelHubMotion();
+    else refreshTape();
+  });
+}

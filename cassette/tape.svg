@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="none" aria-hidden="true" viewBox="245 181 918 340" preserveAspectRatio="none">
+  <defs>
+    <clipPath id="port">
+      <path
+        d="M263 181H1145Q1163 181 1163 200V428Q1163 521 1070 521H339Q245 521 245 428V200Q245 181 263 181Z"
+      />
+    </clipPath>
+    <clipPath id="slot"><path d="M240 239H1170V463H240Z" /></clipPath>
+    <linearGradient id="shell" x2=".15" y2="1">
+      <stop stop-color="#020611" />
+      <stop offset=".15" stop-color="#182339" />
+      <stop offset=".7" stop-color="#0b1426" />
+      <stop offset="1" stop-color="#111d33" />
+    </linearGradient>
+    <radialGradient id="film">
+      <stop stop-color="#161211" />
+      <stop offset=".68" stop-color="#211b1a" />
+      <stop offset=".95" stop-color="#342b28" />
+      <stop offset="1" stop-color="#130e0e" />
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1=".15" x2="1" y2=".47">
+      <stop stop-color="#fff" stop-opacity=".03" />
+      <stop offset=".16" stop-color="#fff" stop-opacity=".22" />
+      <stop offset=".32" stop-color="#fff" stop-opacity=".05" />
+      <stop offset=".63" stop-color="#000" stop-opacity=".09" />
+      <stop offset=".96" stop-color="#fff" stop-opacity=".14" />
+      <stop offset="1" stop-color="#07060c" stop-opacity=".3" />
+    </linearGradient>
+    <linearGradient id="lip" x2="0" y2="1">
+      <stop stop-color="#000" stop-opacity=".84" />
+      <stop offset=".11" stop-color="#000" stop-opacity="0" />
+      <stop offset=".88" stop-color="#000" stop-opacity="0" />
+      <stop offset="1" stop-color="#000" stop-opacity=".6" />
+    </linearGradient>
+    <pattern id="knurl" width="4" height="5" patternUnits="userSpaceOnUse">
+      <path d="M0 1h4" stroke="#bbb" stroke-opacity=".22" />
+    </pattern>
+  </defs>
+  <g clip-path="url(#port)">
+    <rect x="240" y="180" width="930" height="350" fill="url(#shell)" />
+    <rect x="240" y="181" width="930" height="49" fill="url(#knurl)" opacity=".27" />
+    <rect x="1051" y="184" width="76" height="46" fill="#656973" />
+    <rect x="1051" y="184" width="76" height="46" fill="url(#knurl)" />
+    <text
+      x="1089"
+      y="225"
+      text-anchor="middle"
+      fill="#131d2f"
+      font-family="Arial"
+      font-size="46"
+    >
+      A
+    </text>
+    <g clip-path="url(#slot)">
+      <rect x="240" y="233" width="930" height="235" fill="#837f7a" />
+      <circle id="supply" cx="428" cy="351" r="268" fill="url(#film)" />
+      <circle id="takeup" cx="970" cy="351" r="174" fill="url(#film)" />
+      <g transform="translate(428 351)">
+        <g id="wheelL"><use href="reel.svg#tdkWheel" /></g>
+        <use href="reel.svg#bearing" />
+      </g>
+      <g transform="translate(970 351)">
+        <g id="wheelR"><use href="reel.svg#tdkWheel" /></g>
+        <use href="reel.svg#bearing" />
+      </g>
+      <path
+        d="M617 246v210m33 0V246m33 0v210m33 0V246m33 0v210m33 0V246"
+        stroke="#fff"
+        stroke-opacity=".38"
+        stroke-width="3"
+      />
+      <path
+        d="M615 246v210m33 0V246m33 0v210m33 0V246m33 0v210m33 0V246"
+        stroke="#282321"
+        stroke-opacity=".48"
+        stroke-width="2"
+      />
+      <rect x="240" y="238" width="930" height="226" fill="url(#lip)" />
+      <path d="M247 248h914M247 455h914" stroke="#eee" stroke-opacity=".39" stroke-width="2" />
+    </g>
+    <g fill="#e3dfd6" font-family="Arial" font-weight="bold">
+      <path
+        d="M334 473H1074M334 514H1074"
+        stroke="#e5dfd6"
+        stroke-width="5"
+        stroke-linecap="butt"
+      />
+      <path
+        d="M370 480l15 26h-30zM354 487h32l-16 20z"
+        fill="none"
+        stroke="#e3dfd6"
+        stroke-width="2"
+      />
+      <text
+        x="391"
+        y="506"
+        font-size="34"
+        font-family="Georgia"
+        textLength="105"
+        lengthAdjust="spacingAndGlyphs"
+      >
+        TDK
+      </text>
+      <rect x="525" y="484" width="53" height="18" />
+      <text x="593" y="504" font-size="27" textLength="305" lengthAdjust="spacingAndGlyphs">
+        Metal Position TYPE Ⅳ
+      </text>
+      <text x="915" y="506" font-size="34" textLength="143" lengthAdjust="spacingAndGlyphs">
+        MA-X46
+      </text>
+    </g>
+    <rect x="240" y="180" width="930" height="350" fill="url(#glass)" />
+    <rect x="240" y="180" width="930" height="345" fill="url(#lip)" opacity=".63" />
+  </g>
+</svg>
