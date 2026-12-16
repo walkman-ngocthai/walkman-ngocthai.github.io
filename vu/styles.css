@@ -1,0 +1,147 @@
+.meters {
+  display: flex;
+  gap: 10px;
+  margin-top: 23px;
+}
+
+/* Analog VU meters */
+.dial {
+  position: relative;
+  flex: 1;
+  aspect-ratio: 1640/959;
+  border-radius: 6% / 10%;
+  overflow: hidden;
+  background: #241d19 url(meter.png?v=vu1) center/100% 100% no-repeat;
+  box-shadow:
+    0 2px 3px #19120c35,
+    0 0 0 1px #100b07;
+}
+.dial svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  stroke: none;
+}
+@media (max-width: 740px) {
+  .meters {
+    margin-top: 15px;
+    gap: 8px;
+  }
+}
+@media (max-height: 720px) and (min-width: 741px) {
+  .meters {
+    margin-top: 17px;
+  }
+}
+.meter-bay {
+  margin-top: 14px;
+}
+.meter-bay .meters {
+  margin: 0;
+}
+.meter-bay [hidden] {
+  display: none;
+}
+#vfd {
+  position: relative;
+  aspect-ratio: 608/174;
+  border-radius: 10px;
+  background: linear-gradient(
+    177deg,
+    #434348 0%,
+    #151519 4%,
+    #08080c 11%,
+    #08080d 74%,
+    #0a090e 95%,
+    #18181d
+  );
+  box-shadow:
+    0 0 0 1px #08090c,
+    inset 0 1px 2px #adaeb33b,
+    inset 0 -2px 3px #000,
+    0 2px 4px #0003;
+  overflow: hidden;
+}
+#vfd:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    111deg,
+    #c7cde00b 0%,
+    transparent 35%,
+    transparent 64%,
+    #a0aac207 90%,
+    transparent
+  );
+  pointer-events: none;
+}
+#vfd svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  stroke: none;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 500;
+}
+#vfd .cyan {
+  fill: #b3f6e9;
+  filter: drop-shadow(0 0 2.4px #78f7e779);
+}
+#vfd .orange {
+  fill: #ff702d;
+  filter: drop-shadow(0 0 2.2px #ff4b0a8c);
+}
+#vfd .marks {
+  font-size: 19px;
+  letter-spacing: 0.1px;
+}
+#vfd .segment {
+  opacity: 0.048;
+  transition: opacity 65ms linear;
+}
+#vfd .segment.lit {
+  opacity: 1;
+  transition: opacity 12ms linear;
+}
+#vfd .segment.ember {
+  opacity: 0.62;
+  transition: opacity 22ms linear;
+}
+#vfd .symbols {
+  stroke: #acf6e7;
+  stroke-width: 2.6;
+  stroke-linejoin: miter;
+  fill: none;
+  filter: drop-shadow(0 0 2.3px #84f4df86);
+}
+#vfd .segments {
+  filter: drop-shadow(0 0 2px #78ffec50);
+}
+#vfd .segments.warm {
+  filter: drop-shadow(0 0 2px #ff55008c);
+}
+#vfd .symbols path {
+  display: none;
+}
+#vfd[data-state='play'] .play,
+#vfd[data-state='stop'] .stop,
+#vfd[data-state='pause'] .pause,
+#vfd[data-state='ff'] .ff,
+#vfd[data-state='rew'] .rew {
+  display: inline;
+}
+@media (max-width: 740px) {
+  .meter-bay {
+    margin-top: 10px;
+  }
+  .meter-line p {
+    font-size: 14px;
+  }
+}
+@media (max-width: 740px) {
+  section > .meter-bay {
+    margin: 0;
+  }
+}
