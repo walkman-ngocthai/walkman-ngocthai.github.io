@@ -8,6 +8,67 @@ let songs = [],
   index = -1,
   url = '',
   pending = false;
+// WebKit can show the requested time while decoding from zero if we seek
+// before the first play. Preview the selection without touching the decoder.
+let queuedSeek = null, playbackStarted = false;
+function tapeTime() {
+  return queuedSeek?.time ?? audio.currentTime;
+}
+function clearQueuedSeek() {
+  if (!queuedSeek) return;
+  clearTimeout(queuedSeek.timer);
+  queuedSeek.restore?.();
+  queuedSeek = null;
+}
+function prepareFirstSeek() {
+  const request = queuedSeek;
+  if (!request || request.restore) return;
+  // Silence music only. The mechanical PLAY sound has its own audio element.
+  if (vuBus) {
+    const gain = vuBus.gain;
+    const previous = gain.value;
+    gain.value = 0;
+    request.restore = () => { gain.value = previous; };
+  } else {
+    const previous = audio.muted;
+    audio.muted = true;
+    request.restore = () => { audio.muted = previous; };
+  }
+  request.timer = setTimeout(() => {
+    if (request !== queuedSeek) return;
+    audio.pause();
+    clearQueuedSeek();
+    if (recorder.active) recorder.setPlay(false);
+    label('Unable to seek. Try again.');
+    syncMechanism();
+    update();
+  }, 8000);
+}
+function applyFirstSeek() {
+  const request = queuedSeek;
+  if (!request?.restore || audio.paused || audio.seeking || audio.readyState < 2) return;
+  const delta = audio.currentTime - request.time;
+  if (request.sent && delta >= -0.05 && delta < 1) {
+    clearQueuedSeek();
+    playbackStarted = true;
+    if (!wind) label('Playing');
+    update();
+    refreshTape();
+    return;
+  }
+  if (request.attempts >= 3) return;
+  request.attempts++;
+  request.sent = true;
+  try { audio.currentTime = request.time; } catch { /* Retry on the next media event. */ }
+}
+audio.addEventListener('seeked', applyFirstSeek);
+audio.addEventListener('timeupdate', applyFirstSeek);
+audio.addEventListener('pause', () => {
+  if (!audio.paused || !queuedSeek?.restore) return;
+  const time = queuedSeek.time;
+  clearQueuedSeek();
+  queuedSeek = {time, attempts: 0};
+});
 const pad = (n) => String(n).padStart(2, '0'),
   clock = (t) => pad(Math.floor(t / 60)) + ':' + pad(Math.floor(t % 60));
 function draw() {
@@ -20,7 +81,7 @@ function draw() {
   if (canvas.height !== height) canvas.height = height;
   ctx.setTransform(d, 0, 0, d, 0, 0);
   ctx.clearRect(0, 0, w, h);
-  const pos = (w * audio.currentTime) / (audio.duration || 1);
+  const pos = (w * tapeTime()) / (audio.duration || 1);
   for (let i = 0; i < w / 5; i++) {
     const height =
       h *
@@ -47,7 +108,7 @@ function draw() {
 new ResizeObserver(draw).observe(canvas);
 function update() {
   recorder.tick();
-  let t = audio.currentTime || 0,
+  let t = tapeTime() || 0,
     d = Number.isFinite(audio.duration) ? audio.duration : 0;
   if (seek.disabled !== !d) seek.disabled = !d;
   if (seek.max !== String(d)) seek.max = d;
@@ -110,6 +171,8 @@ function render() {
   });
 }
 function load(i, start) {
+  clearQueuedSeek();
+  playbackStarted = false;
   clearAutoStop();
   d3.trackChanged();
   d6c.trackChanged();
@@ -141,15 +204,21 @@ function play() {
   if (recorder.paused) { label('Paused'); return; }
   startVU();
   let current = url;
+  prepareFirstSeek();
   audio.play().catch((e) => {
-    if (url === current && e.name !== 'AbortError')
-      label('Unable to play this file. Try another track.');
+    if (url !== current || e.name === 'AbortError') return;
+    clearQueuedSeek();
+    label('Unable to play this file. Try another track.');
   });
 }
 audio.onplaying = () => {
-  if (!wind && !audio.paused) label('Playing');
+  if (audio.paused) return;
+  if (queuedSeek) return applyFirstSeek();
+  playbackStarted = true;
+  if (!wind) label('Playing');
 };
 audio.onerror = () => {
+  clearQueuedSeek();
   clearAutoStop();
   if (recorder.active) recorder.setPlay(false);
   cancelStart();
@@ -167,6 +236,7 @@ function clearAutoStop() {
   autoStop = null;
 }
 function reachTapeEnd() {
+  clearQueuedSeek();
   if (autoStop) return;
   const button = wind?.button;
   const playing = wind ? wind.playing : true;
@@ -616,9 +686,10 @@ function beginWind(button, direction) {
     direction,
     playing,
     native: playing && direction > 0,
-    from: audio.currentTime,
+    from: tapeTime(),
     start: performance.now(),
   });
+  clearQueuedSeek();
   button.ariaPressed = 'true';
   machine.classList.add('winding');
   if (recorder.paused) {
@@ -692,7 +763,11 @@ seek.oninput = () => {
     syncMechanism();
   }
   releaseWind();
-  audio.currentTime = target;
+  clearQueuedSeek();
+  if (!playbackStarted && audio.paused && target < audio.duration) {
+    if (target !== audio.currentTime) queuedSeek = { time: target, attempts: 0 };
+  } else audio.currentTime = target;
+  refreshTape();
   update();
 };
 
