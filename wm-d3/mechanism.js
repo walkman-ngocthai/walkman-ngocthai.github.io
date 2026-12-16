@@ -75,7 +75,7 @@ function makeRecorder(templateId) {
     if (!Number.isFinite(d) || !d) return 0;
     const t = Math.min(d, Math.max(0, wind && !wind.native ? windPosition(wind) : audio.currentTime));
     const {core,r} = reelRadii(t/d);
-    return 560*t/(Math.PI*(core+r));
+    return tapeSpeed*t/(Math.PI*(core+r));
   }
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const position = n => 'translateY(' + (-100*n) + '%)';
