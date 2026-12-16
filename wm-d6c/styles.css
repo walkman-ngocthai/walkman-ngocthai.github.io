@@ -8,36 +8,58 @@ body.d6c .machine:before { opacity:1; inset: 6% 3% 12%; border-radius: 2%; }
 body.d6c main.rear > section { translate:none; }
 body.d6c .machine :is(.original,.backcase) {
   width:100%; height:100%; inset:0; aspect-ratio:auto; translate:none;
-  filter:none; background:url(front.png?v=navy1) center/contain no-repeat;
+  filter:none; background:none;
   box-shadow:none; border-radius:0;
 }
-body.d6c .machine .backcase { background-image:url(back.png); }
-body.d6c .backcase::before, body.d6c .led { display:none; }
-/* TDK MA-X46 is Type IV. Swap the two printed indicator windows from
-   front.png (1080 × 640) without moving the labels or the Dolby selector. */
-body.d6c .original::before, body.d6c .original::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: inherit;
-  border: 0;
-  box-shadow: none;
-  pointer-events: none;
+body.d6c .backcase::before,body.d6c .original::after,body.d6c .led { display:none; }
+.d6Front,.d6Back,.d6Front::after,.d6Back::after,.d6Side::before,.d6Lid::after {
+  position:absolute; inset:0; pointer-events:none;
 }
-body.d6c .original::before {
-  clip-path: inset(23.75% 3.3333% 74.0625% 94.4444%);
-  transform: translateY(-10.625%);
+.d6Front::after,.d6Back::after,.d6Side::before,.d6Lid::after {
+  content:""; background:center / 100% 100% no-repeat;
 }
-body.d6c .original::after {
-  clip-path: inset(13.125% 3.3333% 84.6875% 94.4444%);
-  transform: translateY(10.625%);
+.d6Front::after {background-image:url(front.svg)}
+.d6Back::after {background-image:url(back.svg)}
+.d6Lid::after {background-image:url(lid.svg)}
+.d6Side::before {background-image:url(side.svg); z-index:1}
+.d6Front .d3-paint {inset:1.4% 2.4% 17.7% 2%;width:auto;height:auto}
+.d6Back .d3-paint {inset:10% 4.2% 8.1% 3.8%;width:auto;height:auto}
+.d6Side .d3-paint {inset:7% 30.5% 21% .7%;width:auto;height:auto}
+/* Each rotated patch covers a half-width and half-height, with a small
+   overlap to prevent gaps caused by fractional CSS pixels. */
+.d6Front .d3-paint .paper {width:25.2%;height:100.2%}
+.d6Back .d3-paint .paper {width:25.2%;height:100%;top:50%;left:12.5%;transform:none;scale:none;background-size:400% 240%;background-position:10% 24%}
+.d6Back .d3-paint .paper:nth-child(2) {left:37.5%;scale:-1 1}
+.d6Back .d3-paint .paper:nth-child(3) {left:62.5%}
+.d6Back .d3-paint .paper:nth-child(4) {left:87.5%;scale:-1 1}
+.d6Lid .d3-paint .paper {width:25.4%;height:99.6%}
+.d6Side .d3-paint .paper {width:17.8%;height:142.6%;top:50%;left:12.5%;scale:none}
+.d6Side .d3-paint .paper:nth-child(2) {left:37.5%;scale:-1 1}
+.d6Side .d3-paint .paper:nth-child(3) {left:62.5%}
+.d6Side .d3-paint .paper:nth-child(4) {left:87.5%;scale:-1 1}
+.d6Lid .d3-paint {
+  inset:1.55% 18.8% 31.1% 2.05%;width:auto;height:auto;
+  clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,
+    30% 22%,30% 69%,93% 69%,93% 22%,30% 22%);
 }
 body.d6c .original :is(#d3Reset,#d3Pause,#d6Door) {
   rotate:none; translate:none; pointer-events:auto; border-radius:3px;
   touch-action:none; background:none; transform:none;
 }
 body.d6c .rear .original :is(#d3Reset,#d3Pause,#d6Door) { pointer-events:none; }
-@media(max-width:740px){body.d6c main .machine{width:min(95vw,61svh,550px)}}
+@media(max-width:740px){
+  body.d6c main {--deck-width:min(95vw,61svh,550px)}
+  body.d6c main .machine {width:var(--deck-width)}
+  body.d6c main:not(.rear) {gap:52px}
+  /* Split the panel's 209-unit travel between the deck and the meters. */
+  body.d6c main:not(.rear) > section {transition:translate var(--slide)}
+  body.d6c main:not(.rear):has(.side-toggle[aria-expanded=false]) > section {
+    translate:0 calc(var(--deck-width) * -104.5 / 1080);
+  }
+  body.d6c main:not(.rear) .machine:has(.side-toggle[aria-expanded=false]) {
+    translate:0 calc(var(--deck-width) * 104.5 / 1080);
+  }
+}
 @media (min-width:741px) {
   body.d6c main { --gap: clamp(36px,5vw,108px); padding-inline:3%; }
 }
@@ -52,7 +74,7 @@ body.d6c .machine .original {height:59.259cqw;overflow:visible}
 body.d6c .rear .original {visibility:hidden}
 body.d6c main:not(.rear) .machine #tapeKey {top:14.69%;height:24.74%;z-index:2}
 body.d6c .original > svg {overflow:hidden;filter:brightness(.81)}
-.d6Lid {position:absolute;inset:0;background:url(lid.png) center/contain no-repeat;transform-origin:50% 1%;transition:transform .42s var(--ease)}
+.d6Lid {position:absolute;inset:0;transform-origin:50% 1%;transition:transform .42s var(--ease)}
 .d6open .d6Lid {transform:scaleY(.055);clip-path:inset(0 19% 31% 2%)}
 #d6Door {left:2%;top:1%;width:79.3%;height:68.3%}
 body.d6c .original #d3Count {
@@ -91,10 +113,10 @@ body.d6c .d3Levels i {box-shadow:0 0 0 .25cqw #09090b}
 .d6Side {
   position:absolute;left:1.944%;top:92.5%;width:95.74%;height:27.1875%;
   border-radius:.8cqw;pointer-events:auto;cursor:default;
-  background:#202023 url(side.png?v=vol8) center/100% 100% no-repeat;
+  background:none;
   box-shadow:inset 0 0 .3cqw #000,0 .8cqw 1.2cqw #0003,0 2cqw 3cqw #0002;
 }
-body.d6c .d6Side #d3Pause {left:90.8%;top:0;width:8.2%;height:39%;cursor:pointer}
+body.d6c .d6Side #d3Pause {z-index:2;left:90.8%;top:0;width:8.2%;height:39%;cursor:pointer}
 body.d6c .d6Side #d3Pause i {display:none}
 body.d6c .machine .transport :is(#play,#stop,#ff,#rew) {rotate:none;translate:none;border-radius:2px;background:none}
 body.d6c .original > span[class$=Cap] {
@@ -120,7 +142,7 @@ body.d6c .machine:has(#ff[aria-pressed=true]) .ffCap,
 body.d6c .machine:has(#rew[aria-pressed=true]) .rewCap {translate:0 -60%;filter:brightness(.72)}
 @media(prefers-reduced-motion:reduce){.d6Lid{transition:none}}
 body.d6c .rear .machine:before {inset:7% 3% 5%}
-body.d6c .machine .backcase > span {
+body.d6c .machine .backcase > span:not(.d6Back) {
   position:absolute;top:1.6%;width:4%;height:4%;border-radius:.2cqw;
   background:repeating-linear-gradient(90deg,#18181a,#4c4c50 .2cqw,#18181a .4cqw);
   box-shadow:inset 0 .13cqw #777;transition:transform .12s;
@@ -131,3 +153,34 @@ body.d6c .machine .backcase .ffCap {left:91%}
 body.d6c .machine:is(.running,.d3Held) .backcase .playCap,
 body.d6c .machine:has(#ff[aria-pressed=true]) .backcase .ffCap,
 body.d6c .machine:has(#rew[aria-pressed=true]) .backcase .rewCap {translate:none;transform:translateY(65%)}
+
+/* The front ends at y=557 and the extended panel ends at y=766. */
+body.d6c main {--slide:.46s cubic-bezier(.22,.75,.22,1)}
+body.d6c main:not(.rear) .machine {
+  transition:translate var(--slide);
+}
+body.d6c .machine .side-toggle {
+  top:87%; left:50%; width:80px; height:42px; padding:0;
+  display:grid; place-items:center; rotate:none; translate:-50% 0;
+  pointer-events:auto; background:none; border:0; transition:translate var(--slide);
+}
+body.d6c .side-toggle::after {rotate:90deg}
+body.d6c .machine .side-toggle[aria-expanded=true] {translate:-50% 19.35cqw}
+@media(min-width:741px) {
+  body.d6c main:not(.rear) .machine:has(.side-toggle[aria-expanded=false]) {translate:0 10%}
+}
+body.d6c .d6Side {
+  z-index:-1;
+  transition:translate var(--slide),opacity .24s ease,visibility 0s;
+}
+body.d6c .side-toggle[aria-expanded=false] + .d6Side {
+  translate:0 -100%; opacity:0; visibility:hidden; transition-delay:0s,0s,.46s;
+}
+body.d6c main:not(.rear) .machine:has(.side-toggle[aria-expanded=false]) .transport,
+body.d6c .side-toggle[aria-expanded=false] + .d6Side #d3Pause {
+  visibility:hidden; pointer-events:none;
+}
+body.d6c main.rear .side-toggle {display:none}
+@media(prefers-reduced-motion:reduce) {
+  body.d6c main:not(.rear) > section,body.d6c main:not(.rear) .machine,body.d6c .machine .side-toggle,body.d6c .d6Side {transition:none}
+}
