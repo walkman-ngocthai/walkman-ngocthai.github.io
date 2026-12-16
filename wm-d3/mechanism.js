@@ -72,7 +72,7 @@ function makeRecorder(templateId) {
   function turns() {
     const d = audio.duration;
     if (!Number.isFinite(d) || !d) return 0;
-    const t = Math.min(d, Math.max(0, wind && !wind.native ? windPosition(wind) : audio.currentTime));
+    const t = Math.min(d, Math.max(0, wind && !wind.native ? windPosition(wind) : tapeTime()));
     const {core,r} = reelRadii(t/d);
     return tapeSpeed*t/(Math.PI*(core+r));
   }
