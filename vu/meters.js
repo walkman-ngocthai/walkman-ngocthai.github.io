@@ -29,7 +29,7 @@ function startVU() {
       vuBus = bus;
     }
     if (!vuFrame) {
-      vuTime = context.currentTime;
+      vuTime = document.timeline.currentTime ?? performance.now();
       vuFrame = requestAnimationFrame(renderVU);
     }
   } catch (err) {
@@ -122,9 +122,10 @@ function moveCoil(m, input, seconds) {
     m.speed = 0;
   }
 }
-function renderVU() {
-  const time = context.currentTime,
-    dt = Math.max(0, time - vuTime);
+// The audio device advances in blocks. Integrate the needle over actual
+// display intervals so it moves on every frame, even between audio blocks.
+function renderVU(time) {
+  const dt = Math.max(0, (time - vuTime) / 1000);
   vuTime = time;
   const live = !audio.paused || Boolean(wind?.source);
   let moving = false;
@@ -151,9 +152,11 @@ function renderVU() {
       moveCoil(m, 0, Math.max(dt, 0.001));
       if (m.level < 0.0001 && Math.abs(m.speed) < 0.01) m.level = m.speed = 0;
     }
-    m.needle.setAttribute('transform', 'rotate(' + deflection(m.level).toFixed(3) + ' 801 1010)');
+    if (!analog.hidden) m.needle.style.transform = 'rotate(' + deflection(m.level).toFixed(3) + 'deg)';
+    if (!display.hidden) paintBars(m);
     if (m.level || m.speed || m.held || m.envelope) moving = true;
   }
+  recorder.level(live ? Math.max(channels[0].envelope, channels[1].envelope) * vuFactor : 0);
   vuFrame = live || moving ? requestAnimationFrame(renderVU) : 0;
 }
 
@@ -205,7 +208,7 @@ function driveBars(m, peak, dt, live) {
   else m.held = Math.max(m.envelope, m.held * Math.exp(-dt * (live ? 2.8 : 10)));
   if (m.envelope < 0.0001) m.envelope = 0;
   if (m.held < 0.0001) m.held = 0;
-  if (!display.hidden) paintBars(m);
+
 }
 function chooseMeter(mode) {
   const digital = mode === 'vfd';
@@ -214,6 +217,7 @@ function chooseMeter(mode) {
   $('#digitalMode').setAttribute('aria-pressed', String(digital));
   $('#analogMode').setAttribute('aria-pressed', String(!digital));
   if (digital) channels.forEach(paintBars);
+  else channels.forEach(m => m.needle.style.transform = `rotate(${deflection(m.level)}deg)`);
 }
 bindDisplay();
 chooseMeter('analog');

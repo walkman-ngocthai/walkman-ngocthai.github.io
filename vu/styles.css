@@ -145,3 +145,21 @@
     margin: 0;
   }
 }
+
+.needle-window {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(7.32% 17.2%,90.85% 17.2%,90.85% 84.57%,55.61% 84.57%,
+    54% 83%,52.3% 81.6%,50.6% 80.8%,49% 80.5%,47.4% 80.7%,45.7% 81.5%,
+    44.1% 82.9%,42.5% 84.57%,7.32% 84.57%);
+}
+.dial .needle {
+  position: absolute;
+  left: 47.86585%;
+  top: 29.50991%;
+  width: 1.95122%;
+  height: 75.80813%;
+  transform-origin: 50% 100%;
+  transform: rotate(-38deg);
+  will-change: transform;
+}
