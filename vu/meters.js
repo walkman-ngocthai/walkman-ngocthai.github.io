@@ -5,6 +5,14 @@ const channels = [...document.querySelectorAll('.dial')].map((dial) => ({
   level: 0,
   speed: 0,
 }));
+// WM-3's stereo faders return to unity on other decks.
+function syncStereoVolume() {
+  const faders = document.querySelectorAll('.wm3-side input');
+  channels.forEach((channel,i) => {
+    if (channel.levelGain) channel.levelGain.gain.setTargetAtTime(
+      faders[i] ? faders[i].valueAsNumber / 10 : 1, context.currentTime, .008);
+  });
+}
 function startVU() {
   // A file URL can be silenced when routed into a cross-origin Web Audio graph.
   if (location.protocol === 'file:' && audio.src.startsWith('file:')) return;
@@ -15,15 +23,20 @@ function startVU() {
       const bus = context.createGain();
       bus.channelCount = 2;
       bus.channelCountMode = 'explicit';
-      bus.connect(context.destination);
+      const output = context.createChannelMerger(2);
+      output.connect(context.destination);
       const splitter = context.createChannelSplitter(2);
       bus.connect(splitter);
       channels.forEach((m, i) => {
         m.analyser = context.createAnalyser();
         m.analyser.fftSize = 4096;
         m.samples = new Float32Array(m.analyser.fftSize);
-        splitter.connect(m.analyser, i);
+        m.levelGain = context.createGain();
+        splitter.connect(m.levelGain, i);
+        m.levelGain.connect(m.analyser);
+        m.levelGain.connect(output, 0, i);
       });
+      syncStereoVolume();
       vuSource = context.createMediaElementSource(audio);
       vuSource.connect(bus);
       vuBus = bus;
