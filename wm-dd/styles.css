@@ -437,7 +437,7 @@ html[data-theme='dark'] .rear #play {
   }
 }
 
-/* Keep the diagonal reflection below the DD's top cassette rail (y=239). */
-.backcase > svg > g > rect[fill="url(#glass)"] {
+/* Keep the diagonal reflection below the shared MA-X46 top rail (y=239). */
+:is(.backcase, #f5Cassette) > svg > g > rect[fill="url(#glass)"] {
   clip-path: inset(59px 0 0) fill-box;
 }
