@@ -51,7 +51,7 @@ function spinUp() {
   const now = performance.now();
   const elapsed = (now - starting.lastSpin) / 1000;
   starting.lastSpin = now;
-  const p = audio.duration ? Math.min(1, audio.currentTime / audio.duration) : 0;
+  const p = audio.duration ? Math.min(1, tapeTime() / audio.duration) : 0;
   const { l, r } = reelRadii(p, models[modelIndex].roll);
   const degrees = (tapeSpeed * elapsed * 180) / Math.PI;
   phaseL = (phaseL + degrees / l) % 360;
@@ -143,7 +143,7 @@ function showTape(frame) {
   // Use the paint timestamp for manual wind. Sampling performance.now()
   // after decoding audio would put the animation ahead of this frame.
   const manual = wind && !wind.native;
-  const t = Math.max(0, Math.min(d, manual ? windPosition(wind, frame) : audio.currentTime));
+  const t = Math.max(0, Math.min(d, manual ? windPosition(wind, frame) : tapeTime()));
   if (starting) spinUp();
   const {l,r,a,b} = tapePose(t,d,model);
   // A quarter unit is below a display pixel. Only repaint visible changes.
