@@ -33,7 +33,7 @@ Lần đầu mở trang, bạn sẽ thấy **WM-DD · Front**, đồng hồ **An
 | Xem mặt còn lại | Chọn **Front / Back** hoặc bấm vùng trống trên thân máy. Trên màn hình nhỏ, dùng hai biểu tượng tương ứng. |
 | Phát hoặc dừng | Bấm PLAY hoặc STOP trên máy. Bấm cửa sổ băng để chuyển giữa phát và dừng. STOP giữ nguyên vị trí. Bấm PLAY lần nữa khi đang nghe không ngắt nhạc. Bấm STOP khi máy đã dừng không phát tiếng phím. |
 | Tua | Bấm nhanh FF hoặc REW để tua liên tục 10×, bấm lại cùng phím để kết thúc. Nếu giữ từ 260 ms, thả tay để kết thúc. |
-| Đến một đoạn cụ thể | Bấm hoặc kéo thanh tiến trình giữa hai mốc thời gian. |
+| Đến một đoạn cụ thể | Kéo thanh tiến trình đến đoạn muốn nghe. Bạn có thể chọn vị trí ngay trước lần nhấn PLAY đầu tiên, kể cả trên Safari iPhone. |
 | Thêm bài | Chọn **Add music → Add files** cho một hoặc nhiều tệp, **Add folder** cho cả thư mục. Có thể thả tệp và thư mục vào nền trang. |
 | Quản lý bài | Mở nút danh sách cạnh VU. Bấm tên để phát, dấu × để bỏ bài khỏi phiên nghe, kéo tay nắm sáu chấm để sắp xếp. |
 | Chỉnh đồng hồ | Mở **VU**, chọn **Analog** hoặc **VFD**. Bấm chấm trên thanh độ nhạy để trở về −7 dB. |
@@ -269,6 +269,19 @@ Khi xóa bài đang chọn, trang chọn bài ở cùng vị trí mới hoặc b
 - Chọn bài trực tiếp trong danh sách hoặc chuyển tự động ở cuối bài đi qua `load(i, true)`. Đường này gọi `play()` trực tiếp vì người dùng không bấm phím cơ.
 - Nhạc và đoạn WAV đều có `volume = 1`. Âm lượng nghe thực tế còn phụ thuộc bản ghi và âm lượng thiết bị. Các WAV đã xử lý sẵn theo mức FX 100% của phiên bản có thanh điều chỉnh. Đổi độ nhạy VU không đổi âm lượng.
 
+### Chọn vị trí trước lần phát đầu tiên
+
+Trên Safari iPhone, bạn có thể mở trang, chờ thời lượng bài hiện ra, kéo thanh tiến trình đến **02:04** rồi nhấn PLAY. Bạn sẽ nghe tiếng phím, sau đó nghe nhạc từ đoạn vừa chọn. Nếu kéo nhiều lần trước khi phát, lần chọn cuối cùng có hiệu lực.
+
+Một số phiên bản WebKit có thể hiển thị đúng thời gian đã chọn nhưng vẫn giải mã nhạc từ giây đầu nếu trang đặt `audio.currentTime` trước khi phát. Trình phát xử lý lần đầu của mỗi bài theo các bước sau.
+
+1. **Xem trước vị trí.** Khi bài chưa phát, [player.js](player.js) lưu mốc chọn trong `queuedSeek`. Hàm `tapeTime()` trả về mốc này cho thanh tiến trình, [hai cuộn băng](cassette/cassette.js) và [bộ đếm D3/D6C](wm-d3/mechanism.js). Việc kéo thanh chưa buộc trình duyệt giải mã bài.
+2. **Khởi động trong im lặng.** Khi PLAY bắt đầu phát bài có mốc chờ, `prepareFirstSeek()` tạm đưa hệ số khuếch đại của `vuBus` về 0, hoặc dùng `audio.muted` nếu chưa có đường âm thanh Web Audio. Tiếng phím vẫn phát riêng.
+3. **Tua và xác nhận.** Các sự kiện `playing`, `seeked` và `timeupdate` gọi `applyFirstSeek()`. Khi có dữ liệu và trình duyệt đã kết thúc thao tác tua, mã kiểm tra thời gian thực của bài. Mốc được chấp nhận từ 0,05 giây trước đến dưới 1 giây sau vị trí yêu cầu để tính cả thời gian nhạc đã chạy trong lúc chờ sự kiện.
+4. **Mở tiếng.** `clearQueuedSeek()` khôi phục mức âm thanh trước đó, xóa hẹn giờ và bỏ mốc chờ. Đồng hồ và cuộn băng tiếp tục theo `audio.currentTime`. Đổi bài cũng xóa mốc cũ để bài mới không bắt đầu nhầm đoạn.
+
+Mã thử đặt vị trí tối đa ba lần. Nếu sau 8 giây vẫn chưa xác nhận được, máy dừng và hiện **Unable to seek. Try again.** Hãy chọn lại vị trí rồi nhấn PLAY. Khi bài đã phát thành công, những lần kéo tiếp theo cập nhật trực tiếp thời gian phát.
+
 ### Auto Stop
 
 Khi phát hết bài cuối, tua nhanh đến cuối bài hoặc tua ngược về đầu bài, `reachTapeEnd()` dừng chuyển động ngay và giữ các phím đang gài trong khoảng 2 giây. Sau đó `stopMusic()` nhả phím và phát tiếng STOP của máy đang hiển thị. Khi chỉ tua từ trạng thái dừng, phím tua được giữ và nhả, PLAY vẫn ở vị trí nghỉ. Tua đến ranh giới bài không tự chuyển bài.
@@ -473,6 +486,7 @@ Trang công khai lấy mã từ nhánh `main` của kho liên kết ở đầu t
 ### Danh sách kiểm tra sau khi sửa
 
 - [ ] Mở phiên mới qua HTTP, kiểm tra WM-DD, Front, bài mẫu, Analog và −7 dB.
+- [ ] Trên Safari iPhone, tải lại trang và kéo bài mẫu đến 02:04 trước lần nhấn PLAY đầu tiên. Xác nhận tiếng nhạc đúng đoạn, thời gian tăng qua 02:05 và trạng thái chuyển từ Starting sang Playing. Thử thêm một lần bằng cửa sổ băng sau khi tải lại.
 - [ ] Nhấn PLAY rồi STOP ngay trong tiếng phím. Nhạc không được tự bật sau khi đã dừng.
 - [ ] Thử lần lượt DD → 20 → F5 → 50 → 100 → D3 → D6C. Đổi mặt, bấm cửa sổ và thử cả hai hướng tua trên mỗi máy.
 - [ ] Kiểm tra băng ở đầu, giữa và cuối bài. Ở giữa bài hai cuộn có bán kính bằng nhau. Quan sát cả kim khi băng đang quay, sau khi đổi máy và khi trở về từ thẻ khác.
