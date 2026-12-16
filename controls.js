@@ -168,11 +168,11 @@ function selectModel(index) {
 };
 const tapeKey = $('#tapeKey');
 tapeKey.onclick = () => {
-  if (recorder.playing || starting || wind || !audio.paused) stopMusic();
-  else toggle();
+  if (transportActive()) stopMusic();
+  else pressPlay();
 };
 function tapeAction() {
-  const action = recorder.playing || starting || wind || !audio.paused ? 'Stop' : 'Play';
+  const action = transportActive() ? 'Stop' : 'Play';
   tapeKey.setAttribute('aria-label', action + ' via cassette window');
 }
 for (const evt of ['play', 'pause', 'ended', 'emptied']) audio.addEventListener(evt, tapeAction);
