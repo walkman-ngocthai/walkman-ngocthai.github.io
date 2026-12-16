@@ -20,9 +20,7 @@
       <svg viewBox="0 0 32 28" aria-hidden="true"><rect x="1" y="5" width="30" height="17" rx="2"/><path d="M5 9h.4M5 18h.4M27 9h.4M27 18h.4M10 17h6"/></svg>
     </template>`;
   const front = document.querySelector('#d6cModel').content.querySelector('.original');
-  const tape = document.querySelector('.backcase > svg').cloneNode(true);
-  tape.removeAttribute('style');
-  tape.setAttribute('viewBox','245 181 918 340');
+  const tape = createCassette();
   tape.querySelector('#port path').setAttribute('d','M240 180H1170V530H240Z');
   // Let the single navy cassette shell show through behind the moving insert.
   // Keep the inner window shadow and the textured A label.
