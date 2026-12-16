@@ -110,6 +110,7 @@ function render() {
   });
 }
 function load(i, start) {
+  clearAutoStop();
   d3.trackChanged();
   d6c.trackChanged();
   cancelStart();
@@ -135,6 +136,7 @@ function load(i, start) {
   if (start) play();
 }
 function play() {
+  if (autoStop) return;
   if (recorder.active && !wind) recorder.setPlay(true);
   if (recorder.paused) { label('Paused'); return; }
   startVU();
@@ -148,16 +150,42 @@ audio.onplaying = () => {
   if (!wind && !audio.paused) label('Playing');
 };
 audio.onerror = () => {
+  clearAutoStop();
   if (recorder.active) recorder.setPlay(false);
   cancelStart();
   releaseWind(false);
   if (index >= 0) label('Unable to read this file. Try another track.');
 };
-audio.onended = () => {
-  if (recorder.active) recorder.setPlay(false);
+// Keep the transport latched while the tape is stationary at its limit.
+// Leave wind null so pointer release and delayed reverse decoding cannot restart it.
+let autoStop = null;
+function clearAutoStop() {
+  if (!autoStop) return;
+  clearTimeout(autoStop.timer);
+  if (autoStop.button) autoStop.button.ariaPressed = 'false';
+  machine.classList.remove('winding');
+  autoStop = null;
+}
+function reachTapeEnd() {
+  if (autoStop) return;
+  const button = wind?.button;
+  const playing = wind ? wind.playing : true;
   releaseWind(false);
-  if (index < songs.length - 1) load(index + 1, true);
-  else label('End of track');
+  audio.pause();
+  if (button) {
+    button.ariaPressed = 'true';
+    machine.classList.add('winding');
+  }
+  autoStop = { button, playing, timer: setTimeout(stopMusic, 2000) };
+  label(audio.currentTime === 0 ? 'Start of tape' : 'End of tape');
+  syncMechanism();
+  update();
+}
+audio.onended = () => {
+  if (autoStop || !audio.ended || index < 0) return;
+  // A normal playlist transition is continuous. Winding always stops at the edge.
+  if (!wind && index < songs.length - 1) load(index + 1, true);
+  else reachTapeEnd();
 };
 audio.ontimeupdate = audio.onloadedmetadata = audio.onemptied = update;
 
@@ -448,22 +476,21 @@ function startWithClick() {
   label('Starting');
   syncMechanism();
 }
-function toggle() {
-  if (recorder.active && !wind && recorder.playing) return clickSound('play');
-  if (starting) return stopMusic();
+function transportActive() {
+  return Boolean(autoStop || starting || wind || !audio.paused || (recorder.active && recorder.playing));
+}
+function pressPlay() {
+  if (!wind && transportActive()) return;
   if (index < 0) return choose(true);
   if (wind) {
     releaseWind(false);
     audio.pause();
   }
-  if (audio.paused) startWithClick();
-  else {
-    clickSound('stop');
-    audio.pause();
-    label('Paused');
-  }
+  startWithClick();
 }
 function stopMusic() {
+  if (!transportActive()) return;
+  clearAutoStop();
   if (recorder.active) recorder.setPlay(false);
   cancelStart();
   clickSound('stop');
@@ -474,7 +501,7 @@ function stopMusic() {
   syncMechanism();
   update();
 }
-$('#play').onclick = toggle;
+$('#play').onclick = pressPlay;
 const stopKey = $('#stop');
 const stopTimers = new WeakMap();
 function showStopPress() {
@@ -492,7 +519,7 @@ stopKey.addEventListener('pointerdown', (e) => {
 stopKey.onclick = () => {
   if (!$('.stopCap').classList.contains('pressed') && !stopKey.matches(':active')) showStopPress();
   // STOP/EJECT only releases a closed D6C lid when the transport is at rest.
-  if (d6c.active && !d6c.playing && !wind && !starting && audio.paused) {
+  if (d6c.active && !transportActive()) {
     const door = $('#d6Door');
     if (door.getAttribute('aria-expanded') === 'false') door.click();
     return;
@@ -544,6 +571,10 @@ function moveTape(w) {
 function releaseWind(resume = true) {
   const w = wind;
   if (!w) return;
+  if (resume && !w.suspended && !audio.error && Number.isFinite(audio.duration)) {
+    const t = w.native ? audio.currentTime : windPosition(w);
+    if (w.direction > 0 ? t >= audio.duration : t <= 0) return reachTapeEnd();
+  }
   wind = null;
   machine.classList.remove('winding');
   clearInterval(w.timer);
@@ -563,6 +594,11 @@ function releaseWind(resume = true) {
   syncMechanism();
 }
 function beginWind(button, direction) {
+  if (autoStop) {
+    if (direction > 0 ? audio.currentTime >= audio.duration : audio.currentTime <= 0) return;
+    clearAutoStop();
+    if (recorder.active) recorder.setPlay(false);
+  }
   clickSound('wind');
   if (starting) {
     cancelStart();
@@ -611,7 +647,7 @@ function runWind(w) {
     audio.pause();
     if (w.playing && w.direction < 0) reverseSound(w);
     w.timer = setInterval(() => {
-      if (wind === w && moveTape(w)) releaseWind();
+      if (wind === w && moveTape(w)) reachTapeEnd();
     }, 35);
   }
 }
@@ -648,8 +684,15 @@ audio.addEventListener('volumechange', () => {
   if (wind?.gain) wind.gain.gain.value = audio.muted ? 0 : audio.volume;
 });
 seek.oninput = () => {
+  const target = +seek.value;
+  if (autoStop) {
+    clearAutoStop();
+    if (recorder.active) recorder.setPlay(false);
+    label('Stopped');
+    syncMechanism();
+  }
   releaseWind();
-  audio.currentTime = +seek.value;
+  audio.currentTime = target;
   update();
 };
 
@@ -668,18 +711,21 @@ function updatePlaylistPanel(open) {
 document.onkeydown = (e) => {
   if (!importOpen() && e.code === 'Space' && e.target.tagName !== 'BUTTON') {
     e.preventDefault();
-    if (!e.repeat) toggle();
+    if (!e.repeat) pressPlay();
   }
 };
 const machine = $('.machine');
 function syncMechanism() {
   refreshTape();
   tapeAction();
-  if (starting || ((wind ? wind.playing : !audio.paused) && !audio.ended && !audio.error)) {
+  if (autoStop?.playing || starting || ((wind ? wind.playing : !audio.paused) && !audio.ended && !audio.error)) {
     machine.classList.add('running');
   } else if (machine.classList.contains('running')) {
     machine.classList.remove('running');
   }
 }
 for (const event of ['play', 'playing', 'pause', 'ended', 'error', 'emptied'])
-  audio.addEventListener(event, syncMechanism);
+  audio.addEventListener(event, () => {
+    // Browsers emit pause just before ended. Avoid releasing PLAY for one frame.
+    if (event !== 'pause' || !audio.ended) syncMechanism();
+  });

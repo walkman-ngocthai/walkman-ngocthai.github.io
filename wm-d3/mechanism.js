@@ -30,8 +30,7 @@ function makeRecorder(templateId) {
     update();
   }
   function select(active) {
-    $('#play').setAttribute('aria-label',active ? 'Play' : 'Play or pause');
-    setPlay(active && Boolean(starting || (wind ? wind.playing : !audio.paused)));
+    setPlay(active && Boolean(autoStop?.playing || starting || (wind ? wind.playing : !audio.paused)));
     if (!active) {
       $('#play').removeAttribute('aria-pressed');
       if (wind?.suspended) releaseWind(false);

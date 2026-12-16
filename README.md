@@ -31,7 +31,7 @@ Lần đầu mở trang, bạn sẽ thấy **WM-DD · Front**, đồng hồ **An
 | --- | --- |
 | Chọn máy | Bấm tên máy trên thanh công cụ rồi chọn một trong bảy mẫu. Chọn lại đúng máy hiện tại chỉ đóng menu. |
 | Xem mặt còn lại | Chọn **Front / Back** hoặc bấm vùng trống trên thân máy. Trên màn hình nhỏ, dùng hai biểu tượng tương ứng. |
-| Phát hoặc dừng | Bấm PLAY hoặc STOP trên máy. Bấm cửa sổ băng để chuyển giữa phát và dừng. STOP giữ nguyên vị trí. |
+| Phát hoặc dừng | Bấm PLAY hoặc STOP trên máy. Bấm cửa sổ băng để chuyển giữa phát và dừng. STOP giữ nguyên vị trí. Bấm PLAY lần nữa khi đang nghe không ngắt nhạc. Bấm STOP khi máy đã dừng không phát tiếng phím. |
 | Tua | Bấm nhanh FF hoặc REW để tua liên tục 10×, bấm lại cùng phím để kết thúc. Nếu giữ từ 260 ms, thả tay để kết thúc. |
 | Đến một đoạn cụ thể | Bấm hoặc kéo thanh tiến trình giữa hai mốc thời gian. |
 | Thêm bài | Chọn **Add music → Add files** cho một hoặc nhiều tệp, **Add folder** cho cả thư mục. Có thể thả tệp và thư mục vào nền trang. |
@@ -248,7 +248,7 @@ Tên bài ưu tiên thẻ tiêu đề, sau đó dùng tên tệp bỏ phần m�
 
 Giả sử danh sách là A, B, C và đang nghe B tại 01:20. Kéo C lên đầu tạo thứ tự C, A, B. `moveTrack()` nhớ đối tượng B, đổi mảng bằng `splice()`, tìm lại chỉ số của B và di chuyển dòng HTML đã có. Chỉ số B đổi từ 1 sang 2 nhưng nguồn âm thanh vẫn giữ nguyên, nên bài tiếp tục từ 01:20.
 
-Khi xóa bài đang chọn, trang chọn bài ở cùng vị trí mới hoặc bài cuối nếu vừa xóa dòng cuối. Xóa hết sẽ gỡ nguồn âm thanh. Khi một bài kết thúc tự nhiên, trang tự phát bài kế tiếp nếu còn, nếu hết danh sách sẽ hiện **End of track**.
+Khi xóa bài đang chọn, trang chọn bài ở cùng vị trí mới hoặc bài cuối nếu vừa xóa dòng cuối. Xóa hết sẽ gỡ nguồn âm thanh. Khi một bài kết thúc tự nhiên, trang tự phát bài kế tiếp nếu còn, nếu hết danh sách sẽ kích hoạt **Auto Stop**.
 
 <a id="phat"></a>
 ## 6. Phát, dừng và tua
@@ -268,6 +268,12 @@ Khi xóa bài đang chọn, trang chọn bài ở cùng vị trí mới hoặc b
 - STOP hủy lần khởi động đang chờ, kết thúc tua và gọi `audio.pause()`. Không đặt `currentTime` về 0. Hiệu ứng nhấn STOP giữ khoảng 180 ms để chạm nhanh trên trackpad vẫn nhìn thấy.
 - Chọn bài trực tiếp trong danh sách hoặc chuyển tự động ở cuối bài đi qua `load(i, true)`. Đường này gọi `play()` trực tiếp vì người dùng không bấm phím cơ.
 - Nhạc và đoạn WAV đều có `volume = 1`. Âm lượng nghe thực tế còn phụ thuộc bản ghi và âm lượng thiết bị. Các WAV đã xử lý sẵn theo mức FX 100% của phiên bản có thanh điều chỉnh. Đổi độ nhạy VU không đổi âm lượng.
+
+### Auto Stop
+
+Khi phát hết bài cuối, tua nhanh đến cuối bài hoặc tua ngược về đầu bài, `reachTapeEnd()` dừng chuyển động ngay và giữ các phím đang gài trong khoảng 2 giây. Sau đó `stopMusic()` nhả phím và phát tiếng STOP của máy đang hiển thị. Khi chỉ tua từ trạng thái dừng, phím tua được giữ và nhả, PLAY vẫn ở vị trí nghỉ. Tua đến ranh giới bài không tự chuyển bài.
+
+Nhấn STOP trong khoảng chờ sẽ nhả phím ngay và hủy hẹn giờ. Đổi bài, kéo thanh tiến trình hoặc tua theo hướng ngược lại cũng hủy lần Auto Stop đang chờ. Cửa sổ băng vẫn dùng để phát hoặc dừng. Phím PLAY và phím cách chỉ gọi `pressPlay()`. Trên D6C, Auto Stop không bật nắp. Nhấn STOP khi đã dừng mới mở nắp.
 
 ### Hai cách tua 10×
 
