@@ -40,4 +40,36 @@
     </template>`;
   const art = document.querySelector('#wm50Model').content;
   mountVerticalTape(art, '#wm50Tape');
+
+  // Preserve the fixed bearings and glass above the two rotating layers.
+  const tape = art.querySelector('#wm50Tape');
+  const base = tape.ownerSVGElement;
+  const glass = base.cloneNode(false);
+  const bearings = tape.cloneNode(false);
+  bearings.removeAttribute('id');
+  glass.append(bearings);
+  while (tape.nextElementSibling) glass.append(tape.nextElementSibling);
+  const box = base.viewBox.baseVal;
+  const pose = tape.transform.baseVal.consolidate().matrix;
+  for (const wheel of tape.querySelectorAll('#wheelL, #wheelR')) {
+    const spindle = wheel.parentElement;
+    const m = pose.multiply(spindle.transform.baseVal.consolidate().matrix);
+    const side = 348 * Math.hypot(m.a, m.b);
+    const layer = document.createElement('span');
+    layer.id = wheel.id;
+    layer.className = 'hub-layer';
+    layer.setAttribute('aria-hidden', 'true');
+    Object.assign(layer.style, {
+      left: (m.e-side/2)*100/box.width+'%', top: (m.f-side/2)*100/box.height+'%',
+      width: side*100/box.width+'%', height: side*100/box.height+'%'
+    });
+    const hub = base.cloneNode(false);
+    hub.setAttribute('viewBox', '-174 -174 348 348');
+    hub.append(wheel.firstElementChild);
+    layer.append(hub);
+    base.after(layer);
+    wheel.remove();
+    bearings.append(spindle);
+  }
+  base.parentElement.append(glass);
 })();
