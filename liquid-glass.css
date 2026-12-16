@@ -1,0 +1,876 @@
+/* Appearance, VU panel and responsive toolbar */
+.vu-adjust {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: #393939;
+}
+.vu-adjust output {
+  font:
+    13px Menlo,
+    monospace;
+  min-width: 8ch;
+  text-align: right;
+}
+@media (max-width: 740px) {
+  .vu-adjust {
+    margin-top: 6px;
+    gap: 8px;
+  }
+}
+#theme {
+  --lens-inset: 3px;
+  display: flex;
+  width: calc(var(--vu-size, 42px) * 2);
+  height: var(--vu-size, 42px);
+  padding: var(--lens-inset);
+  border-radius: 99px;
+}
+#theme svg {
+  width: calc(var(--vu-size, 42px) * .49);
+  height: auto;
+  stroke-width: 2;
+}
+
+.tools {
+  position: absolute;
+  top: clamp(12px, 3vw, 28px);
+  --tools-inset: clamp(12px, 3vw, 32px);
+  right: max(var(--tools-inset), env(safe-area-inset-right, 0px));
+  display: flex;
+  gap: 9px;
+  z-index: 5;
+}
+#vuSwitch {
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  font:
+    600 14px Arial,
+    sans-serif;
+  letter-spacing: 0.4px;
+}
+#playlist,
+#importMenu,
+#vuPanel {
+  position: absolute;
+  z-index: 3;
+  /* The two round buttons together match the width of the theme picker. */
+  right: 50%;
+  top: 0;
+  transform-origin: top right;
+  border: 0;
+  border-radius: 22px;
+  color: var(--glass-ink);
+  background: linear-gradient(155deg, var(--glint), transparent 45%), var(--panel-glass);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  backdrop-filter: blur(24px) saturate(165%);
+  width: min(280px, calc(100vw - 2 * var(--vu-size, 42px) - 36px));
+  margin: 0;
+  box-shadow: inset 0 0 0 .5px #9393934d, 0 4px 10px var(--glass-shadow), 0 14px 36px var(--glass-shadow);
+  display: block;
+}
+#vuPanel .vu-content {
+  padding: 14px 16px 9px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+}
+@media (max-width: 740px) {
+  /* The panel's right edge sits halfway across the toolbar, at the VU button. */
+  #vuPanel {
+    --left-gutter: max(24px, env(safe-area-inset-left, 0px));
+    --right-gutter: max(var(--tools-inset), env(safe-area-inset-right, 0px));
+    width: min(280px, calc(100vw - 50% - var(--right-gutter) - var(--left-gutter)));
+  }
+  #vuPanel .vu-content { grid-template-columns: minmax(0, 1fr) auto; }
+  #vuPanel .mode-picker { min-width: 0; }
+}
+@media (max-width: 340px) {
+  #vuPanel .vu-content { padding-inline: 12px; }
+  #vuPanel output { min-width: 0; white-space: nowrap; }
+}
+#playlist.morphing,
+#importMenu.morphing,
+#vuPanel.morphing {
+  overflow: hidden;
+  will-change: transform, border-radius;
+}
+#vuPanel.morphing .vu-content {
+  pointer-events: none;
+}
+#playlist.morphing::before,
+#importMenu.morphing::before,
+#vuPanel.morphing::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: var(--rim);
+  opacity: .55;
+}
+#playlist[hidden],
+#importMenu[hidden],
+#vuPanel[hidden] {
+  display: none;
+}
+#vuPanel output {
+  grid-area: 1/2;
+  color: inherit;
+}
+#vuPanel input {
+  grid-column: 1/-1;
+  width: 100%;
+  height: 30px;
+}
+@media (min-width: 741px) and (max-height: 680px) {
+  .tools {
+    top: 9px;
+    right: 9px;
+  }
+  #vuSwitch {
+    width: 36px;
+    height: 36px;
+  }
+}
+.views {
+  position: absolute;
+  z-index: 4;
+  left: clamp(12px, 3vw, 32px);
+  top: clamp(12px, 3vw, 28px);
+  height: 42px;
+}
+.views button {
+  height: 100%;
+  gap: 7px;
+}
+.views svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.6;
+}
+@media (min-width: 741px) and (max-height: 680px) {
+  .views {
+    top: 9px;
+    left: 9px;
+    height: 36px;
+  }
+}
+@media (max-width: 550px) {
+  .tools {
+    gap: 5px;
+  }
+  .tools #vuSwitch {
+    width: 36px;
+    height: 36px;
+  }
+  .views {
+    height: 36px;
+  }
+}
+@media (max-width: 325px) {
+  .tools {
+    gap: 2px;
+  }
+}
+/* Walkman view selector */
+.views {
+  display: flex;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: min(2.84em, calc(100vw - 233px));
+  height: 1em;
+  font-size: 42px;
+  padding: 0.095em;
+  border-radius: 1em;
+}
+
+/* The glass, edge reflections and moving lens share one rounded contour. */
+.deck-picker, .tools, .actions, #playlist {
+  --panel-glass: #f7f7f7e0;
+  --lens-fill: radial-gradient(ellipse 80% 90% at 35% -23%, #ffffff55, transparent),
+    linear-gradient(160deg, #9ae0ff24, transparent 54%, #092a421a), var(--accent);
+  --glass: rgba(235, 235, 235, .48);
+  --glass-ink: #242424;
+  --glass-edge: #ffffffed;
+  --glass-base: #ffffffa6;
+  --glint: #ffffffb0;
+  --glass-shadow: #3434341a;
+  --spring: cubic-bezier(.22, 1.32, .35, 1);
+}
+html[data-theme='dark'] :is(.deck-picker, .tools, .actions, #playlist) {
+  --panel-glass: #242424e8;
+  --glass: rgba(135, 135, 135, .16);
+  --glass-ink: #f2f2f2;
+  --glass-edge: #ffffff85;
+  --glass-base: #ffffff38;
+  --glint: #ffffff25;
+  --glass-shadow: #0004;
+}
+.tools {
+  --glass-ink: #1c1c1c;
+}
+html[data-theme='dark'] .tools {
+  --glass-ink: #f8f8f8;
+}
+.glass-action,
+.deck-picker > .views,
+.tools > :is(#vuSwitch, #theme) {
+  position: relative;
+  isolation: isolate;
+  color: var(--glass-ink);
+  background:
+    radial-gradient(ellipse 65% 105% at var(--shine, 23%) -25%, var(--glint), transparent),
+    linear-gradient(165deg, #ffffff14, transparent 55%, #ffffff0b),
+    var(--glass);
+  box-shadow:
+    inset 0 0 0 .5px #90909045,
+    inset 0 1px 3px #ffffff1f,
+    inset 0 -2px 4px #75757514,
+    0 1px 3px var(--glass-shadow),
+    0 5px 14px var(--glass-shadow);
+  -webkit-tap-highlight-color: transparent;
+}
+/* Keep the model capsule independent of the moving lens and its shadow. */
+.deck-picker > .views {
+  -webkit-backdrop-filter: blur(16px) saturate(175%);
+  backdrop-filter: blur(16px) saturate(175%);
+}
+.glass-action {
+  border-radius: 99px;
+  transition: --lens-stretch .32s cubic-bezier(.2,.8,.25,1), color .18s;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+#queue[aria-expanded='true'] { opacity: 0; pointer-events: none; }
+.queue-anchor { position: relative; }
+.tools:has(#vuPanel:not([hidden])) .queue-anchor { visibility: hidden; }
+#queue { width: var(--vu-size, 42px); aspect-ratio: 1; border-radius: 50%; }
+#queue span { display: flex; }
+#queue svg { width: 18px; height: 18px; }
+#playlist {
+  right: 0;
+  width: min(330px, calc(100vw - 3 * var(--vu-size, 42px) - 44px));
+  overflow: hidden;
+}
+#playlist.morphing .playlist-content { pointer-events: none; }
+@media (max-width: 550px) {
+  #playlist { width: calc(100vw - 3 * var(--vu-size) - 36px); max-width: 320px; }
+  #playlist .playlist-content { padding: 9px; }
+  #list button:first-child { gap: 5px; }
+}
+.tools > #vuSwitch {
+  inset: auto;
+  transition: scale .24s var(--spring);
+}
+.tools > #vuSwitch[aria-expanded='true'] {
+  opacity: 0;
+}
+@media (min-width: 741px) and (max-height: 680px), (max-width: 550px) {
+  .tools { --vu-size: 36px; }
+}
+@media (max-width: 359px) {
+  .tools { --vu-size: 32px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tools > button:active {
+    transform: none;
+    scale: .94;
+  }
+}
+#importMenu::after,
+#playlist::after,
+.glass-action::after,
+.deck-picker > .views::after,
+.tools > :is(#vuSwitch, #theme, #vuPanel)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: 1px;
+  background: linear-gradient(153deg, var(--glass-edge) 3%, transparent 33%,
+    var(--glass-base) 68%, transparent 80%, var(--glass-edge));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+/* The lens and the selected text share a single animated position and stretch. */
+@property --pickup {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --center-value {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --lens-position {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --tap-flow {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --lens-stretch {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+.glass-picker {
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+  --lens-position: 0;
+  --lens-stretch: 0;
+  transition: --lens-position .32s cubic-bezier(.22, .8, .2, 1),
+    --lens-stretch .32s cubic-bezier(.2,.8,.25,1);
+}
+/* The model button expands like the outer bar, independently of the lens. */
+.glass-picker,
+.glass-action {
+  scale: calc(1 + .045 * var(--lens-stretch));
+}
+.glass-picker:has(> button:nth-of-type(2)[aria-pressed='true']) {
+  --lens-position: 1;
+}
+/* The rim, clipped lettering and shadow follow the same changing contour. */
+.glass-picker {
+  --pad: var(--lens-inset, .095em);
+  --wide: calc(var(--lens-stretch) * (.195 + .19 * var(--flow, 0) + .135 * var(--tap-flow)));
+  --tall: calc(var(--lens-stretch) * (.335 - .22 * var(--flow, 0) - .115 * var(--tap-flow)));
+  /* Draw the wider lens inward at either end so the rim stays on screen. */
+  --lag: calc(var(--drift, 0) * 4px);
+  --center-value: calc(var(--lens-position) + (var(--pickup-start, 0) - var(--lens-position)) * var(--pickup, 0));
+  --center: calc(var(--center-value) + (.5 - var(--center-value)) * var(--flow, 0) * .21);
+  --slide: calc(var(--center) * 100% - var(--lag));
+  --shape: translateX(var(--slide)) scale(calc(1 + var(--wide)), calc(1 + var(--tall)));
+}
+.glass-picker::before,
+.glass-picker .lens-labels::before,
+.glass-picker .lens-labels::after {
+  content: '';
+  position: absolute;
+  inset: 0 50% 0 0;
+  border-radius: 99px;
+  pointer-events: none;
+  transform: var(--shape);
+}
+.glass-picker::before {
+  inset: var(--pad) 50% var(--pad) var(--pad);
+  opacity: var(--lens-stretch);
+  box-shadow: 0 5px 10px #22222226, 0 1px 3px #2929291c, 0 0 0 .6px #76767655;
+}
+.glass-picker {
+  --glass: rgba(255, 255, 255, .72);
+  --glass-ink: #101010;
+  --selection: linear-gradient(#e6e6e6, #eeeeee);
+  --water-ink: #007aff;
+}
+html[data-theme='dark'] .glass-picker {
+  --glass: rgba(66, 66, 66, .4);
+  --glass-ink: #f5f5f5;
+  --selection: linear-gradient(#454545, #3a3a3a);
+  --water-ink: #69baff;
+}
+.glass-picker .lens-labels::before {
+  background: var(--selection);
+  z-index: -1;
+}
+.glass-picker .lens-labels {
+  position: absolute;
+  inset: var(--pad);
+  display: flex;
+  pointer-events: none;
+  color: var(--water-ink);
+  z-index: 1;
+  isolation: isolate;
+  --extra: calc(25% * var(--wide));
+  --vertical: calc(-50% * var(--tall));
+  --left: calc(var(--center) * 50% - var(--lag));
+  clip-path: inset(
+    var(--vertical) calc(50% - var(--left) - var(--extra))
+    var(--vertical) calc(var(--left) - var(--extra))
+    round 99px
+  );
+}
+.glass-picker .lens-labels > div {
+  transform: scale(calc(1 + .14 * var(--lens-stretch)));
+}
+.deck-picker, .tools, .actions, #playlist {
+  --water: #fff;
+  --rim: inset 0 0 0 .65px #95959588, inset 0 2px 2px #fff,
+    inset 0 4px 4px #69696918, inset 2px -1px 2px #dedede45,
+    inset -2px -1px 3px #d4d4d455, inset 0 -3px 4px #ffffffdd;
+}
+html[data-theme='dark'] :is(.deck-picker, .tools, .actions, #playlist) {
+  --water: #343434;
+  --rim: inset 0 1px 1px #ffffffad, inset 0 4px 7px #0c0c0c80,
+    inset 2px -1px 4px #bcbcbc44, inset -2px 0 4px #c8c8c877,
+    inset 0 -2px 4px #c4c4c445, inset 0 0 0 .7px #ffffff66;
+}
+/* Fade the clear surface with the spring, including on very short taps. */
+.glass-picker .lens-labels::after {
+  z-index: -1;
+  opacity: clamp(0, var(--lens-stretch), 1);
+  background:
+    radial-gradient(ellipse 12% 70% at 0 60%, #cccccc38, transparent),
+    radial-gradient(ellipse 12% 70% at 100% 40%, #bbbbbb35, transparent),
+    radial-gradient(ellipse 55% 75% at calc(48% + 26% * var(--drift, 0)) -20%, #ffffff60, transparent),
+    var(--water);
+  box-shadow: var(--rim);
+}
+.glass-picker[data-dragging] .lens-labels > div {
+  text-shadow: calc(var(--drift, 0) * 1px) 0 1px #31d4ff73,
+    calc(var(--drift, 0) * -1px) 0 1px #ff668c55;
+}
+.views button,
+#theme button,
+.lens-labels > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  border-radius: 1em;
+  transition: none;
+}
+.glass-picker[data-dragging] {
+  transition-property: --lens-stretch;
+}
+.glass-picker[data-dragging],
+.glass-picker[data-dragging] button {
+  cursor: grabbing;
+}
+.glass-picker button:focus-visible {
+  outline: 2px solid #70b7ed;
+  outline-offset: 1px;
+}
+.views svg {
+  display: block;
+  width: 0.73em;
+  height: 0.64em;
+  stroke-width: 1.9;
+}
+@media (max-width: 550px), (min-width: 741px) and (max-height: 680px) {
+  .views {
+    font-size: 36px;
+  }
+}
+@media (max-width: 325px) {
+  .views {
+    width: 84px;
+    left: 8px;
+  }
+  .tools {
+    --tools-inset: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass-picker {
+    transition: none;
+  }
+}
+.views span {
+  font:
+    600 13px Arial,
+    sans-serif;
+}
+@media (min-width: 741px) {
+  .views {
+    width: 188px;
+  }
+  .views svg {
+    width: 24px;
+    height: 21px;
+  }
+}
+@media (max-width: 740px) {
+  .views span {
+    display: none;
+  }
+}
+
+/* Model and side selectors */
+.deck-picker {
+  position: absolute;
+  top: clamp(12px, 3vw, 28px);
+  left: clamp(12px, 3vw, 32px);
+  z-index: 4;
+  display: flex;
+  align-items: stretch;
+  gap: 9px;
+}
+.deck-picker .views {
+  position: relative;
+  inset: auto;
+}
+#modelSwitch {
+  gap: 8px;
+  min-width: 106px;
+
+  font:
+    600 13px Arial,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+#modelSwitch svg {
+  width: 17px;
+  height: 17px;
+}
+.glass-action:active,
+.glass-picker button:active {
+  transform: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .glass-picker[data-pressed] {
+    --lens-stretch: 1;
+    transition-duration: .15s, .18s;
+  }
+  /* Only taps use this curve. Pointer drags stay directly attached to the cursor. */
+  .glass-picker[data-glide] {
+    transition: --lens-position .38s cubic-bezier(.26,.04,.17,1),
+      --lens-stretch .23s cubic-bezier(.3,0,.2,1);
+    animation: glass-glide .36s ease-in-out;
+  }
+  .glass-picker[data-glide][data-pressed] {
+    transition-duration: .38s, .16s;
+  }
+  .glass-picker[data-scrolling] {
+    /* Only the shape springs. The center follows the wheel directly. */
+    --center: var(--center-value);
+    --lag: 0px;
+    transition: --lens-stretch .21s var(--spring);
+  }
+  @keyframes glass-glide {
+    0%, 100% { --tap-flow: 0; }
+    33% { --tap-flow: 1; }
+    66% { --tap-flow: .28; }
+  }
+  .glass-action[data-pressed] {
+    --lens-stretch: 1;
+    transition-duration: .18s;
+  }
+  .glass-action::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    border-radius: inherit;
+    opacity: var(--lens-stretch);
+    background: radial-gradient(ellipse 60% 55% at var(--shine, 40%) 0%, #ffffff45, transparent), var(--water);
+    box-shadow: var(--rim);
+  }
+  #modelSwitch svg {
+    transition: rotate .46s cubic-bezier(.22, .8, .2, 1);
+  }
+  body.wm20 #modelSwitch svg {
+    rotate: 180deg;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .deck-picker, .tools, .actions, #playlist { --glass: #eaeaea; --panel-glass: #f7f7f7; }
+  html[data-theme='dark'] :is(.deck-picker, .tools, .actions, #playlist) { --glass: #2f2f2f; --panel-glass: #292929; }
+}
+@media (min-width: 741px) and (max-height: 680px) {
+  .deck-picker {
+    left: 9px;
+    top: 9px;
+  }
+}
+@media (max-width: 550px) {
+  .deck-picker {
+    gap: 5px;
+  }
+  .deck-picker .views {
+    width: clamp(74px, calc(100vw - 316px), 102px);
+  }
+  #modelSwitch {
+    min-width: 77px;
+    font-size: 11px;
+    gap: 4px;
+  }
+  #modelSwitch svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+@media (max-width: 394px) {
+  .deck-picker {
+    left: 8px;
+  }
+  .tools {
+    --tools-inset: 8px;
+    gap: 3px;
+  }
+  .deck-picker .views {
+    width: 74px;
+  }
+  #modelSwitch {
+    min-width: 68px;
+    gap: 3px;
+  }
+}
+@media (max-width: 359px) {
+  .deck-picker,
+  .tools {
+    gap: 2px;
+  }
+  .deck-picker .views {
+    width: 66px;
+  }
+  #modelSwitch {
+    min-width: 53px;
+  }
+  #modelSwitch svg {
+    display: none;
+  }
+  .tools #vuSwitch {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* Glass sensitivity slider and meter selector */
+.trim-control {
+  --thumb-width: 29px;
+  position: relative;
+  grid-column: 1 / -1;
+}
+.trim-control input { display: block; }
+#resetTrim {
+  position: absolute;
+  top: 5px;
+  left: calc((100% - var(--thumb-width)) * var(--default-position));
+  width: var(--thumb-width);
+  height: 20px;
+  border-radius: 12px;
+  /* Keep pointer gestures on the native range, including drags across the mark. */
+  pointer-events: none;
+}
+
+#vuTrim {
+  appearance: none;
+  min-width: 0;
+  margin: 0;
+  background: transparent;
+  cursor: grab;
+  --rail: #82828252;
+  --marker-x: calc(var(--thumb-width) / 2 + (100% - var(--thumb-width)) * var(--default-position));
+  --track-fill:
+    radial-gradient(circle at var(--marker-x) 50%, white 1.7px, #0006 2.1px, transparent 2.6px),
+    linear-gradient(90deg, var(--accent) var(--trim, 50%), var(--rail) 0);
+  --thumb-shadow: inset 0 1px 1px #ffffffbd, inset 0 -1px 2px #eaeaea66,
+    inset 0 0 0 1px #ffffff40, 0 1px 3px #22222245, 0 3px 8px #22222225;
+}
+html[data-theme='dark'] #vuTrim {
+  --rail: #646464;
+  --accent: #82c4ec;
+  --lens-fill: linear-gradient(165deg, #d0eeff, #76b7df 60%, #579dca);
+}
+#vuTrim:active {
+  cursor: grabbing;
+}
+#vuTrim::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 10px;
+  background: var(--track-fill);
+  box-shadow: inset 0 1px 2px #25252524, 0 1px var(--glass-base);
+}
+#vuTrim::-moz-range-track {
+  height: 6px;
+  border-radius: 10px;
+  background: var(--track-fill);
+  box-shadow: inset 0 1px 2px #25252524, 0 1px var(--glass-base);
+}
+#vuTrim::-webkit-slider-thumb {
+  appearance: none;
+  margin-top: -7px;
+  width: var(--thumb-width);
+  height: 20px;
+  border-radius: 16px;
+  background: var(--lens-fill);
+  box-shadow: var(--thumb-shadow);
+}
+#vuTrim::-moz-range-thumb {
+  border: 0;
+  width: var(--thumb-width);
+  height: 20px;
+  border-radius: 16px;
+  background: var(--lens-fill);
+  box-shadow: var(--thumb-shadow);
+}
+.mode-picker {
+  --lens-inset: 4px;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  padding: 4px;
+  background: var(--glass);
+  border-radius: 24px;
+  box-shadow: inset 0 1px 3px #2424241c, inset 0 0 0 .5px #9494944d, 0 1px var(--glass-base);
+}
+.mode-picker button,
+.mode-picker .lens-labels > div {
+  min-width: 0;
+  font: 600 13px Arial, sans-serif;
+  border-radius: inherit;
+  transition: none;
+}
+.mode-picker button {
+  color: var(--glass-ink);
+}
+#vuTrim[data-pressed] {
+  --lens-fill: linear-gradient(150deg, #ffffffb0, #f2f2f245 50%, #fff9);
+  --thumb-shadow: var(--rim), 0 3px 6px #2222223d, 0 0 0 .6px #76767655;
+  --thumb-shape: translateX(calc(-3px * var(--drift, 0)))
+    scale(calc(1.58 + .39 * var(--flow, 0)), calc(1.72 - .37 * var(--flow, 0)));
+}
+#vuTrim::-webkit-slider-thumb {
+  transform: var(--thumb-shape, none);
+  transition: transform .24s cubic-bezier(.2,.8,.25,1), box-shadow .2s;
+}
+#vuTrim::-moz-range-thumb {
+  transform: var(--thumb-shape, none);
+  transition: transform .24s cubic-bezier(.2,.8,.25,1), box-shadow .2s;
+}
+#vuTrim[data-pressed]::-webkit-slider-thumb { transition-duration: .07s; }
+#vuTrim[data-pressed]::-moz-range-thumb { transition-duration: .07s; }
+@media (max-width: 740px) {
+  .mode-picker button {
+    padding-inline: 9px;
+  }
+}
+@media (min-width: 741px) and (max-width: 1000px) {
+  .mode-picker button {
+    padding-inline: 8px;
+  }
+}
+#vuPanel .mode-picker {
+  grid-column: 1/-1;
+  margin: 1px 0 5px;
+}
+#vuPanel .mode-picker button {
+  flex: 1;
+  height: 30px;
+}
+
+/* Playlist shares the toolbar glass. Keep transforms free for reordering. */
+#playlist {
+  border-radius: 24px;
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  --track-glass: #ffffff68;
+  --track-edge: #ffffffdb;
+  --track-selected: #007aff16;
+  --track-ink: #0062cc;
+}
+html[data-theme='dark'] #playlist {
+  --track-glass: #ffffff0c;
+  --track-edge: #ffffff38;
+  --track-selected: #459fff24;
+  --track-ink: #7ac2ff;
+}
+#playlist .playlist-content > .row { border-bottom: 0; padding-bottom: 4px; }
+#list .row {
+  border-radius: 24px;
+  background: linear-gradient(160deg, var(--track-glass), transparent 85%), var(--track-glass);
+  box-shadow: inset 0 1px var(--track-edge), inset 0 0 0 .6px #96969638;
+}
+#list .row:has([aria-current='true']) {
+  background-color: var(--track-selected);
+  box-shadow: inset 0 1px var(--track-edge), inset 0 0 0 .7px #449bff52;
+}
+#playlist #list button[aria-current='true'] { color: var(--track-ink); font-weight: 600; }
+#list .row :is(.grip, button:last-child) {
+  position: relative;
+  isolation: isolate;
+  border-radius: 50%;
+  opacity: .78;
+  background: transparent;
+}
+#list .row :is(.grip, button:last-child)::after {
+  content: '';
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  z-index: -1;
+  background: var(--track-glass);
+  box-shadow: inset 0 1px var(--track-edge), inset 0 0 0 .5px #96969644;
+}
+#list .row :is(.grip, button:last-child):is(:hover,:focus-visible,:active) {
+  opacity: 1;
+  color: var(--track-ink);
+}
+#list .row button:last-child:hover { color: #e04a52; }
+#list.sorting .row.lifted {
+  background: var(--panel-glass);
+  box-shadow: var(--rim), 0 4px 10px var(--glass-shadow);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #list .row, #list .row button { transition: scale .26s var(--spring), color .18s; }
+  #list .row button:active { transform: none; scale: 1.06; }
+  #list .row button:first-child:active { scale: .97; }
+  #list .row:has(button:first-child:active) { scale: .98; }
+  #list .row:hover:not(.lifted) { background-image: linear-gradient(145deg, var(--glint), transparent 80%); }
+}
+
+/* Local music source chooser */
+.import-anchor { z-index: 2; }
+#add[aria-expanded="true"] { opacity: 0; pointer-events: none; }
+#importMenu {
+  left: 50%;
+  right: auto;
+  top: 50%;
+  translate: -50% -50%;
+  transform-origin: center;
+  width: 268px;
+}
+.import-content {
+  display: grid;
+  padding: 7px;
+  gap: 6px;
+  grid-template-columns: 1fr 1fr;
+  transform-origin: inherit;
+}
+#importMenu.morphing .import-content { pointer-events: none; }
+#importMenu button { font-weight: 600; }
+#importNotice { grid-column: 1 / -1; }
+@media (max-width: 740px) {
+  #importMenu {
+    top: 0;
+    left: 50%;
+    translate: -50% 0;
+    width: 100%;
+    transform-origin: top center;
+  }
+  .import-content { grid-template-columns: 1fr; }
+  #importMenu button { justify-content: flex-start; padding-left: 14px; }
+  body { padding-bottom: var(--menu-space, 0px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not([style*="--menu-space"]) { transition: padding-bottom .3s ease-in-out; }
+  #queue { transition: opacity .15s, --lens-stretch .32s ease; }
+}
+#importMenu button:disabled { opacity: .5; cursor: default; }
+#importMenu button:hover:enabled { color: #0065d6; }
+html[data-theme='dark'] #importMenu button:hover:enabled { color: #69baff; }
+#importNotice:empty { display: none; }
+#importNotice:not(:empty) { margin: 6px; font-size: 13px; line-height: 1.4; }
+#add.drop-ready { outline: none; }
+#add.drop-ready .add-label { font-size: 13px; gap: 5px; white-space: nowrap; }
+body:has(#importMenu:not([hidden])) main { overflow: visible; }
+body:has(#importMenu:not([hidden])) { overflow-x: clip; }
