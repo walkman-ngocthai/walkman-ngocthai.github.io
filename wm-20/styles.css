@@ -44,6 +44,8 @@ body.wm20 .photo svg {
 }
 /* Head at the top. Rotating the tape puts supply on the right and take-up on the left. */
 body.wm20 .photo .cassette {
+  position: absolute;
+  overflow: hidden;
   left: 13.95%;
   top: 53.3%;
   width: 71.8%;
@@ -226,4 +228,24 @@ body.wm20 .machine .transport :is(#ff, #rew) {
   body.wm20 .key {
     transition: none;
   }
+}
+
+body.wm20 .cassette svg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+body.wm20 .cassette > svg:last-child { transform: translateZ(0); }
+body.wm20 .reel-slot {
+  position: absolute;
+  inset: 17.058824% 0;
+  overflow: hidden;
+  border-radius: 7.08% / 29%;
+}
+body.wm20 .hub-layer {
+  position: absolute;
+  width: 37.908497%;
+  height: 155.357143%;
+  top: -27.678571%;
+  will-change: transform;
 }
