@@ -36,9 +36,7 @@
       <svg viewBox="0 0 32 28" aria-hidden="true"><rect x="2" y="5" width="28" height="18" rx="2"/><path d="M5 8h5m-5 12h6m3-12h13m-12 3h11m-10 3 6 6m0-6 4 4m-11 0 2 2"/></svg>
       <svg viewBox="0 0 32 28" aria-hidden="true"><rect x="2" y="5" width="28" height="18" rx="2"/><rect x="8" y="8" width="18" height="8" rx="1"/><circle cx="12" cy="12" r="1"/><circle cx="22" cy="12" r="1"/><path d="M14 19h6"/></svg>
     </template>`;
-  const tape = document.querySelector('.backcase > svg').cloneNode(true);
-  tape.removeAttribute('style');
-  tape.setAttribute('viewBox','245 181 918 340');
+  const tape = createCassette();
   tape.querySelector('#port path').setAttribute('d','M240 180H1170V530H240Z');
   // Match the rectangular D3 opening without squashing the spindles.
   for (const id of ['supply','takeup','wheelL','wheelR']) {

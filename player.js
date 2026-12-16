@@ -14,9 +14,12 @@ function draw() {
   const w = canvas.clientWidth,
     h = canvas.clientHeight,
     d = devicePixelRatio;
-  canvas.width = w * d;
-  canvas.height = h * d;
-  ctx.scale(d, d);
+  // Do not reallocate the backing bitmap for every playback update.
+  const width = Math.floor(w * d), height = Math.floor(h * d);
+  if (canvas.width !== width) canvas.width = width;
+  if (canvas.height !== height) canvas.height = height;
+  ctx.setTransform(d, 0, 0, d, 0, 0);
+  ctx.clearRect(0, 0, w, h);
   const pos = (w * audio.currentTime) / (audio.duration || 1);
   for (let i = 0; i < w / 5; i++) {
     const height =
@@ -46,11 +49,12 @@ function update() {
   recorder.tick();
   let t = audio.currentTime || 0,
     d = Number.isFinite(audio.duration) ? audio.duration : 0;
-  seek.disabled = !d;
-  seek.max = d;
+  if (seek.disabled !== !d) seek.disabled = !d;
+  if (seek.max !== String(d)) seek.max = d;
   seek.value = t;
-  $('#now').textContent = clock(t);
-  $('#end').textContent = clock(d);
+  const now = $('#now'), end = $('#end');
+  if (now.textContent !== clock(t)) now.textContent = clock(t);
+  if (end.textContent !== clock(d)) end.textContent = clock(d);
   draw();
 }
 function label(t) {
@@ -111,7 +115,7 @@ function load(i, start) {
   cancelStart();
   releaseWind(false);
   reverseBuffer = null;
-  phaseL = phaseR = 0;
+  resetTapePhase();
   audio.pause();
   if (url.startsWith('blob:')) URL.revokeObjectURL(url);
   url = '';
@@ -396,24 +400,7 @@ function clickSound(action) {
 }
 
 // Play and stop
-let starting = null,
-  phaseL = 0,
-  phaseR = 0;
-// Keep the extra rotation from each mechanical start without seeking the song.
-function spinUp() {
-  const now = performance.now();
-  const elapsed = (now - starting.lastSpin) / 1000;
-  starting.lastSpin = now;
-  const p = audio.duration ? Math.min(1, audio.currentTime / audio.duration) : 0;
-  const { l, r } = reelRadii(p, models[modelIndex].roll);
-  const degrees = (560 * elapsed * 180) / Math.PI;
-  phaseL = (phaseL + degrees / l) % 360;
-  phaseR = (phaseR + degrees / r) % 360;
-}
-function reelRadii(p, { core = 174, full = 268 } = {}) {
-  const area = full * full - core * core;
-  return { core, full, l: Math.sqrt(full * full - area * p), r: Math.sqrt(core * core + area * p) };
-}
+let starting = null;
 function cancelStart() {
   if (!starting) return;
   starting.clear();
@@ -515,9 +502,9 @@ stopKey.onclick = () => {
 
 // Fast-forward and rewind
 const WIND_RATE = 10;
-function windPosition(w) {
+function windPosition(w, now = performance.now()) {
   if (w.suspended) return w.from;
-  return w.from + (w.direction * (performance.now() - w.start) * WIND_RATE) / 1000;
+  return w.from + (w.direction * (now - w.start) * WIND_RATE) / 1000;
 }
 let wind = null,
   context,

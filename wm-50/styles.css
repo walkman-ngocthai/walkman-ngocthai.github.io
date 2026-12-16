@@ -24,7 +24,21 @@ body.wm50 .machine :is(.original,.backcase) {
 body.wm50 .machine .backcase { background: url(back.png) center / contain no-repeat; }
 body.wm50 .original::after { border: 0; box-shadow: none; content: ""; position: absolute; inset: 0; background: url(front.png) center / contain no-repeat; }
 body.wm50 .backcase::before { content: none; }
-body.wm50 .original > svg {
+body.wm50 .original::after,
+body.wm50 .original > svg:last-child {
+  transform: translateZ(0);
+}
+body.wm50 .original > svg:last-child {
+  position: absolute;
+  inset: 0;
+}
+body.wm50 .hub-layer {
+  position: absolute;
+  will-change: transform;
+  pointer-events: none;
+}
+body.wm50 .hub-layer svg { transform: rotate(-90deg); }
+body.wm50 .original > svg, body.wm50 .hub-layer svg {
   width: 100%; height: 100%;
   stroke: none; fill: none; stroke-width: 1;
   stroke-linejoin: miter; stroke-linecap: butt;

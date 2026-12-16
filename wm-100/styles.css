@@ -19,7 +19,7 @@ body.wm100 .machine :is(.original,.backcase) {
   filter: none;
   border-radius: 0;
   box-shadow: none;
-  background: url(front.png) center / contain no-repeat;
+  background: url(front.png?v=dolby2) center / contain no-repeat;
 }
 body.wm100 .machine .backcase { background-image: url(back.png); }
 body.wm100 .original::after { content: none; }

@@ -1,0 +1,17 @@
+svg[data-cassette] {
+  stroke: none;
+  fill: none;
+}
+.backcase > .dd-tape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* SVG hubs have circular, centred bounds. Bearings are stationary siblings. */
+g:is(#wheelL, #wheelR) {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform;
+}
