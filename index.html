@@ -8,8 +8,9 @@
     <link rel="stylesheet" href="styles.css?v=vu-anchor1" />
     <link rel="stylesheet" href="wm-dd/styles.css?v=folders1" />
     <link rel="stylesheet" href="wm-20/styles.css?v=fixed-light" />
+    <link rel="stylesheet" href="wm-f5/styles.css?v=f5-1" />
     <link rel="stylesheet" href="vu/styles.css?v=glass-split" />
-    <link rel="stylesheet" href="liquid-glass.css?v=vu-inline1" />
+    <link rel="stylesheet" href="liquid-glass.css?v=model-menu2" />
   </head>
   <body>
     <!-- Settings -->
@@ -56,7 +57,7 @@
       <div class="views" role="group" aria-label="Walkman view">
         <template id="ddViews"></template>
       </div>
-      <button type="button" id="modelSwitch" class="glass-action" aria-label="Switch to WM-20">
+      <button type="button" id="modelSwitch" class="glass-action" aria-label="Choose model, WM-DD" aria-expanded="false" aria-controls="modelPanel">
         <span>WM-DD</span>
         <svg
           viewBox="0 0 20 20"
@@ -67,13 +68,15 @@
           stroke-linecap="round"
           stroke-linejoin="round"
         >
-          <path
-            d="M2.8 8a7.5 7.5 0 0 1 12.5-3.3L18 7m0-4.5V7h-4.5M17.2 12a7.5 7.5 0 0 1-12.5 3.3L2 13m0 4.5V13h4.5"
-          />
+          <path d="M4.5 7.5 10 13l5.5-5.5" />
         </svg>
       </button>
+      <div id="modelPanel" role="group" aria-label="Walkman model" hidden>
+        <div class="model-options"></div>
+      </div>
     </div>
     <template id="wm20Templates"></template>
+    <template id="f5Templates"></template>
     <!-- Walkman -->
     <main>
       <div class="machine">
@@ -173,6 +176,7 @@
     <!-- Keep these classic scripts in order for local file support. -->
     <script src="wm-dd/view.js?v=no-tooltips"></script>
     <script src="wm-20/view.js?v=audio1"></script>
+    <script src="wm-f5/view.js?v=ma-x46-3"></script>
     <script src="vu/controls.js?v=vu-inline1"></script>
     <script src="vu/analog.js?v=audio1"></script>
     <script src="vu/vfd.js?v=audio1"></script>
@@ -180,8 +184,8 @@
     <script src="playlist.js?v=no-tooltips"></script>
     <script src="player.js?v=centered-menu1"></script>
     <script src="vu/meters.js?v=vu-inline1"></script>
-    <script src="liquid-glass.js?v=vu-header-close"></script>
-    <script src="controls.js?v=model-switch2"></script>
+    <script src="liquid-glass.js?v=model-menu1"></script>
+    <script src="controls.js?v=model-menu1"></script>
     <script src="demo.js?v=audio1"></script>
   </body>
 </html>

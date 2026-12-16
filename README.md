@@ -1,19 +1,21 @@
-# Walkman WM-DD và WM-20
+# Walkman WM-DD, WM-20 và WM-F5
 
-Giữ nguyên bốn thư mục con khi giải nén. Để dùng đủ tính năng, mở qua HTTP theo hướng dẫn bên dưới hoặc dùng bản `Walkman.html` độc lập. Khi mở trực tiếp `index.html`, một số trình duyệt hạn chế đọc dữ liệu âm thanh từ ổ đĩa, ảnh hưởng đến VU và tua ngược bài mẫu.
+Giữ nguyên năm thư mục con khi giải nén. Để dùng đủ tính năng, mở qua HTTP theo hướng dẫn bên dưới hoặc dùng bản `Walkman.html` độc lập. Khi mở trực tiếp `index.html`, một số trình duyệt hạn chế đọc dữ liệu âm thanh từ ổ đĩa, ảnh hưởng đến VU và tua ngược bài mẫu.
 
 Bấm tên máy cạnh Front và Back để đổi mẫu. Bài hát, vị trí phát, danh sách và thiết lập được giữ khi đổi máy. WM-DD mở mặc định.
 
 **Add music → Add files** cho phép chọn một hoặc nhiều tệp. **Add folder** lấy nhạc trong một thư mục và các thư mục con, sắp theo đường dẫn và số thứ tự. Bạn cũng có thể kéo thả đồng thời tệp và thư mục vào bất kỳ vị trí nào trên trang. Nhạc được đọc trên thiết bị của bạn.
 
+Nút chuyển máy lần lượt chọn WM-DD → WM-20 → WM-F5. WM-F5 dùng [hai mặt máy và các phím](wm-f5/) riêng, dùng chung các tệp âm thanh Play, Stop và tua của WM-DD. Phím OFF dừng tại vị trí đang phát. Bấm cửa sổ mặt sau để phát hoặc dừng. Nút FM là chi tiết mô phỏng ngoại hình.
+
 ## Giao diện từng máy
 
-| Tệp | WM-DD | WM-20 |
-| --- | --- | --- |
-| Đồ họa hai mặt, cuộn băng và biểu tượng | [wm-dd/view.js](wm-dd/view.js) | [wm-20/view.js](wm-20/view.js) |
-| Bố cục, vị trí và hiệu ứng phím | [wm-dd/styles.css](wm-dd/styles.css) | [wm-20/styles.css](wm-20/styles.css) |
-| Bản ghi âm phím | [Play](wm-dd/play.wav) · [Stop](wm-dd/stop.wav) · [Tua](wm-dd/wind.wav) | [Play và tua](wm-20/play.wav) · [Stop](wm-20/stop.wav) |
-| Ảnh thân máy | [Mặt trước](wm-dd/front.png) · [Mặt sau](wm-dd/back.png) | [Mặt trước](wm-20/front.png) · [Mặt sau](wm-20/back.png) |
+| Tệp | WM-DD | WM-20 | WM-F5 |
+| --- | --- | --- | --- |
+| Đồ họa hai mặt, cuộn băng và biểu tượng | [wm-dd/view.js](wm-dd/view.js) | [wm-20/view.js](wm-20/view.js) | [wm-f5/view.js](wm-f5/view.js) |
+| Bố cục, vị trí và hiệu ứng phím | [wm-dd/styles.css](wm-dd/styles.css) | [wm-20/styles.css](wm-20/styles.css) | [wm-f5/styles.css](wm-f5/styles.css) |
+| Bản ghi âm phím | [Play](wm-dd/play.wav) · [Stop](wm-dd/stop.wav) · [Tua](wm-dd/wind.wav) | [Play và tua](wm-20/play.wav) · [Stop](wm-20/stop.wav) | Dùng chung với WM-DD |
+| Ảnh thân máy | [Mặt trước](wm-dd/front.png) · [Mặt sau](wm-dd/back.png) | [Mặt trước](wm-20/front.png) · [Mặt sau](wm-20/back.png) | [Mặt trước](wm-f5/front.png) · [Mặt sau](wm-f5/back.png) |
 
 Âm lượng nhạc cố định ở 100%. Các file WAV đã được xử lý sẵn ở mức FX 100% của thanh điều chỉnh cũ (hệ số 100/70, giới hạn mềm ở đỉnh).
 

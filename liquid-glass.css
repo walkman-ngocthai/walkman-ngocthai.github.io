@@ -54,6 +54,7 @@
 }
 #playlist,
 #importMenu,
+#modelPanel,
 #vuPanel {
   position: absolute;
   z-index: 3;
@@ -94,6 +95,7 @@
 }
 #playlist.morphing,
 #importMenu.morphing,
+#modelPanel.morphing,
 #vuPanel.morphing {
   overflow: hidden;
   will-change: transform, border-radius;
@@ -103,6 +105,7 @@
 }
 #playlist.morphing::before,
 #importMenu.morphing::before,
+#modelPanel.morphing::before,
 #vuPanel.morphing::before {
   content: '';
   position: absolute;
@@ -114,6 +117,7 @@
 }
 #playlist[hidden],
 #importMenu[hidden],
+#modelPanel[hidden],
 #vuPanel[hidden] {
   display: none;
 }
@@ -573,12 +577,6 @@ html[data-theme='dark'] :is(.deck-picker, .tools, .actions, #playlist) {
     background: radial-gradient(ellipse 60% 55% at var(--shine, 40%) 0%, #ffffff45, transparent), var(--water);
     box-shadow: var(--rim);
   }
-  #modelSwitch svg {
-    transition: rotate .46s cubic-bezier(.22, .8, .2, 1);
-  }
-  body.wm20 #modelSwitch svg {
-    rotate: 180deg;
-  }
 }
 @media (prefers-reduced-transparency: reduce) {
   .deck-picker, .tools, .actions, #playlist { --glass: #eaeaea; --panel-glass: #f7f7f7; }
@@ -874,3 +872,37 @@ html[data-theme='dark'] #importMenu button:hover:enabled { color: #69baff; }
 #add.drop-ready .add-label { font-size: 13px; gap: 5px; white-space: nowrap; }
 body:has(#importMenu:not([hidden])) main { overflow: visible; }
 body:has(#importMenu:not([hidden])) { overflow-x: clip; }
+
+#modelSwitch[aria-expanded="true"] { opacity: 0; pointer-events: none; }
+#modelPanel { right: 0; width: 112px; }
+.model-options { display: grid; gap: 3px; padding: 6px; }
+.model-options button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 40px;
+  padding: 0 11px;
+  color: inherit;
+  border-radius: 99px;
+  font: 600 13px Arial, sans-serif;
+  transition: background .16s, color .16s;
+}
+.model-options button:is(:hover,:focus-visible) { background: var(--glass); }
+.model-options button[aria-pressed="true"] {
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  color: #006acb;
+}
+html[data-theme="dark"] .model-options button[aria-pressed="true"] { color: #66baff; }
+.model-options button[aria-pressed="true"]::after {
+  content: '';
+  width: 5px;
+  height: 10px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+@media (max-width: 550px) {
+  #modelPanel { width: 100%; }
+  .deck-picker:has(#modelSwitch[aria-expanded="true"]) .views { visibility: hidden; }
+  .model-options button { height: 44px; }
+}

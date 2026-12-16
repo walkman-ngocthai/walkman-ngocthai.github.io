@@ -51,33 +51,39 @@ document.querySelectorAll('.views, .glass-action, .tools > button, #theme').forE
 const modelSwitch = $('#modelSwitch');
 document.querySelectorAll('.glass-action').forEach(LiquidGlass.button);
 const modelMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const otherModel = $('#otherModel').content;
-const otherIcons = $('#otherIcons').content;
-let isWM20 = false;
+const models = [
+  { name: 'WM-DD', body: new DocumentFragment(), icons: new DocumentFragment(), sounds: ddSounds },
+  { name: 'WM-20', body: $('#otherModel').content, icons: $('#otherIcons').content, sounds: wm20Sounds, frontTape: true },
+  { name: 'WM-F5', body: $('#f5Model').content, icons: $('#f5Icons').content, sounds: ddSounds },
+];
+let modelIndex = 0;
 function tapeParts() {
   return { rotorL: $('#wheelL'), rotorR: $('#wheelR'), supply: $('#supply'), takeup: $('#takeup') };
 }
 let reels = tapeParts();
-function swapModel() {
-  isWM20 = !isWM20;
-  keySounds = isWM20 ? wm20Sounds : ddSounds;
+function swapModel(index) {
+  if (index === modelIndex) return;
+  const old = models[modelIndex];
+  modelIndex = index;
+  const current = models[modelIndex];
+  const model = current.name;
+  keySounds = current.sounds;
   const back = stage.classList.contains('rear');
-  const previous = [$('.original'), $('.backcase')];
-  deck.prepend(otherModel);
-  otherModel.append(...previous);
-  if (isWM20) deck.insertBefore(tapeKey, $('.transport'));
+  old.body.append($('.original'), $('.backcase'));
+  deck.prepend(current.body);
+  if (current.frontTape) deck.insertBefore(tapeKey, $('.transport'));
   else $('.backcase').append(tapeKey);
   reels = tapeParts();
-  document.body.classList.toggle('wm20', isWM20);
-  const model = isWM20 ? 'WM-20' : 'WM-DD';
-  const next = isWM20 ? 'WM-DD' : 'WM-20';
+  document.body.classList.toggle('wm20', model === 'WM-20');
+  document.body.classList.toggle('f5', model === 'WM-F5');
   document.title = 'Walkman ' + model;
   modelSwitch.querySelector('span').textContent = model;
-  modelSwitch.setAttribute('aria-label', 'Switch to ' + next);
+  modelSwitch.setAttribute('aria-label', 'Choose model, ' + model);
+  modelOptions.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
   for (const button of [$('#portrait'), $('#landscape')]) {
     const icon = button.querySelector('svg');
-    icon.replaceWith(otherIcons.firstElementChild);
-    otherIcons.append(icon);
+    icon.replaceWith(current.icons.firstElementChild);
+    old.icons.append(icon);
   }
   syncViewLabels();
   chooseView(back);
@@ -87,17 +93,17 @@ function swapModel() {
 
 // Warm the inactive artwork. The standalone HTML already embeds these images.
 if (document.currentScript?.src) {
-  for (const file of ['front.png?v=render1', 'back.png?v=rear1', 'keys.png?v=render1', 'back-keys.png?v=rear1']) {
+  for (const file of ['wm-20/front.png?v=render1', 'wm-20/back.png?v=rear1', 'wm-20/keys.png?v=render1', 'wm-20/back-keys.png?v=rear1', 'wm-f5/front.png', 'wm-f5/back.png']) {
     const image = new Image();
     image.decoding = 'async';
-    image.src = 'wm-20/' + file;
+    image.src = file;
     image.decode?.().catch(() => {});
   }
 }
 
 let modelTransition;
 let modelAnimations = [];
-function revealModel() {
+function revealModel(index) {
   const moving = [$('main > section'), $('footer')];
   const before = moving.map(element => element.getBoundingClientRect());
   for (const animation of modelAnimations) animation.cancel();
@@ -105,7 +111,7 @@ function revealModel() {
   // Only snapshot the outgoing machine. Keep meters and tape live during the fade.
   deck.style.viewTransitionName = '';
   stage.classList.add('changing-model');
-  swapModel();
+  swapModel(index);
   const ease = getComputedStyle(stage).getPropertyValue('--ease').trim();
   const motion = { duration: 340, easing: ease };
   moving.forEach((element, i) => {
@@ -125,12 +131,26 @@ function revealModel() {
     deck.animate({ scale: [0.94, 1] }, motion)
   );
 }
-modelSwitch.onclick = () => {
+const modelOptions = models.map(({name}, index) => {
+  const option = document.createElement('button');
+  option.type = 'button';
+  option.textContent = name;
+  option.setAttribute('aria-pressed', String(index === modelIndex));
+  option.onclick = () => {
+    showModels(false);
+    modelSwitch.focus({preventScroll: true});
+    if (index !== modelIndex) selectModel(index);
+  };
+  $('.model-options').append(option);
+  return option;
+});
+const showModels = LiquidGlass.panel(modelSwitch, $('#modelPanel'), modelOptions[0]);
+function selectModel(index) {
   modelTransition?.skipTransition();
-  if (modelMotion.matches || !deck.animate) return swapModel();
-  if (!document.startViewTransition) return revealModel();
+  if (modelMotion.matches || !deck.animate) return swapModel(index);
+  if (!document.startViewTransition) return revealModel(index);
   deck.style.viewTransitionName = 'previous-machine';
-  const transition = document.startViewTransition(revealModel);
+  const transition = document.startViewTransition(() => revealModel(index));
   modelTransition = transition;
   transition.ready.catch(() => {}); // A second click can skip the snapshot.
   transition.finished.finally(() => {
@@ -140,7 +160,7 @@ modelSwitch.onclick = () => {
 let tapeFrame = 0;
 function showTape() {
   tapeFrame = 0;
-  if (stage.classList.contains('rear') === isWM20 || document.hidden) return;
+  if (stage.classList.contains('rear') === Boolean(models[modelIndex].frontTape) || document.hidden) return;
   const { rotorL, rotorR, supply, takeup } = reels;
   const d = Number.isFinite(audio.duration) ? audio.duration : 0;
   const t = wind && !wind.native ? windPosition(wind) : audio.currentTime;
@@ -172,3 +192,10 @@ function tapeAction() {
 }
 for (const evt of ['play', 'pause', 'ended', 'emptied']) audio.addEventListener(evt, tapeAction);
 tapeAction();
+
+// Direct preview links leave the default model unchanged for regular visits.
+const requestedModel = new URLSearchParams(location.search).get('model')?.toUpperCase();
+const initialIndex = models.findIndex(model => model.name === requestedModel);
+if (initialIndex > 0) {
+  swapModel(initialIndex);
+}

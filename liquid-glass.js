@@ -323,7 +323,7 @@ const LiquidGlass = (() => {
         const time = importPanel ? Math.max(0, (offset - .31) / .69) : offset;
         const shift = sideways ? 0 : importPanel ? y * .45 : y;
         const expansion = (value, end) => (value - size) / (end - size);
-        const widthNow = !importPanel ? width : offset <= .31
+        const widthNow = startWidth === size ? width : offset <= .31
           ? startWidth + width - size
           : startWidth + (w - startWidth) * expansion(width, w);
         const heightNow = sideways && offset > .31
