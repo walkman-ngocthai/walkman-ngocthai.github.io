@@ -18,9 +18,9 @@ body.d6c .backcase::before,body.d6c .original::after,body.d6c .led { display:non
 .d6Front::after,.d6Back::after,.d6Side::before,.d6Lid::after {
   content:""; background:center / 100% 100% no-repeat;
 }
-.d6Front::after {background-image:url(front.svg)}
+.d6Front::after {background-image:url(front.svg?v=logos22)}
 .d6Back::after {background-image:url(back.svg)}
-.d6Lid::after {background-image:url(lid.svg)}
+.d6Lid::after {background-image:url(lid.svg?v=logos22)}
 .d6Side::before {background-image:url(side.svg); z-index:1}
 .d6Front .d3-paint {inset:1.4% 2.4% 17.7% 2%;width:auto;height:auto}
 .d6Back .d3-paint {inset:10% 4.2% 8.1% 3.8%;width:auto;height:auto}

@@ -39,9 +39,7 @@
 <circle cx="927" cy="419" r="2.8" fill="#efeee9"/><circle cx="938.5" cy="419" r="2.8" fill="#efeee9"/><circle cx="950" cy="419" r="2.8" fill="#efeee9"/>
 </g>
 <text x="912" y="432" font-size="11.5" fill="#efeee9" font-weight="bold" text-anchor="middle">PEAK</text><text x="938.5" y="445" font-size="11.5" fill="#efeee9" font-weight="bold" text-anchor="middle">OFF</text><text x="965" y="432" font-size="11.5" fill="#efeee9" font-weight="bold" text-anchor="middle">BATT</text>
-<g fill="none" stroke="#eeeeda" stroke-width="8.7" stroke-linejoin="round" transform="translate(65 457) scale(.93 .94)">
-<path d="M0 0V27a9 9 0 0 0 18 0V0M18 27a9 9 0 0 0 18 0V0M50 36V13a12 12 0 0 1 24 0V36M87 0V30q0 6 6 6h16M119 0V40M119 19h9q13 0 13-15V0M128 19Q142 19 142 33V40M155 40V12a10 10 0 0 1 20 0V40M175 12a10 10 0 0 1 20 0V40M208 40V13a12 12 0 0 1 24 0V40M245 40V13a12 12 0 0 1 24 0V40"/>
-<g fill="#eeeeda" stroke="none"><circle cx="62" cy="21" r="5.7"/><circle cx="220" cy="21" r="5.7"/></g></g>
+<g transform="translate(56 453) scale(.81231 .74138)" fill="#efefeb" stroke="#efefeb" stroke-linejoin="round"> <g fill="none" stroke-width="11"> <path d="M5 1V42C5 57 26 57 26 42V1M26 42C26 57 47 57 47 42V1"/> <path d="M63 57V23C63 -1 95 -1 95 23V57M244 57V23C244 -1 276 -1 276 23V57"/> <path d="M111 1V48Q111 53 116 53H136M145 1V57M145 29H153Q172 29 172 9V1M153 29Q172 29 172 48V57"/> <path d="M187 57V16C187 1 207.5 1 207.5 16V57M207.5 16C207.5 1 228 1 228 16V57M291 57V23C291 -1 320 -1 320 23V57"/> </g> <g stroke="none"><circle cx="79" cy="36" r="8.6"/><circle cx="260" cy="36" r="8.6"/></g></g>
 <text x="327" y="470" font-size="19" fill="#efefeb" textLength="137" lengthAdjust="spacingAndGlyphs">PROFESSIONAL</text>
 <g transform="translate(327 477) scale(.82)"><g transform="translate(0 0)" fill="#f2cc68" fill-rule="evenodd">
 <path d="M0 0H15V22H0Z M2.7 3H6C14.3 3 14.3 19 6 19H2.7Z"/>
