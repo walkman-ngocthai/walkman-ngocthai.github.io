@@ -1,0 +1,438 @@
+/* WM-DD casing, controls and responsive sizing */
+.machine {
+  width: min(37vw, 405px, 56vh);
+  aspect-ratio: 1070/1470;
+}
+.face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: none;
+  stroke-width: 1;
+  fill: none;
+  font-family: Arial, Helvetica, sans-serif;
+  pointer-events: none;
+}
+.face :is(.playCap, .stopCap, .ffCap, .rewCap) {
+  transition:
+    transform 0.25s cubic-bezier(0.2, 1.7, 0.38, 1),
+    filter 0.17s;
+}
+.running .playCap,
+.machine:has(#play:active) .playCap,
+.machine:has(#ff:is(:active, [aria-pressed='true'])) .ffCap,
+.machine:has(#rew:is(:active, [aria-pressed='true'])) .rewCap {
+  transform: translateY(0.37cqw);
+  filter: brightness(0.86);
+  transition:
+    transform 0.1s,
+    filter 0.1s;
+}
+.machine button {
+  position: absolute;
+  rotate: -41.7deg;
+  border-radius: 50px;
+  height: 9%;
+  width: 25%;
+  translate: -50% -50%;
+}
+.machine button:hover {
+  background: #ffffff12;
+}
+.machine button:active {
+  background: #0003;
+}
+#play {
+  left: 54%;
+  top: 36.4%;
+}
+#stop {
+  left: 79.57%;
+  top: 33.27%;
+}
+#ff,
+#rew {
+  width: 15%;
+  height: 10%;
+}
+#ff {
+  left: 55.8%;
+  top: 22%;
+}
+#rew {
+  left: 67.07%;
+  top: 15.03%;
+}
+@media (max-width: 740px) {
+  .machine {
+    width: min(64vw, 34svh, 305px);
+  }
+}
+#play {
+  left: 54.57%;
+  top: 36.4%;
+  background: none;
+  transform: none;
+}
+.led {
+  position: absolute;
+  pointer-events: none;
+  left: 88.2%;
+  top: 14.56%;
+  width: 2.2%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 43% 37%, #fff4dc 3%, #ff8a61 24%, #ff2315 52%, #df0000 78%);
+  box-shadow:
+    0 0 1cqw #ff2300,
+    0 0 2.8cqw 0.68cqw #ff1900b8;
+  opacity: 0;
+  transition: opacity 0.16s;
+}
+.running .led,
+.winding .led {
+  opacity: 1;
+}
+@media (max-width: 740px) and (max-height: 700px) {
+  .machine {
+    width: min(60vw, 30svh);
+  }
+}
+#play {
+  left: 57.149532710280376%;
+  top: 36.12244897959184%;
+}
+#stop {
+  left: 81.16822429906543%;
+  top: 33.02721088435374%;
+}
+#ff {
+  left: 57.85046728971963%;
+  top: 22.176870748299322%;
+}
+#rew {
+  left: 68.3177570093458%;
+  top: 15.170068027210885%;
+}
+
+/* Front panel */
+.original {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 1.6% / 1.15%;
+  overflow: hidden;
+  background: #232325;
+  box-shadow: inset 0 0 0 1px #111;
+}
+.paper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url(front.png?v=986d652);
+  background-size: 100% 100%;
+  filter: contrast(1.06);
+}
+.original:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid #151516;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 1px 1px #ffffff4a,
+    inset 1px 0 1px #ffffff20;
+}
+.original > div:not(.paper) {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.original .press {
+  position: absolute;
+  inset: 0;
+  transition:
+    transform 0.22s cubic-bezier(0.25, 1.6, 0.4, 1),
+    filter 0.15s;
+}
+.machine:before {
+  inset: 1% 1% 0;
+}
+#play {
+  left: 56.38670142667292%;
+  top: 34.97726471662678%;
+}
+#stop {
+  left: 82.46049803231598%;
+  top: 32.35557908735968%;
+}
+#ff {
+  left: 57.93528821746555%;
+  top: 21.13944155840395%;
+}
+#rew {
+  left: 70.0181090761512%;
+  top: 14.153465319061006%;
+}
+.machine .led {
+  left: 89.29438744440594%;
+  top: 13.163654715996875%;
+}
+#ff {
+  left: 55.700934579439256%;
+  top: 20.952380952380953%;
+}
+#rew {
+  left: 67.4766355140187%;
+  top: 14.013605442176871%;
+}
+#play {
+  left: 55.23364485981309%;
+  top: 35.23809523809524%;
+}
+#stop {
+  left: 81.21495327102804%;
+  top: 32.993197278911566%;
+}
+.machine .led {
+  left: 90%;
+  top: 13.197%;
+  width: 2.22%;
+}
+.machine button {
+  rotate: -39.1deg;
+}
+.face :is(.playCap, .stopCap, .ffCap, .rewCap) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.running .playCap,
+.machine:has(#play:active) .playCap,
+.machine:has(#ff:is(:active, [aria-pressed='true'])) .ffCap,
+.machine:has(#rew:is(:active, [aria-pressed='true'])) .rewCap {
+  transform: scale(0.973);
+  filter: brightness(0.88);
+}
+.face .seated {
+  opacity: 0;
+  transition: opacity 0.17s;
+}
+.machine button:is(#ff, #rew):is(:active, :hover) {
+  background: transparent;
+}
+.machine .face :is(.ffCap, .rewCap) {
+  transition: transform 0.22s cubic-bezier(0.15, 1.7, 0.45, 1);
+}
+.machine:has(#ff:is(:active, [aria-pressed='true'])) .face .ffCap,
+.machine:has(#rew:is(:active, [aria-pressed='true'])) .face .rewCap {
+  transform: translateY(1.5px) scale(0.96);
+  filter: none;
+  transition: transform 0.09s;
+}
+.machine:has(#ff:is(:active, [aria-pressed='true'])) .face .ffSeat,
+.machine:has(#rew:is(:active, [aria-pressed='true'])) .face .rewSeat {
+  opacity: 1;
+  transition: opacity 0.09s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .machine .face * {
+    transition: none !important;
+  }
+}
+
+.machine .face .stopCap {
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1.65, 0.38, 1),
+    filter 0.16s;
+}
+.machine .face .stopCap.pressed,
+.machine:has(#stop:active) .face .stopCap {
+  transform: translateY(2px) scale(0.98, 0.93);
+  filter: brightness(0.78);
+  transition:
+    transform 65ms ease-out,
+    filter 65ms ease-out;
+}
+/* Rear panel */
+.backcase {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: 137.383%;
+  aspect-ratio: 1470/1070;
+  opacity: 0;
+  scale: 0.92;
+  pointer-events: none;
+  border-radius: 1.5% / 2%;
+  box-shadow:
+    0 9px 11px -4px #0004,
+    6px 25px 40px -6px #251c1355;
+}
+.rear .machine:before,
+.rear .original {
+  opacity: 0;
+}
+.rear .original {
+  scale: 0.92;
+}
+.backcase::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  filter: contrast(1.05) brightness(0.98);
+  background: url(back.png) center / 104.55% 108.42% no-repeat;
+}
+.rear .backcase {
+  opacity: 1;
+  scale: 1;
+}
+.rear .transport {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: calc(50% + 36.395% + 25px);
+  width: 100%;
+  gap: 6px;
+  pointer-events: auto;
+}
+.rear .machine .transport button {
+  position: static;
+  rotate: none;
+  translate: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+}
+.rear .machine .transport button:hover {
+  background: #8882;
+}
+.rear .machine .transport button:active {
+  transform: scale(0.9);
+}
+.rear .transport svg {
+  display: block;
+  fill: currentColor;
+  stroke-width: 1;
+  width: 18px;
+  height: 18px;
+}
+.rear #rew {
+  order: -1;
+}
+.rear #play {
+  background: #212220;
+  color: white;
+}
+html[data-theme='dark'] .rear #play {
+  background: #eee;
+  color: #222;
+}
+.rear .transport [aria-pressed='true'] {
+  color: #0a9865;
+}
+.rear .running #play .go,
+.rear .machine:not(.running) #play .pause {
+  display: none;
+}
+@media (min-width: 741px) {
+  .backcase {
+    width: min(137.383%, 50vw);
+    transition:
+      opacity 0.19s,
+      scale 0.34s var(--ease),
+      width var(--motion) var(--ease);
+  }
+  .with-list .backcase {
+    width: 100%;
+  }
+  main > section {
+    transition:
+      transform var(--motion) var(--ease),
+      translate var(--motion) var(--ease);
+  }
+  .rear:not(.with-list) > section {
+    translate: clamp(0px, calc(3vw - (100vw - 1100px) * 0.13), 3vw) 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .original,
+  .backcase,
+  main > section,
+  .machine:before {
+    transition: none;
+  }
+}
+@media (min-width: 741px) {
+  .rear .transport {
+    top: calc(50% + min(50cqw, 18.2vw) + 25px);
+    transition: top var(--motion) var(--ease);
+  }
+  .rear.with-list .transport {
+    top: calc(50% + 36.4cqw + 25px);
+  }
+}
+@media (max-width: 740px) {
+  .rear .transport {
+    top: calc(50% + 50cqw + 14px);
+  }
+}
+.rear .transport,
+.machine #tapeKey {
+  display: none;
+}
+.rear .machine #tapeKey {
+  display: block;
+  pointer-events: auto;
+  touch-action: manipulation;
+  left: 15.4%;
+  top: 15.6%;
+  width: 69.2%;
+  height: 40.4%;
+  rotate: none;
+  translate: none;
+  border-radius: 4% 4% 11% 11% / 10% 10% 26% 26%;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+.rear .machine #tapeKey:active {
+  background: rgba(0, 0, 0, 0.065);
+}
+.rear .machine {
+  pointer-events: none;
+}
+.rear .machine .backcase {
+  pointer-events: auto;
+}
+/* Continue the original case grain underneath the transparent decal. */
+.original .cleanSurface {
+  clip-path: inset(60.68% 61.5% 11.12% 3.14%);
+}
+.original .cleanSurface .paper {
+  left: -37.38%;
+  top: 10.5%;
+}
+@media (max-width: 740px) {
+  .machine {
+    width: min(78vw, 37svh, 375px);
+    flex: none;
+  }
+}
+@media (max-width: 740px) {
+  .backcase {
+    width: min(137.383%, 89vw, 460px);
+  }
+  .rear .machine {
+    width: min(89vw, 50.83svh, 460px);
+    aspect-ratio: 1470/1070;
+  }
+  .rear .backcase {
+    width: 100%;
+  }
+}

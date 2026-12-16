@@ -1,0 +1,737 @@
+document.querySelector('#ddViews').outerHTML = `
+<button id="portrait" aria-pressed="true" aria-label="Front">
+  <svg viewBox="0 0 32 28" aria-hidden="true">
+    <rect x="7" y="1.6" width="18" height="24.8" rx="1.3" stroke-width="1.7" />
+    <path d="M9.6 5h4.2M10 23.4h9.3m2.1 0h.8" stroke-width="1.45" />
+    <path d="M16.2 7.9 19 5.5M15.8 12.6l6.5-5.5m-2.9 6 3-2.5" stroke-width="1.65" />
+    <circle cx="22.3" cy="7.1" r="1.25" fill="currentColor" stroke="none" />
+    <path stroke-width="1.5" d="M10.2 17.4h.1m2.2 0h.1m-2.4 2.5h.1m2.2 0h.1m2.2 0h.1" /></svg
+  ><span>Front</span>
+</button>
+<button id="landscape" aria-pressed="false" aria-label="Back">
+  <svg viewBox="0 0 32 28" aria-hidden="true">
+    <rect x="1.4" y="3.4" width="29.2" height="21.2" rx="1.4" stroke-width="1.7" />
+    <path d="M6.2 7.5h19.6V12q0 2.8-2.8 2.8H9q-2.8 0-2.8-2.8Z" stroke-width="1.5" />
+    <g stroke-width="1.5">
+      <circle cx="10.8" cy="11.3" r="1.65" />
+      <circle cx="21.2" cy="11.3" r="1.65" />
+      <path d="M13 18.3h6m-2-1.5 2.3 1.5-2.3 1.5M13.3 22h5.4" />
+    </g></svg
+  ><span>Back</span>
+</button>
+`;
+document.querySelector('#ddBody').outerHTML = `
+<div class="original" role="img" aria-label="Sony Walkman WM-DD">
+          <div class="paper"></div>
+          <div class="cleanSurface"><div class="paper"></div></div>
+          <svg class="face" viewBox="0 0 1070 1470" aria-hidden="true">
+            <defs>
+              <linearGradient id="floor" x1=".2" y1="0" x2=".4" y2="1">
+                <stop stop-color="#272729" />
+                <stop offset=".25" stop-color="#333336" />
+                <stop offset=".8" stop-color="#363639" />
+                <stop offset="1" stop-color="#28282b" />
+              </linearGradient>
+              <linearGradient id="bezel" x2="0" y2="1">
+                <stop stop-color="#202023" />
+                <stop offset=".48" stop-color="#0e0e10" />
+                <stop offset="1" stop-color="#606063" />
+              </linearGradient>
+              <linearGradient id="metal" x1=".28" y1="0" x2=".68" y2="1">
+                <stop stop-color="#bcbcbc" />
+                <stop offset=".17" stop-color="#eee" />
+                <stop offset=".5" stop-color="#d6d6d7" />
+                <stop offset=".83" stop-color="#e9e9e9" />
+                <stop offset="1" stop-color="#bfbfc0" />
+              </linearGradient>
+              <linearGradient id="edge" x1="0" y1="0" x2=".25" y2="1">
+                <stop stop-color="#f8f8f8" />
+                <stop offset=".35" stop-color="#adadae" />
+                <stop offset=".78" stop-color="#848485" />
+                <stop offset="1" stop-color="#e4e4e5" />
+              </linearGradient>
+              <radialGradient id="pin">
+                <stop stop-color="#ececee" />
+                <stop offset=".79" stop-color="#d3d3d5" />
+                <stop offset=".9" stop-color="#eeeef0" />
+                <stop offset="1" stop-color="#99999b" />
+              </radialGradient>
+              <radialGradient id="green">
+                <stop stop-color="#009944" />
+                <stop offset=".88" stop-color="#008f3a" />
+                <stop offset="1" stop-color="#04632e" />
+              </radialGradient>
+              <pattern
+                id="grain"
+                width="3"
+                height="3"
+                patternUnits="userSpaceOnUse"
+                patternTransform="rotate(35)"
+              >
+                <circle cx="1" cy="1" r=".7" fill="#111" opacity=".24" />
+              </pattern>
+              <linearGradient id="flatMetal" x1=".35" y1="0" x2=".47" y2="1">
+                <stop stop-color="#929295" />
+                <stop offset=".15" stop-color="#b0b0b3" />
+                <stop offset=".62" stop-color="#c5c5c7" />
+                <stop offset="1" stop-color="#cbcbcc" />
+              </linearGradient>
+              <radialGradient id="stopPad">
+                <stop stop-color="#303032" />
+                <stop offset=".83" stop-color="#2b2b2d" />
+                <stop offset=".94" stop-color="#222224" />
+                <stop offset="1" stop-color="#101012" />
+              </radialGradient>
+              <radialGradient id="padRing">
+                <stop offset=".72" stop-color="#878788" />
+                <stop offset=".78" stop-color="#ececed" />
+                <stop offset=".87" stop-color="#dcdcdc" />
+                <stop offset=".96" stop-color="#c3c3c4" />
+                <stop offset="1" stop-color="#828284" />
+              </radialGradient>
+              <linearGradient id="leftSeam" x1="0" x2="1" y1="0" y2="0">
+                <stop stop-color="#141416" stop-opacity="0" />
+                <stop offset=".23" stop-color="#151517" />
+                <stop offset=".37" stop-color="#101012" />
+                <stop offset=".46" stop-color="#18181a" />
+                <stop offset=".51" stop-color="#454547" />
+                <stop offset=".6" stop-color="#323234" />
+                <stop offset=".76" stop-color="#2c2c2e" />
+                <stop offset="1" stop-color="#2c2c2e" stop-opacity="0" />
+              </linearGradient>
+              <g id="supportPad">
+                <circle r="36" fill="#2d2d2f" />
+                <circle r="34" fill="#19191a" />
+                <circle r="31.6" fill="url(#padRing)" />
+                <circle r="23" fill="url(#stopPad)" />
+                <circle r="22" fill="url(#grain)" opacity=".3" />
+              </g>
+            </defs>
+            <rect x="16" y="4" width="20" height="1462" fill="url(#leftSeam)" />
+            <defs>
+              <linearGradient id="labelInk" x2=".25" y2="1">
+                <stop stop-color="#fa854d" />
+                <stop offset="1" stop-color="#f27640" />
+              </linearGradient>
+            </defs>
+            <g aria-label="It's a Sony">
+              <rect
+                x="35"
+                y="894"
+                width="372"
+                height="409"
+                rx="0"
+                stroke-linejoin="miter"
+                fill="#010206"
+                fill-opacity=".04"
+                stroke="#09090a"
+                stroke-opacity=".58"
+                stroke-width="2"
+              />
+              <rect
+                x="36.5"
+                y="895.5"
+                width="369"
+                height="406"
+                rx="0"
+                stroke-linejoin="miter"
+                fill="none"
+                stroke="#fff"
+                stroke-opacity=".18"
+                stroke-width="2.2"
+              />
+              <g transform="translate(5 1) scale(.97 1)" fill="url(#labelInk)">
+                <circle cx="80" cy="933" r="9" />
+                <circle cx="126" cy="933" r="12.5" />
+                <circle cx="172" cy="933" r="14.5" />
+                <circle cx="217" cy="933" r="16.5" />
+                <circle cx="263" cy="933" r="18" />
+                <circle cx="309" cy="933" r="18.5" />
+                <circle cx="80" cy="977" r="9" />
+                <circle cx="126" cy="977" r="12.5" />
+                <circle cx="172" cy="977" r="14.5" />
+                <circle cx="217" cy="977" r="16.5" />
+                <circle cx="263" cy="977" r="18" />
+                <circle cx="80" cy="1021" r="9" />
+                <circle cx="126" cy="1021" r="12.5" />
+                <circle cx="172" cy="1021" r="14.5" />
+                <circle cx="217" cy="1021" r="16.5" />
+                <circle cx="263" cy="1021" r="18" />
+                <circle cx="80" cy="1065" r="9" />
+                <circle cx="126" cy="1065" r="12.5" />
+                <circle cx="172" cy="1065" r="14.5" />
+                <circle cx="217" cy="1065" r="16.5" />
+                <circle cx="263" cy="1065" r="18" />
+                <circle cx="309" cy="1065" r="18.5" />
+                <circle cx="80" cy="1109" r="9" />
+                <circle cx="126" cy="1109" r="12.5" />
+                <circle cx="172" cy="1109" r="14.5" />
+                <circle cx="217" cy="1109" r="16.5" />
+                <circle cx="263" cy="1109" r="18" />
+                <circle cx="309" cy="1109" r="18.5" />
+                <circle cx="354" cy="1109" r="19" />
+                <circle cx="80" cy="1153" r="9" />
+                <circle cx="126" cy="1153" r="12.5" />
+                <circle cx="172" cy="1153" r="14.5" />
+                <circle cx="217" cy="1153" r="16.5" />
+                <circle cx="263" cy="1153" r="18" />
+                <circle cx="309" cy="1153" r="18.5" />
+                <circle cx="354" cy="1153" r="19" />
+                <circle cx="80" cy="1197" r="9" />
+                <circle cx="126" cy="1197" r="12.5" />
+                <circle cx="172" cy="1197" r="14.5" />
+                <circle cx="217" cy="1197" r="16.5" />
+                <circle cx="263" cy="1197" r="18" />
+                <circle cx="309" cy="1197" r="18.5" />
+              </g>
+              <g
+                transform="translate(6 -94) scale(.98 1.075)"
+                fill="none"
+                stroke="#ad6357"
+                stroke-width="3.5"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path
+                  d="M79 1227v45 M94 1229v36q0 9 8 6 M86 1238h16 M106 1227v5l-2 5
+M130 1246c-1-12-24-11-24 0 0 12 25 5 25 17 0 12-26 13-27-1
+M151 1247c0-13 25-13 25-1v22q0 4 4 3 M176 1248c0 8-26 1-26 15 0 13 26 11 26-3
+M230 1238c-2-17-31-15-31-1 0 17 32 7 32 23 0 17-33 17-34 0
+M266 1255a15 17 0 1 1-30 0 15 17 0 1 1 30 0
+M272 1238v34 M272 1251c0-16 24-19 24-2v23
+M300 1238l14 34 M328 1238l-16 39q-3 8-11 6"
+                />
+              </g>
+            </g>
+            <use href="#supportPad" x="549" y="64" />
+            <use href="#supportPad" x="1005" y="64" />
+
+            <g transform="translate(664 255) rotate(-39.1)">
+              <rect
+                x="-188"
+                y="-67"
+                width="376"
+                height="134"
+                rx="67"
+                fill="url(#floor)"
+                stroke="url(#bezel)"
+                stroke-width="5"
+              />
+              <rect
+                x="-184"
+                y="-63"
+                width="368"
+                height="126"
+                rx="63"
+                fill="none"
+                stroke="#151518"
+                stroke-width="2.3"
+              />
+            </g>
+            <g transform="translate(596 308)">
+              <circle r="38" fill="#161618" stroke="#39393b" stroke-width="2" />
+              <circle r="34" fill="#0a0a0c" stroke="#242427" stroke-width="2" />
+              <circle class="seated ffSeat" r="39" fill="url(#floor)" />
+              <g class="ffCap">
+                <circle r="29" fill="url(#pin)" stroke="url(#edge)" stroke-width="2" />
+                <circle r="25" fill="none" stroke="#f4f4f4" stroke-opacity=".5" stroke-width="1.3" />
+                <circle
+                  class="seated ffSeat"
+                  r="29"
+                  fill="url(#flatMetal)"
+                  stroke="#18181a"
+                  stroke-width="2.8"
+                />
+              </g>
+            </g>
+            <g transform="translate(722 206)">
+              <circle r="38" fill="#161618" stroke="#39393b" stroke-width="2" />
+              <circle r="34" fill="#0a0a0c" stroke="#242427" stroke-width="2" />
+              <circle class="seated rewSeat" r="39" fill="url(#floor)" />
+              <g class="rewCap">
+                <circle r="29" fill="url(#pin)" stroke="url(#edge)" stroke-width="2" />
+                <circle r="25" fill="none" stroke="#f4f4f4" stroke-opacity=".5" stroke-width="1.3" />
+                <circle
+                  class="seated rewSeat"
+                  r="29"
+                  fill="url(#flatMetal)"
+                  stroke="#18181a"
+                  stroke-width="2.8"
+                />
+              </g>
+            </g>
+            <g transform="translate(591 518)">
+              <g transform="rotate(-39.1)">
+                <rect
+                  x="-139"
+                  y="-56"
+                  width="278"
+                  height="112"
+                  rx="56"
+                  fill="url(#floor)"
+                  stroke="#2e2e30"
+                  stroke-width="2"
+                />
+                <rect
+                  x="-132"
+                  y="-50"
+                  width="264"
+                  height="100"
+                  rx="50"
+                  fill="#131315"
+                  stroke="#303033"
+                  stroke-width="3"
+                />
+                <rect
+                  x="-126.5"
+                  y="-44.5"
+                  width="253"
+                  height="89"
+                  rx="44.5"
+                  fill="#08080a"
+                  stroke="#1f1f20"
+                  stroke-width="2"
+                />
+                <g class="playCap">
+                  <rect
+                    x="-120"
+                    y="-38"
+                    width="240"
+                    height="76"
+                    rx="38"
+                    fill="url(#metal)"
+                    stroke="url(#edge)"
+                    stroke-width="3"
+                  />
+                  <circle cx="-82" r="29.4" fill="url(#green)" stroke="#525654" stroke-width="2.2" />
+                  <circle cx="-82" r="27.5" fill="url(#grain)" />
+                  <g transform="scale(3)">
+                    <path
+                      d="M-9 4.5v-9h4.3c3.9 0 3.9 4.9 0 4.9H-9M.8-4.5v9h6M9.3 4.5l3.9-9h.7l3.9 9M10.6 1.6h5.9M19.5-4.5l3.9 5 3.9-5M23.4.5v4"
+                      fill="none"
+                      stroke="#303032"
+                      stroke-width="1.1"
+                      stroke-linejoin="round"
+                      stroke-linecap="square"
+                    />
+                  </g>
+                </g>
+              </g>
+            </g>
+            <g transform="translate(869 485)">
+              <g transform="rotate(-39.1)">
+                <rect
+                  x="-191"
+                  y="-67.5"
+                  width="382"
+                  height="135"
+                  rx="67.5"
+                  fill="url(#floor)"
+                  stroke="url(#bezel)"
+                  stroke-width="4"
+                />
+                <rect
+                  x="-117"
+                  y="-38"
+                  width="234"
+                  height="76"
+                  rx="38"
+                  fill="#131315"
+                  stroke="#303033"
+                  stroke-width="3"
+                />
+                <rect
+                  x="-111.5"
+                  y="-32.5"
+                  width="223"
+                  height="65"
+                  rx="32.5"
+                  fill="#08080a"
+                  stroke="#1f1f20"
+                  stroke-width="2"
+                />
+                <g class="stopCap">
+                  <rect
+                    x="-105"
+                    y="-26"
+                    width="210"
+                    height="52"
+                    rx="26"
+                    fill="url(#metal)"
+                    stroke="url(#edge)"
+                    stroke-width="3"
+                  />
+                  <g transform="scale(2.9)">
+                    <path
+                      d="M-11.8-2.4c-.45-3.4-7.1-3.5-7.1.05 0 3.05 7.4 1.6 7.4 4.55 0 3.5-7.3 3.3-7.7-.05M-9-4.6h8m-4 0v9M5.4-4.8C-.4-4.8-.4 4.6 5.4 4.6S11.2-4.8 5.4-4.8ZM13 4.4v-9h4.1c4.1 0 4.1 5.1 0 5.1H13"
+                      stroke="#303032"
+                      stroke-width="1.12"
+                      stroke-linecap="square"
+                      fill="none"
+                    />
+                  </g>
+                </g>
+              </g>
+            </g>
+            <g transform="translate(963 194)">
+              <circle r="51" fill="#171719" stroke="#202024" stroke-width="4" />
+              <circle r="45" fill="#101013" stroke="url(#metal)" stroke-width="6" />
+              <circle r="14" fill="#3c0e12" stroke="#070709" stroke-width="3" />
+              <circle r="10" fill="#611519" />
+              <ellipse cx="-3" cy="-3" rx="4" ry="2.6" fill="#d3959a" opacity=".72" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Cassette window -->
+        <div class="backcase" role="group" aria-label="Sony Walkman WM-DD rear view" aria-hidden="true">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 1408 986"
+            preserveAspectRatio="none"
+            style="position: absolute; inset: 0; width: 100%; height: 100%; stroke: none; fill: none"
+          >
+            <defs>
+              <clipPath id="port">
+                <path
+                  d="M263 181H1145Q1163 181 1163 200V428Q1163 521 1070 521H339Q245 521 245 428V200Q245 181 263 181Z"
+                />
+              </clipPath>
+              <clipPath id="slot"><path d="M240 239H1170V463H240Z" /></clipPath>
+              <linearGradient id="shell" x2=".15" y2="1">
+                <stop stop-color="#020611" />
+                <stop offset=".15" stop-color="#182339" />
+                <stop offset=".7" stop-color="#0b1426" />
+                <stop offset="1" stop-color="#111d33" />
+              </linearGradient>
+              <radialGradient id="film">
+                <stop stop-color="#161211" />
+                <stop offset=".68" stop-color="#211b1a" />
+                <stop offset=".95" stop-color="#342b28" />
+                <stop offset="1" stop-color="#130e0e" />
+              </radialGradient>
+              <radialGradient id="nylon">
+                <stop stop-color="#aaa49d" />
+                <stop offset=".49" stop-color="#faf8ef" />
+                <stop offset=".66" stop-color="#d5cfc7" />
+                <stop offset=".71" stop-color="#fdfaf4" />
+                <stop offset=".89" stop-color="#eae5dc" />
+                <stop offset=".96" stop-color="#f8f5ec" />
+                <stop offset="1" stop-color="#aaa6a2" />
+              </radialGradient>
+              <linearGradient id="chrome" x1="0" y1="0" x2=".9" y2=".8">
+                <stop stop-color="#111" />
+                <stop offset=".24" stop-color="#fff" />
+                <stop offset=".4" stop-color="#676463" />
+                <stop offset=".67" stop-color="#eeeae6" />
+                <stop offset=".9" stop-color="#353233" />
+                <stop offset="1" stop-color="#ccc" />
+              </linearGradient>
+              <linearGradient id="glass" x1="0" y1=".15" x2="1" y2=".47">
+                <stop stop-color="#fff" stop-opacity=".03" />
+                <stop offset=".16" stop-color="#fff" stop-opacity=".22" />
+                <stop offset=".32" stop-color="#fff" stop-opacity=".05" />
+                <stop offset=".63" stop-color="#000" stop-opacity=".09" />
+                <stop offset=".96" stop-color="#fff" stop-opacity=".14" />
+                <stop offset="1" stop-color="#07060c" stop-opacity=".3" />
+              </linearGradient>
+              <linearGradient id="lip" x2="0" y2="1">
+                <stop stop-color="#000" stop-opacity=".84" />
+                <stop offset=".11" stop-color="#000" stop-opacity="0" />
+                <stop offset=".88" stop-color="#000" stop-opacity="0" />
+                <stop offset="1" stop-color="#000" stop-opacity=".6" />
+              </linearGradient>
+              <pattern id="knurl" width="4" height="5" patternUnits="userSpaceOnUse">
+                <path d="M0 1h4" stroke="#bbb" stroke-opacity=".22" />
+              </pattern>
+              <g id="tdkWheel">
+                <circle r="171" fill="url(#nylon)" stroke="#aca89f" stroke-width="3" />
+                <circle r="108" stroke="white" stroke-width="3" opacity=".5" />
+                <circle r="158" stroke="#b4aca1" stroke-width="2" opacity=".55" />
+                <rect
+                  x="122"
+                  y="-17"
+                  width="31"
+                  height="34"
+                  rx="6"
+                  transform="rotate(40)"
+                  fill="#79726c"
+                  fill-opacity=".64"
+                  stroke="#fcf9f3"
+                  stroke-width="2"
+                />
+                <rect
+                  x="122"
+                  y="-17"
+                  width="31"
+                  height="34"
+                  rx="6"
+                  transform="rotate(60)"
+                  fill="#79726c"
+                  fill-opacity=".64"
+                  stroke="#fcf9f3"
+                  stroke-width="2"
+                />
+                <rect
+                  x="122"
+                  y="-17"
+                  width="31"
+                  height="34"
+                  rx="6"
+                  transform="rotate(80)"
+                  fill="#79726c"
+                  fill-opacity=".64"
+                  stroke="#fcf9f3"
+                  stroke-width="2"
+                />
+                <rect
+                  x="122"
+                  y="-17"
+                  width="31"
+                  height="34"
+                  rx="6"
+                  transform="rotate(100)"
+                  fill="#79726c"
+                  fill-opacity=".64"
+                  stroke="#fcf9f3"
+                  stroke-width="2"
+                />
+                <rect
+                  x="122"
+                  y="-17"
+                  width="31"
+                  height="34"
+                  rx="6"
+                  transform="rotate(120)"
+                  fill="#79726c"
+                  fill-opacity=".64"
+                  stroke="#fcf9f3"
+                  stroke-width="2"
+                />
+                <rect
+                  x="122"
+                  y="-17"
+                  width="31"
+                  height="34"
+                  rx="6"
+                  transform="rotate(140)"
+                  fill="#79726c"
+                  fill-opacity=".64"
+                  stroke="#fcf9f3"
+                  stroke-width="2"
+                />
+                <rect
+                  x="122"
+                  y="-17"
+                  width="31"
+                  height="34"
+                  rx="6"
+                  transform="rotate(160)"
+                  fill="#79726c"
+                  fill-opacity=".64"
+                  stroke="#fcf9f3"
+                  stroke-width="2"
+                />
+                <rect
+                  x="122"
+                  y="-17"
+                  width="31"
+                  height="34"
+                  rx="6"
+                  transform="rotate(180)"
+                  fill="#79726c"
+                  fill-opacity=".64"
+                  stroke="#fcf9f3"
+                  stroke-width="2"
+                />
+                <rect
+                  x="122"
+                  y="-17"
+                  width="31"
+                  height="34"
+                  rx="6"
+                  transform="rotate(200)"
+                  fill="#79726c"
+                  fill-opacity=".64"
+                  stroke="#fcf9f3"
+                  stroke-width="2"
+                />
+                <rect
+                  x="122"
+                  y="-17"
+                  width="31"
+                  height="34"
+                  rx="6"
+                  transform="rotate(220)"
+                  fill="#79726c"
+                  fill-opacity=".64"
+                  stroke="#fcf9f3"
+                  stroke-width="2"
+                />
+                <rect
+                  x="122"
+                  y="-17"
+                  width="31"
+                  height="34"
+                  rx="6"
+                  transform="rotate(240)"
+                  fill="#79726c"
+                  fill-opacity=".64"
+                  stroke="#fcf9f3"
+                  stroke-width="2"
+                />
+                <rect
+                  x="122"
+                  y="-17"
+                  width="31"
+                  height="34"
+                  rx="6"
+                  transform="rotate(260)"
+                  fill="#79726c"
+                  fill-opacity=".64"
+                  stroke="#fcf9f3"
+                  stroke-width="2"
+                />
+                <rect
+                  x="122"
+                  y="-17"
+                  width="31"
+                  height="34"
+                  rx="6"
+                  transform="rotate(280)"
+                  fill="#79726c"
+                  fill-opacity=".64"
+                  stroke="#fcf9f3"
+                  stroke-width="2"
+                />
+                <rect
+                  x="122"
+                  y="-17"
+                  width="31"
+                  height="34"
+                  rx="6"
+                  transform="rotate(300)"
+                  fill="#79726c"
+                  fill-opacity=".64"
+                  stroke="#fcf9f3"
+                  stroke-width="2"
+                />
+                <rect
+                  x="122"
+                  y="-17"
+                  width="31"
+                  height="34"
+                  rx="6"
+                  transform="rotate(320)"
+                  fill="#79726c"
+                  fill-opacity=".64"
+                  stroke="#fcf9f3"
+                  stroke-width="2"
+                />
+                <path
+                  d="M126 -41Q141 -40 160 -47Q176 0 160 47L128 38Q138 0 126 -41"
+                  fill="#e13523"
+                  stroke="#b42b1e"
+                  stroke-width="3"
+                />
+                <path d="M146 -30Q156 0 146 30" stroke="#9c2315" stroke-width="6" />
+                <path d="M155 -33Q164 0 154 32" stroke="#ff9582" stroke-width="3" />
+                <circle r="76" fill="url(#chrome)" stroke="#b7b5b0" stroke-width="3" />
+                <circle r="68" fill="#eae7df" />
+                <circle r="60" fill="#171619" stroke="#827e7c" stroke-width="3" />
+                <circle r="45" fill="#312e2e" stroke="#09090a" stroke-width="8" />
+                <path d="M-10 -68h20l-2 19H-8Z" transform="rotate(0)" fill="#e6e2d9" />
+                <path d="M-10 -68h20l-2 19H-8Z" transform="rotate(60)" fill="#e6e2d9" />
+                <path d="M-10 -68h20l-2 19H-8Z" transform="rotate(120)" fill="#e6e2d9" />
+                <path d="M-10 -68h20l-2 19H-8Z" transform="rotate(180)" fill="#e6e2d9" />
+                <path d="M-10 -68h20l-2 19H-8Z" transform="rotate(240)" fill="#e6e2d9" />
+                <path d="M-10 -68h20l-2 19H-8Z" transform="rotate(300)" fill="#e6e2d9" />
+              </g>
+              <g id="bearing">
+                <circle r="31" fill="#110f11" />
+                <circle r="25" fill="url(#chrome)" />
+                <circle r="16" fill="#817c78" />
+                <circle r="12" fill="url(#chrome)" />
+                <circle r="5" fill="#262425" />
+              </g>
+            </defs>
+            <g clip-path="url(#port)">
+              <rect x="240" y="180" width="930" height="350" fill="url(#shell)" />
+              <rect x="240" y="181" width="930" height="49" fill="url(#knurl)" opacity=".27" />
+              <rect x="1051" y="184" width="76" height="46" fill="#656973" />
+              <rect x="1051" y="184" width="76" height="46" fill="url(#knurl)" />
+              <text
+                x="1089"
+                y="225"
+                text-anchor="middle"
+                fill="#131d2f"
+                font-family="Arial"
+                font-size="46"
+              >
+                A
+              </text>
+              <g clip-path="url(#slot)">
+                <rect x="240" y="233" width="930" height="235" fill="#837f7a" />
+                <circle id="supply" cx="428" cy="351" r="268" fill="url(#film)" />
+                <circle id="takeup" cx="970" cy="351" r="174" fill="url(#film)" />
+                <g transform="translate(428 351)">
+                  <g id="wheelL"><use href="#tdkWheel" /></g>
+                  <use href="#bearing" />
+                </g>
+                <g transform="translate(970 351)">
+                  <g id="wheelR"><use href="#tdkWheel" /></g>
+                  <use href="#bearing" />
+                </g>
+                <path
+                  d="M617 246v210m33 0V246m33 0v210m33 0V246m33 0v210m33 0V246"
+                  stroke="#fff"
+                  stroke-opacity=".38"
+                  stroke-width="3"
+                />
+                <path
+                  d="M615 246v210m33 0V246m33 0v210m33 0V246m33 0v210m33 0V246"
+                  stroke="#282321"
+                  stroke-opacity=".48"
+                  stroke-width="2"
+                />
+                <rect x="240" y="238" width="930" height="226" fill="url(#lip)" />
+                <path d="M247 248h914M247 455h914" stroke="#eee" stroke-opacity=".39" stroke-width="2" />
+              </g>
+              <g fill="#e3dfd6" font-family="Arial" font-weight="bold">
+                <path
+                  d="M334 473H1074M334 514H1074"
+                  stroke="#e5dfd6"
+                  stroke-width="5"
+                  stroke-linecap="butt"
+                />
+                <path
+                  d="M370 480l15 26h-30zM354 487h32l-16 20z"
+                  fill="none"
+                  stroke="#e3dfd6"
+                  stroke-width="2"
+                />
+                <text
+                  x="391"
+                  y="506"
+                  font-size="34"
+                  font-family="Georgia"
+                  textLength="105"
+                  lengthAdjust="spacingAndGlyphs"
+                >
+                  TDK
+                </text>
+                <rect x="525" y="484" width="53" height="18" />
+                <text x="593" y="504" font-size="27" textLength="305" lengthAdjust="spacingAndGlyphs">
+                  Metal Position TYPE Ⅳ
+                </text>
+                <text x="915" y="506" font-size="34" textLength="143" lengthAdjust="spacingAndGlyphs">
+                  MA-X46
+                </text>
+              </g>
+              <rect x="240" y="180" width="930" height="350" fill="url(#glass)" />
+              <rect x="240" y="180" width="930" height="345" fill="url(#lip)" opacity=".63" />
+            </g>
+          </svg>
+          <button id="tapeKey" type="button" aria-label="Play via cassette window"></button>
+        </div>
+`;
