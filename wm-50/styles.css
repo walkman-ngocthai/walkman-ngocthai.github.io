@@ -1,0 +1,59 @@
+body.wm50 main .machine {
+  width: min(38vw, 415px, 59vh);
+  aspect-ratio: 760 / 980;
+  pointer-events: auto;
+  cursor: pointer;
+}
+body.wm50 .machine::before {
+  inset: 2% 3% 1.5%;
+  opacity: 1;
+  border-radius: 4%;
+}
+body.wm50 .machine :is(.original,.backcase) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  aspect-ratio: auto;
+  translate: none;
+  pointer-events: none;
+  filter: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+body.wm50 .machine .backcase { background: url(back.png) center / contain no-repeat; }
+body.wm50 .original::after { border: 0; box-shadow: none; content: ""; position: absolute; inset: 0; background: url(front.png) center / contain no-repeat; }
+body.wm50 .backcase::before { content: none; }
+body.wm50 .original > svg {
+  width: 100%; height: 100%;
+  stroke: none; fill: none; stroke-width: 1;
+  stroke-linejoin: miter; stroke-linecap: butt;
+}
+body.wm50 main.rear > section { translate: none; }
+body.wm50 .transport { display: contents; }
+body.wm50 .transport :is(svg,.led) { display: none; }
+body.wm50 main:not(.rear) #tapeKey {
+  display: block;
+  top: 50.3%; left: 33.2%;
+  width: 55.2%; height: 82.8%;
+  rotate: none;
+  border-radius: 45% 55% 55% 45% / 25% 33% 33% 25%;
+  touch-action: manipulation;
+}
+body.wm50 main.rear #tapeKey { display: none; }
+body.wm50 :is(#play,.playCap) { --y: 22.35%; }
+body.wm50 :is(#stop,.stopCap) { --y: 31.94%; }
+body.wm50 :is(#ff,.ffCap) { --y: 41.53%; }
+body.wm50 :is(#rew,.rewCap) { --y: 51.12%; }
+
+body.wm50 { --front-key: 96%; --rear-key: 4%; }
+body.wm50 .machine .edgeKey {
+  height: 1.85%; width: 2.8%; z-index: 1;
+  background: linear-gradient(#151822, #eae7e1 17%, #7d7772 43%, #fff 64%, #3c424d 86%, #10141e);
+  box-shadow: inset 0 0 0 .5px #111a;
+}
+body.wm50 .original .edgeKey { left: auto; right: 0; transform-origin: left; border-radius: 0 24% 24% 0; }
+body.wm50 .backcase .edgeKey { left: 0; right: auto; transform-origin: right; border-radius: 24% 0 0 24%; }
+@media (max-width:740px) {
+  body.wm50 main .machine { width: min(78vw, 40svh, 375px); }
+}
