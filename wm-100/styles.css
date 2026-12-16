@@ -1,0 +1,50 @@
+body.wm100 main .machine {
+  width: min(35vw, 372px, 49vh);
+  aspect-ratio: 630 / 980;
+  pointer-events: auto;
+  cursor: pointer;
+}
+body.wm100 .machine::before {
+  inset: 2% 3% 1.5%;
+  opacity: 1;
+  border-radius: 1.5%;
+}
+body.wm100 .machine :is(.original,.backcase) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  aspect-ratio: auto;
+  translate: none;
+  pointer-events: none;
+  filter: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: url(front.png) center / contain no-repeat;
+}
+body.wm100 .machine .backcase { background-image: url(back.png); }
+body.wm100 .original::after { content: none; }
+body.wm100 .backcase::before { content: none; }
+body.wm100 .original > svg {
+  width: 100%; height: 100%;
+  stroke: none; fill: none; stroke-width: 1;
+  stroke-linejoin: miter; stroke-linecap: butt;
+}
+body.wm100 main.rear > section { translate: none; }
+body.wm100 .transport { display: contents; }
+body.wm100 .transport :is(svg,.led) { display: none; }
+body.wm100 main:not(.rear) #tapeKey {
+  display: block;
+  top: 46.94%; left: 50%;
+  width: 76%; height: 13.4%;
+  rotate: -63.435deg;
+  border-radius: 3px;
+  touch-action: manipulation;
+}
+body.wm100 main.rear #tapeKey { display: none; }
+body.wm100 :is(#play,.playCap) { --y: 21.4%; }
+body.wm100 :is(#stop,.stopCap) { --y: 31%; }
+body.wm100 :is(#ff,.ffCap) { --y: 39.3%; }
+body.wm100 :is(#rew,.rewCap) { --y: 47%; }
+@media (max-width:740px) {
+  body.wm100 main .machine { width: min(74vw, 34svh, 350px); }
+}
