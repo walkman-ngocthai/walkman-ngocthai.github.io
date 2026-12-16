@@ -12,7 +12,26 @@ body.d6c .machine :is(.original,.backcase) {
   box-shadow:none; border-radius:0;
 }
 body.d6c .machine .backcase { background-image:url(back.png); }
-body.d6c .backcase::before, body.d6c .original::after,body.d6c .led { display:none; }
+body.d6c .backcase::before, body.d6c .led { display:none; }
+/* TDK MA-X46 is Type IV. Swap the two printed indicator windows from
+   front.png (1080 × 640) without moving the labels or the Dolby selector. */
+body.d6c .original::before, body.d6c .original::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  border: 0;
+  box-shadow: none;
+  pointer-events: none;
+}
+body.d6c .original::before {
+  clip-path: inset(23.75% 3.3333% 74.0625% 94.4444%);
+  transform: translateY(-10.625%);
+}
+body.d6c .original::after {
+  clip-path: inset(13.125% 3.3333% 84.6875% 94.4444%);
+  transform: translateY(10.625%);
+}
 body.d6c .original :is(#d3Reset,#d3Pause,#d6Door) {
   rotate:none; translate:none; pointer-events:auto; border-radius:3px;
   touch-action:none; background:none; transform:none;
