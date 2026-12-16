@@ -1,0 +1,252 @@
+body.wm3 { --front-key:96%; --rear-key:4%; }
+body.wm3 main .machine {
+  width:min(36vw,394px,53vh); aspect-ratio:700/1000;
+  pointer-events:auto; cursor:pointer;
+}
+body.wm3 .machine::before { inset:4% 4% 1%; opacity:1; border-radius:3%; }
+body.wm3 .machine :is(.original,.backcase) {
+  position:absolute; inset:0; width:100%; aspect-ratio:auto;
+  translate:none; pointer-events:none; filter:none; background:none;
+  border:0; border-radius:0; box-shadow:none; overflow:visible;
+}
+
+body.wm3 .wm3-shell, body.wm3 .machine .backcase, body.wm3 .original::after { filter:brightness(.8); }
+body.wm3 .machine .backcase::before {
+  content:""; z-index:1; filter:none;
+  background:url(back.svg?v=keys7) center/contain no-repeat;
+}
+body.wm3 main:not(.rear) .machine {
+  aspect-ratio:640/1000;
+  width:min(33vw,360px,48.46vh);
+}
+body.wm3 main:not(.rear) .machine::before { inset:4% 1% 1%; }
+body.wm3 .original::after {
+  inset:1.6% auto auto 24%; width:12.5%; height:1.7%;
+  background:linear-gradient(90deg,#827e78,#e5dfd5 6%,#faf7ed 88%,#aca69e);
+  border:0; border-radius:5% 5% 0 0;
+  box-shadow:inset 0 1px #fff9,inset 0 -2px 2px #0005;
+}
+.wm3-shell {
+  position:absolute; inset:3.2% 0 0; overflow:hidden;
+  border-radius:2.2% 1.2% 1.2% 2.2% / 1.4%;
+  background:#303032;
+}
+/* The DD .paper rule supplies both the original PNG and contrast.
+   Each quadrant samples x=4–41%, y=10–60%, clear of printing and keys. */
+.wm3-paint {
+  position:absolute; inset:0 18% 0 0; overflow:hidden; background:#303032;
+}
+.wm3 .backcase .wm3-paint {
+  inset:3.1% 3% 1.1% 21.5%; border-radius:0 3% 3% 0 / 1.8%;
+}
+.wm3-paint .paper {
+  width:50.1%; height:50.1%; background-size:270.27% 200%;
+  background-position:6.3492% 20%; background-repeat:no-repeat;
+}
+.wm3-paint .paper:nth-child(even) { left:auto; right:0; transform:scaleX(-1); }
+.wm3-paint .paper:nth-child(n+3) { top:auto; bottom:0; scale:1 -1; }
+.wm3-shell::after {
+  content:""; position:absolute; inset:0; border-radius:inherit;
+  background:url(front.svg?v=ddfinish) center/100% 100% no-repeat;
+  box-shadow:inset 1px 1px 1px #fff4,inset 0 -2px 2px #0006,inset -1px 0 #0004;
+}
+/* Continuous bezel covers the irregular lip in the rectified photograph. */
+.wm3-bezel {
+  position:absolute; left:17.8%; top:33%; width:34.2%; height:50.4%;
+  border-radius:12.8% / 5.56%;
+  background:linear-gradient(155deg,#272729,#161618 33%,#202022 75%,#343436);
+  box-shadow:inset 0 0 0 .65px #101012,0 .55px .7px #ffffff45;
+}
+.wm3-glass {
+  position:absolute; left:19.65%; top:34.2%; width:30.5%; height:48%;
+  overflow:hidden; border-radius:8.5% / 3.46%;
+}
+.wm3-window {
+  position:absolute; left:19.05%; top:25.95%; width:37.2%; height:64.72%;
+  overflow:hidden; border-radius:2.5% / 1%; filter:brightness(.81);
+}
+.wm3-window svg {
+  position:absolute; left:50%; top:50%; translate:-50% -50%; rotate:-90deg;
+  width:271.85%; height:36.79%;
+}
+.wm3-bay {
+  position:absolute; left:0; top:18.5%; width:82%; height:81.5%;
+  border-bottom-left-radius:3% 2%; background:#101013 url(bay.svg?v=d6c) center/100% 100% no-repeat;
+}
+.wm3-lid, .wm3-cover { position:absolute; inset:0; }
+.wm3-cover {
+  -webkit-mask:url(cover-mask.svg) center/100% 100% no-repeat;
+  mask:url(cover-mask.svg) center/100% 100% no-repeat;
+}
+.wm3-lid { transform-origin:left 59%; transition:transform .42s var(--ease); }
+.wm3-open .wm3-lid { transform:perspective(1800px) rotateY(-88deg); }
+@media(prefers-reduced-motion:reduce) { .wm3-lid {transition:none} }
+body.wm3 .machine #wm3Door {
+  left:0; top:18.5%; width:82%; height:81.5%; translate:none; rotate:none;
+  background:none; border:0; padding:0; pointer-events:auto;
+}
+body.wm3 main.rear #wm3Door {display:none}
+body.wm3 main:not(.rear) .machine #tapeKey {z-index:2}
+.wm3-glass {
+  background:rgba(9,9,17,.14);
+  box-shadow:inset 0 0 0 1px #111,inset 0 1px 3px #0009;
+}
+body.wm3 main.rear > section { translate:none }
+body.wm3 .transport { display:contents }
+body.wm3 .transport :is(svg,.led), body.wm3 main.rear #tapeKey { display:none }
+body.wm3 main:not(.rear) #tapeKey {
+  display:block; left:34.9%; top:58.2%; width:31%; height:48%;
+  border-radius:5%; rotate:none; touch-action:manipulation;
+}
+/* Rear elevation, in the same top-to-bottom order as the side panel. */
+body.wm3 :is(#ff,.ffCap) { --y:7.1%; }
+body.wm3 :is(#rew,.rewCap) { --y:15.2%; }
+body.wm3 :is(#play,.playCap) { --y:25.9%; }
+body.wm3 :is(#stop,.stopCap) { --y:23.5%; }
+body.wm3 .machine .backcase .edgeKey {
+  left:1.75%; right:auto; width:6%; height:5.7%; z-index:3;
+  transform-origin:right; border-radius:14% 3% 3% 14%;
+  background:
+    linear-gradient(90deg,#554d42,#cec4b4 9%,#9c9283 23%,#b7aea1 83%,#72695d),
+    #aaa195;
+  box-shadow:inset 0 1px #f1eade,inset 0 -1px #5a5249,0 1px 1px #16120f;
+}
+body.wm3 .backcase .edgeKey::before {
+  content:""; position:absolute; inset:10% 32% 10% 8%;
+  background:repeating-linear-gradient(0deg,#403a3488 0 .24cqw,#f6eee077 .25cqw .5cqw);
+}
+body.wm3 .machine .backcase .playCap {height:12.5%;left:1.25%;width:6.5%}
+body.wm3 .machine .backcase .stopCap {
+  left:0; width:3%; height:17.5%; z-index:2;
+  background:linear-gradient(90deg,#151515,#504e49 26%,#1c1b19);
+  box-shadow:inset 0 1px #888,inset 0 -1px #151515;
+}
+body.wm3 .backcase .stopCap::before {display:none}
+body.wm3 main.rear .machine .transport :is(#play,#ff,#rew) {
+  left:6.75%; width:11%; height:8%; border-radius:0;
+}
+body.wm3 main.rear .machine .transport #play {height:13.4%}
+body.wm3 main.rear .machine .transport #stop {
+  left:-1.75%; width:6%; height:17.5%; border-radius:0;
+}
+body.wm3 main.rear .machine.running .transport #stop {
+  left:-.875%; width:7.75%; z-index:1;
+}
+@media(max-width:740px) { body.wm3 main .machine { width:min(76vw,38svh,365px) } }
+@media(max-width:740px) { body.wm3 main:not(.rear) .machine { width:min(70vw,35svh,330px) } }
+@media(max-height:470px) { .model-options { max-height:76svh; overflow:auto } }
+
+/* Front 640, air gap 40, right elevation 209, all on a 1000-unit canvas. */
+body.wm3 main:not(.rear) .machine {
+  aspect-ratio:889/1000; width:min(44vw,500px,67.3vh);
+}
+body.wm3 main:not(.rear) .machine::before {inset:4% 29% 1% 1%}
+body.wm3 main .machine .original {width:71.991%}
+body.wm3 main:not(.rear) .machine #tapeKey {left:25.13%;width:22.32%}
+body.wm3 .machine .wm3-edge {
+  left:99.9%; top:14.75%; width:3.6%; height:17.7%; padding:0;
+  pointer-events:auto; translate:none; rotate:none; border-radius:0 12% 12% 0;
+  background:none; touch-action:manipulation;
+}
+/* Only the cap moves, so the pointer stays over the button on release. */
+.wm3-edge .stopCap {
+  position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:linear-gradient(90deg,#111,#494847 42%,#353434 87%,#161616);
+  box-shadow:inset 0 1px #888,inset 0 -1px #171717;
+  transform-origin:left; transition:scale .12s;
+}
+body.wm3 .machine:has(#stop:active,.wm3-edge:active) .wm3-edge .stopCap {scale:.24 1; filter:brightness(.75)}
+.wm3-side,body.wm3 main:not(.rear) .machine .transport {
+  position:absolute; top:3.2%; height:96.8%; display:block;
+}
+.wm3-side {
+  left:106.25%;width:32.65625%;background:url(side.svg?v=ticks) center/100% 100% no-repeat;
+  border-radius:6% / 1.25%;box-shadow:0 2px 4px #0005,4px 15px 22px #0003;
+  pointer-events:auto;cursor:default;
+}
+body.wm3 main.rear .wm3-side,body.wm3 main.rear .wm3-edge {visibility:hidden}
+body.wm3 main:not(.rear) .machine .transport {
+  left:76.49%;width:23.51%;pointer-events:none;
+}
+body.wm3 main:not(.rear) .machine .transport :is(#play,#ff,#rew,#stop) {
+  left:76.3%;width:46%;height:8.4%;padding:0;pointer-events:auto; border-radius:0;
+  background:none;rotate:none;translate:-50% -50%;transform:none;
+}
+body.wm3 main:not(.rear) .machine .transport #ff {top:4.14%}
+body.wm3 main:not(.rear) .machine .transport #rew {top:12.73%}
+body.wm3 main:not(.rear) .machine .transport #play {top:26.65%;height:15.7%}
+body.wm3 main:not(.rear) .machine .transport #stop {top:21.45%;left:30.2%;width:32%;height:21.4%}
+body.wm3 main:not(.rear) .transport button::before {
+  content:"";position:absolute;inset:23% 16%;border-radius:6%;
+  background:linear-gradient(#282c36 0 23%,#d6d2c9 25%,transparent 28%),
+    radial-gradient(#262525 16%,#827e77 39%,#eee9de 60%,#585653 71%) 0 0/ .51cqw .51cqw,
+    #aaa8a2;
+  box-shadow:inset 0 0 0 .14cqw #dbd9cf,inset .35cqw .3cqw .4cqw #0008,0 .4cqw .4cqw #000;
+  transition:scale .09s,filter .09s;
+}
+body.wm3 main:not(.rear) .transport #play::before {inset:9% 16%;background-size:100% 70%,.51cqw .51cqw,100%;background-repeat:no-repeat,repeat,repeat}
+body.wm3 main:not(.rear) .transport #stop::before {
+  inset:6% 21% 6% 29%;
+  background:linear-gradient(90deg,transparent 67%,#a39f95 70%,#e6dfd2 94%,#817e78),
+    repeating-linear-gradient(90deg,#363531 0 .22cqw,#ccc5b9 .24cqw .46cqw);
+}
+body.wm3 main:not(.rear) #stop::after {
+  content:"";position:absolute;width:19%;aspect-ratio:1;left:41%;top:47%;background:#21212a;box-shadow:0 0 0 .1cqw #d3ccc0;
+}
+body.wm3 main:not(.rear) .transport button:is(:active,[aria-pressed=true])::before,
+body.wm3 main:not(.rear) .running #play::before,
+body.wm3 main:not(.rear) .machine:has(.stopCap.pressed,.wm3-edge:active) #stop::before {
+  scale:.91;filter:brightness(.66);
+}
+.wm3-volume {position:absolute;top:37.9%;left:49%;width:19.5%;height:30.6%}
+.wm3-volume + .wm3-volume {left:68.5%}
+.wm3-volume input {
+  width:100%;height:100%;opacity:0;margin:0;cursor:ns-resize;touch-action:none;
+  writing-mode:vertical-lr;direction:rtl;appearance:none;
+}
+.wm3-volume input::-webkit-slider-thumb {appearance:none;height:16.5cqw;width:100%}
+.wm3-volume input::-moz-range-thumb {height:16.5cqw;width:100%}
+.wm3-volume i {
+  position:absolute;left:11%;width:78%;height:48%;top:var(--travel,0%);pointer-events:none;
+  background:linear-gradient(90deg,#312e28,#d2c9b8 12%,transparent 21% 82%,#c2b9a6 90%,#383630),
+    linear-gradient(#eee8d9,#716b5f 8%,#aaa393 15%,transparent 19% 86%,#aca493 90%,#3d3932),
+    repeating-linear-gradient(#554f43 0 .32cqw,#cfc4ad .36cqw .55cqw);
+  border-radius:7%;box-shadow:0 .3cqw .5cqw #000b;
+}
+.wm3-volume input:focus-visible+i {outline:2px solid #369af7}
+@media(max-width:740px){body.wm3 main:not(.rear) .machine {width:min(90vw,calc(100vw - 48px),49svh,458px)}}
+
+/* Keep the deck footprint fixed while the two elevations slide apart. */
+body.wm3 .machine .wm3-toggle {
+  left:100%; top:51.6%; width:clamp(36px,11cqw,48px); height:22%;
+  translate:0 -50%; rotate:none; transition:translate var(--slide);
+  pointer-events:auto; padding:0; background:none; border:0;
+}
+body.wm3 .machine .wm3-toggle[aria-expanded=true] {translate:28.01cqw -50%}
+@media(prefers-reduced-motion:reduce) { body.wm3 .machine .wm3-toggle {transition:none} }
+body.wm3 main.rear .wm3-toggle { display:none }
+@media(max-width:740px) {
+  body.wm3 main:not(.rear) .machine:has(.wm3-toggle[aria-expanded=true]) {translate:-12px 0}
+}
+body.wm3 main:not(.rear) .machine {
+  --slide: .46s cubic-bezier(.22,.75,.22,1);
+  transition:translate var(--slide);
+}
+body.wm3 main:not(.rear) .machine:has(.wm3-toggle[aria-expanded=false]) {
+  translate:14% 0;
+}
+body.wm3 main:not(.rear) .machine :is(.wm3-side,.transport) {
+  z-index:-1;
+  transition:translate var(--slide), opacity .26s ease, visibility 0s;
+}
+body.wm3 main:not(.rear) .machine:has(.wm3-toggle[aria-expanded=false]) :is(.wm3-side,.transport) {
+  translate:-122% 0; opacity:0; visibility:hidden;
+  transition-delay:0s,0s,.46s;
+}
+body.wm3 main:not(.rear) .machine:has(.wm3-toggle[aria-expanded=false]) :is(.wm3-side,.transport button) {
+  pointer-events:none;
+}
+@media(prefers-reduced-motion:reduce) {
+  body.wm3 main:not(.rear) .machine,
+  body.wm3 main:not(.rear) .machine :is(.wm3-side,.transport) {transition:none}
+}
