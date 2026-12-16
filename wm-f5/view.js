@@ -45,11 +45,7 @@
     </svg>
   </template>`;
   // Use the same live MA-X46 as the DD. Only one model is mounted at a time.
-  const tape = document.querySelector('.backcase > svg').cloneNode(true);
-  tape.removeAttribute('style');
-  tape.setAttribute('stroke', 'none');
-  tape.setAttribute('fill', 'none');
-  tape.setAttribute('viewBox', '245 181 918 340');
+  const tape = createCassette();
   for (const [key, value] of Object.entries({x:143, y:213, width:417, height:92}))
     tape.setAttribute(key, value);
   // The F5 window is wider. Keep the hubs round and follow the F5 bezel.
