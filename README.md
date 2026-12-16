@@ -1,62 +1,494 @@
-# Walkman WM-DD, WM-20, WM-F5, WM-100, WM-50, WM-D3 và WM-D6C
+# Walkman Player by NgocThai
 
-Giữ nguyên các thư mục con khi giải nén. Để dùng đủ tính năng, mở qua HTTP theo hướng dẫn bên dưới hoặc dùng bản `Walkman.html` độc lập. Khi mở trực tiếp `index.html`, một số trình duyệt hạn chế đọc dữ liệu âm thanh từ ổ đĩa, ảnh hưởng đến VU và tua ngược bài mẫu.
+[**Mở trình phát**](https://walkman-ngocthai.github.io/) · [Mã nguồn trên GitHub](https://github.com/walkman-ngocthai/walkman-ngocthai.github.io)
 
-Bấm tên máy cạnh Front và Back để đổi mẫu. Bài hát, vị trí phát, danh sách và thiết lập được giữ khi đổi máy. WM-DD mở mặc định.
+Walkman Player mô phỏng bảy máy cassette Sony trên trình duyệt. Bạn có thể nghe bài mẫu, mở nhạc từ thiết bị, thao tác trên thân máy và quan sát băng TDK MA-X46, kim VU hoặc màn hình VFD.
 
-**Add music → Add files** cho phép chọn một hoặc nhiều tệp. **Add folder** lấy nhạc trong một thư mục và các thư mục con, sắp theo đường dẫn và số thứ tự. Bạn cũng có thể kéo thả đồng thời tệp và thư mục vào bất kỳ vị trí nào trên trang. Nhạc được đọc trên thiết bị của bạn.
+**Cả bảy máy dùng chung một trình phát nhạc.** Khi bạn chuyển từ WM-DD sang WM-50 giữa bài, trang giữ nguyên bài hát, thời gian và danh sách phát. Phần thay đổi là thân máy, vị trí phím, góc nhìn băng và bộ âm thanh cơ khí. Máy mới luôn hiện mặt trước. Nếu máy có công tắc PAUSE đang gài, công tắc vẫn có thể chặn phát.
 
-WM-50 và WM-100 dùng băng TDK MA-X46 và âm thanh phím của WM-20. Bấm cửa sổ băng mặt trước để phát hoặc dừng. Từ trên xuống, các phím cạnh máy là Play, Stop, FF và REW.
+## Mục lục
 
-WM-F5 dùng [hai mặt máy và các phím](wm-f5/) riêng, dùng chung các tệp âm thanh Play, Stop và tua của WM-DD. Phím OFF dừng tại vị trí đang phát. Bấm cửa sổ mặt sau để phát hoặc dừng. Nút FM là chi tiết mô phỏng ngoại hình.
+1. [Cách sử dụng](#su-dung)
+2. [Chạy trên máy cá nhân](#chay)
+3. [Luồng hoạt động và thứ tự nạp](#luong)
+4. [Các tệp ở thư mục gốc](#goc)
+   - [Liquid Glass được tạo như thế nào?](#glass)
+5. [Bài mẫu, nhập nhạc và danh sách phát](#nhac)
+6. [Phát, dừng và tua](#phat)
+7. [Băng cassette và chuyển động của hai cuộn](#bang)
+8. [Đồng hồ VU và màn hình VFD](#vu)
+9. [Từng tệp của bảy mẫu máy](#may)
+10. [Bộ đếm, PAUSE và đèn trên máy](#co)
+11. [Chỉnh sửa và phát hành](#sua)
+12. [Kiểm thử và xử lý lỗi](#thu)
 
-WM-50 và WM-100 dùng chung hiệu ứng phím cạnh máy trong `edge-keys.css`.
+<a id="su-dung"></a>
+## 1. Cách sử dụng
 
-Mỗi lần đổi mẫu máy, giao diện trở về Front. Trên WM-D6C, bấm phần nắp bao quanh cửa sổ để mở hoặc đóng. Bấm cửa sổ để phát hoặc dừng. Bấm STOP khi máy đã dừng để mở nắp mà không phát tiếng STOP. Cụm phím nằm ngay bên dưới máy. Vạch HEADPHONE VOLUME cố định ở số 8. Gạt công tắc dưới dãy đèn sang PEAK để đo mức nhạc, OFF để tắt đèn hoặc BATT để mô phỏng pin đầy khi máy chạy.
+Lần đầu mở trang, bạn sẽ thấy **WM-DD · Front**, đồng hồ **Analog**, độ nhạy **−7 dB** và bài *Complicated Heart* của Michael Learns to Rock. Nhấn PLAY để bắt đầu. Trang lấy giao diện sáng hoặc tối theo trình duyệt. Tải lại trang sẽ khởi tạo phiên mới, kể cả bài mẫu và các giá trị mặc định.
 
-WM-D3 và WM-D6C dùng âm thanh phím WM-DD. Gạt PAUSE sang trái để tạm dừng, sang phải để tiếp tục, không phát tiếng phím. Nút cạnh chữ số cuối của TAPE COUNTER (bên phải trên D3, phía dưới trên D6C) đặt lại mốc 000 mà không tua nhạc. Bộ đếm mô phỏng số vòng cuộn thu theo vị trí bài hát. Năm đèn PEAK LEVEL lấy tín hiệu từ kênh lớn hơn trong hai kênh, dùng độ nhạy VU chung. REC, Dolby NR và chọn loại băng là chi tiết trang trí. Xem [cơ chế WM-D3](wm-d3/mechanism.js).
+| Bạn muốn | Thao tác |
+| --- | --- |
+| Chọn máy | Bấm tên máy trên thanh công cụ rồi chọn một trong bảy mẫu. Chọn lại đúng máy hiện tại chỉ đóng menu. |
+| Xem mặt còn lại | Chọn **Front / Back** hoặc bấm vùng trống trên thân máy. Trên màn hình nhỏ, dùng hai biểu tượng tương ứng. |
+| Phát hoặc dừng | Bấm PLAY hoặc STOP trên máy. Bấm cửa sổ băng để chuyển giữa phát và dừng. STOP giữ nguyên vị trí. |
+| Tua | Bấm nhanh FF hoặc REW để tua liên tục 10×, bấm lại cùng phím để kết thúc. Nếu giữ từ 260 ms, thả tay để kết thúc. |
+| Đến một đoạn cụ thể | Bấm hoặc kéo thanh tiến trình giữa hai mốc thời gian. |
+| Thêm bài | Chọn **Add music → Add files** cho một hoặc nhiều tệp, **Add folder** cho cả thư mục. Có thể thả tệp và thư mục vào nền trang. |
+| Quản lý bài | Mở nút danh sách cạnh VU. Bấm tên để phát, dấu × để bỏ bài khỏi phiên nghe, kéo tay nắm sáu chấm để sắp xếp. |
+| Chỉnh đồng hồ | Mở **VU**, chọn **Analog** hoặc **VFD**. Bấm chấm trên thanh độ nhạy để trở về −7 dB. |
+| Đổi giao diện | Bấm mặt trời hoặc mặt trăng. Các bộ chọn dạng thanh hỗ trợ kéo, lăn chuột và vuốt ngang trên trackpad. |
 
-## Giao diện từng máy
+**Bàn phím.** Dùng Tab để đến từng nút. Space gọi hành động PLAY khi tiêu điểm ở ngoài nút và menu nhập nhạc đang đóng. Khi chọn tay nắm của bài, dùng ↑ hoặc ↓ để di chuyển một vị trí, Home hoặc End để đưa về đầu hoặc cuối. Escape hủy thao tác kéo. Trên WM-D3 và WM-D6C, khi công tắc PAUSE có tiêu điểm, dùng ← để gài và → để nhả.
 
-| Tệp | WM-DD | WM-20 | WM-F5 | WM-100 | WM-50 | WM-D3 | WM-D6C |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Đồ họa hai mặt và biểu tượng | [wm-dd/view.js](wm-dd/view.js) | [wm-20/view.js](wm-20/view.js) | [wm-f5/view.js](wm-f5/view.js) | [wm-100/view.js](wm-100/view.js) | [wm-50/view.js](wm-50/view.js) | [wm-d3/view.js](wm-d3/view.js) | [wm-d6c/view.js](wm-d6c/view.js) |
-| Bố cục, vị trí và hiệu ứng phím | [wm-dd/styles.css](wm-dd/styles.css) | [wm-20/styles.css](wm-20/styles.css) | [wm-f5/styles.css](wm-f5/styles.css) | [wm-100/styles.css](wm-100/styles.css) | [wm-50/styles.css](wm-50/styles.css) | [wm-d3/styles.css](wm-d3/styles.css) | [wm-d6c/styles.css](wm-d6c/styles.css) |
-| Bản ghi âm phím | [Play](wm-dd/play.wav) · [Stop](wm-dd/stop.wav) · [Tua](wm-dd/wind.wav) | [Play và tua](wm-20/play.wav) · [Stop](wm-20/stop.wav) | Dùng chung với WM-DD | Dùng chung với WM-20 | Dùng chung với WM-20 | Dùng chung với WM-DD | Dùng chung với WM-DD |
-| Ảnh thân máy | [Mặt trước](wm-dd/front.png) · [Mặt sau](wm-dd/back.png) | [Mặt trước](wm-20/front.png) · [Mặt sau](wm-20/back.png) | [Mặt trước](wm-f5/front.png) · [Mặt sau](wm-f5/back.png) | [Mặt trước](wm-100/front.png) · [Mặt sau](wm-100/back.png) | [Mặt trước](wm-50/front.png) · [Mặt sau](wm-50/back.png) | [Mặt trước](wm-d3/front.png) · [Mặt sau](wm-d3/back.png) | [Mặt trước](wm-d6c/front.png) · [Mặt sau](wm-d6c/back.png) |
+**Quyền riêng tư.** Trang tải mã, ảnh, âm thanh phím và bài mẫu từ nơi lưu website. Nhạc bạn chọn được đọc tại thiết bị qua API tệp của trình duyệt. Mã nhập nhạc không gửi các bài đó lên GitHub hay máy chủ lưu trữ. Xóa bài trong danh sách không đụng đến tệp gốc. Danh sách và thứ tự bài không được lưu qua lần tải lại.
 
-Âm lượng nhạc cố định ở 100%. Các file WAV đã được xử lý sẵn ở mức FX 100% của thanh điều chỉnh cũ (hệ số 100/70, giới hạn mềm ở đỉnh).
+<a id="chay"></a>
+## 2. Chạy trên máy cá nhân
 
-WM-20 có thêm `keys.png` và `back-keys.png` cho bốn phím ở hai góc nhìn. WM-DD có âm tua riêng. WM-20 dùng tiếng Play cho cả hai phím tua.
+Tải mã nguồn và giải nén, hoặc dùng Git để lấy dự án. Nếu đã có mã nguồn, mở Terminal ngay tại thư mục chứa [index.html](index.html) và chỉ chạy dòng cuối.
 
-## Đồng hồ và màn hình trong thư mục vu
+```sh
+git clone https://github.com/walkman-ngocthai/walkman-ngocthai.github.io.git
+cd walkman-ngocthai.github.io
+python3 -m http.server 8000 --bind 127.0.0.1
+```
 
-- `analog.js` và `meter.png` chứa kim SVG và ảnh nền đồng hồ.
-- `vfd.js` chứa thang dB, 50 ô sáng và các biểu tượng SVG.
-- `controls.js` chứa nút VU, bộ chọn Analog/VFD và thanh độ nhạy.
-- `styles.css` định dạng đồng hồ và màn hình VFD.
-- `meters.js` phân tích tín hiệu âm thanh, điều khiển kim, ô sáng và mức đỉnh.
+Mở [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Nhấn Ctrl+C trong Terminal để dừng máy chủ. Nếu cổng 8000 đang bận, đổi số cổng trong cả lệnh và địa chỉ.
 
-## Phần dùng chung ở thư mục chính
+- Website là tập hợp tệp tĩnh. Python 3 trong ví dụ chỉ phục vụ tệp trên máy cá nhân. Không cần cơ sở dữ liệu, tài khoản nghe nhạc hay bước cài thư viện npm.
+- Giữ nguyên cấu trúc thư mục và chữ hoa, chữ thường trong đường dẫn. Chỉ sao chép mỗi HTML sẽ làm thiếu giao diện, mã điều khiển và âm thanh.
+- Có thể mở trực tiếp bằng `file://` để xem nhanh. Khi đó bài mẫu dùng thông tin dự phòng. Trình phát bỏ qua việc đưa nguồn âm thanh dạng `file:` vào Web Audio để tránh mất tiếng. Hãy dùng HTTP để thử VU và âm thanh tua ngược của bài mẫu.
+- Chỉ cần Node.js khi muốn tạo lại mã đồ họa băng sau khi sửa SVG. Tệp tạo sẵn đã có trong kho.
 
-- `index.html` bố trí trang và nạp các tệp theo thứ tự. Các tệp giao diện điền HTML và SVG vào các thẻ `template` trước khi khởi tạo trình phát.
-- `styles.css` và `theme.js` định dạng trang, bố cục di động và chế độ sáng tối.
-- [liquid-glass.css](liquid-glass.css) định dạng thanh công cụ, màu kính, viền, độ phồng và thời gian chuyển động. Bộ chọn Front/Back, sáng/tối và Analog/VFD cùng dùng lớp `.glass-picker`.
-- [liquid-glass.js](liquid-glass.js) xử lý thao tác bấm, kéo, độ đàn hồi, phản sáng và hiệu ứng mở bảng VU. Tệp này cần được nạp trước `controls.js`.
-- `player.js` xử lý phát nhạc, tua, âm lượng, hiệu ứng phím và danh sách phát.
-- `controls.js` đổi mẫu, đổi mặt và kết nối các thanh điều chỉnh.
-- `metadata.js` đọc tên bài, ca sĩ và album.
-- `demo.js` nạp [Complicated Heart](music/complicated-heart.m4a) từ thư mục `music/`. Trình phát đọc thẻ của bài mẫu và bài người nghe chọn bằng cùng một bộ đọc. Bản mở qua `file://` có sẵn thông tin dự phòng cho bài mẫu.
-- Khi thêm nhạc, danh sách bỏ bài mẫu. Nếu thiếu tên bài, trình phát dùng tên tệp. Dòng ca sĩ và album chỉ xuất hiện khi có dữ liệu tương ứng.
+<a id="luong"></a>
+## 3. Luồng hoạt động và thứ tự nạp
 
-Để thử qua HTTP, chạy `python3 -m http.server 8000 --bind 127.0.0.1` tại thư mục chứa `index.html` rồi mở [trang thử](http://127.0.0.1:8000/).
+```mermaid
+flowchart TD
+  A["index.html và theme.js"] --> B["Băng dùng chung và giao diện 7 máy"]
+  B --> C["Cơ cấu D3, D6C và giao diện VU"]
+  C --> D["metadata.js và playlist.js"]
+  D --> E["player.js"]
+  E --> F["vu/meters.js, liquid-glass.js và controls.js"]
+  F --> G["demo.js hoặc nhạc người dùng"]
+  G --> H["songs → load → audio"]
+  H --> I["Thời gian và thanh tiến trình"]
+  H --> J["cassette.js → kích thước và góc quay"]
+  H --> K["Web Audio → kim, VFD và đèn trên máy"]
+```
 
-## Sắp xếp danh sách phát
+### Từ lúc mở trang đến khi nghe tiếng nhạc
 
-Khi có ít nhất hai bài, kéo tay nắm sáu chấm lên hoặc xuống để đổi thứ tự. Có thể dùng Tab chọn tay nắm rồi nhấn ↑, ↓, Home hoặc End. Nhấn Escape để hủy thao tác kéo. `playlist.js` xử lý đổi thứ tự trong phiên nghe hiện tại.
+1. Trong phần đầu HTML, `theme.js` đặt màu nền theo hệ thống trước khi giao diện chính xuất hiện. Các tệp CSS thiết lập bố cục chung, kiểu riêng từng máy, đồng hồ và thanh công cụ.
+2. Cuối HTML, `cassette/artwork.js` khai báo chuỗi SVG. `cassette/cassette.js` tạo khuôn băng và các hàm dựng cuộn. Các tệp `view.js` cần những hàm này để lắp băng vào cửa sổ riêng.
+3. Các giao diện được nạp theo thứ tự DD, 20, F5, 100, 50, D3, D6C. **Thứ tự nạp khác thứ tự menu.** D6C sao chép một số chi tiết của D3 nên D3 phải được tạo trước. Các máy chưa chọn nằm trong phần nội dung của `<template>`.
+4. `wm-d3/mechanism.js` tạo hai bộ điều khiển độc lập. Ba tệp `vu/controls.js`, `vu/analog.js`, `vu/vfd.js` dựng các phần tử mà mã đo tín hiệu sẽ tìm đến.
+5. `metadata.js`, `playlist.js` và `player.js` chuẩn bị bộ đọc thẻ, danh sách, phần tử âm thanh và sự kiện phím. `vu/meters.js` liên kết đồng hồ. `liquid-glass.js` cung cấp hiệu ứng cho `controls.js`.
+6. `controls.js` chọn máy đầu tiên, kết nối băng với sự kiện âm thanh, tạo menu và gắn hành động cho các nút. `demo.js` chạy cuối, gọi `installDemo()`, rồi `load(0, false)` để chuẩn bị bài mà chưa tự phát.
+7. Khi nhấn PLAY, bộ phát chuẩn bị Web Audio, chạy hiệu ứng phím và cho cuộn băng chuyển động. Khi tiếng phím kết thúc, `audio.play()` bắt đầu phát nhạc. Chi tiết ngoại lệ ở [mục 6](#phat).
 
-## Băng TDK MA-X46 dùng chung
+Các thẻ script là **script cổ điển** dùng chung phạm vi toàn trang. Một hàm có thể được khai báo trước tệp chứa biến mà nó sẽ dùng về sau, miễn là lúc gọi hàm biến đó đã được khởi tạo. Không tùy tiện thêm `async`, đổi thành module hoặc đảo thứ tự script. Lỗi đầu tiên khi khởi động có thể kéo theo nhiều lỗi thiếu biến phía sau.
 
-Cả bảy máy dùng [tape.svg](cassette/tape.svg) và [reel.svg](cassette/reel.svg). Sau khi sửa hình, chạy `node cassette/build.cjs` để tạo lại `cassette/artwork.js` cho cả web và file mở trực tiếp. Giữ tệp này trong bản phát hành.
+<a id="goc"></a>
+## 4. Các tệp ở thư mục gốc
 
-[cassette.js](cassette/cassette.js) cập nhật góc quay và lượng băng theo vị trí phát bằng công thức của WM-DD. Cả bảy máy dùng chung đường quay tính trước qua Web Animations. WM-20 và WM-50 tách lớp cuộn khỏi kính. Khi trình duyệt không hỗ trợ hiệu ứng này, trình phát cập nhật góc trực tiếp. [cassette.css](cassette/cassette.css) định dạng băng. Từng máy giữ cửa sổ riêng trong `view.js`. Cấu hình `models` trong `controls.js` chọn mặt có băng, kích thước cuộn và hướng quay.
+| Tệp | Nhiệm vụ và điểm nên đọc đầu tiên |
+| --- | --- |
+| [README.md](README.md) | Tài liệu bạn đang đọc. GitHub hiển thị tệp này ở trang kho mã. Trình phát không cần tải nó. |
+| [index.html](index.html) | Khung HTML, tiêu đề thẻ trình duyệt, thanh công cụ, vị trí chèn mẫu máy và đồng hồ, nhóm phím dùng chung, thông tin bài, thanh tiến trình, danh sách, bộ chọn tệp và thứ tự nạp tài nguyên. |
+| [theme.js](theme.js) | Đọc lựa chọn sáng/tối của hệ thống lúc mở trang. Việc đổi bằng nút và theo dõi thay đổi về sau nằm trong `controls.js`. |
+| [styles.css](styles.css) | Màu và kiểu chữ toàn trang, kích thước vùng máy, thông tin bài, tiến trình, danh sách và các quy tắc responsive. Đọc các khối `@media` quanh mốc 740 px khi sửa bố cục điện thoại. |
+| [edge-keys.css](edge-keys.css) | Hình và trạng thái nhấn của các phím cạnh máy dùng chung cho WM-50 và WM-100. Vị trí cụ thể còn phụ thuộc CSS của từng mẫu. |
+| [liquid-glass.css](liquid-glass.css) | Hình dạng, viền, lớp kính, bóng, màu chữ đang chọn, độ phồng, thanh trượt, bảng nổi và trạng thái sáng/tối của các điều khiển. |
+| [liquid-glass.js](liquid-glass.js) | `setupLensPicker()` xử lý chọn và kéo. `setupLiquidMotion()` điều khiển độ đàn hồi. `setupPanel()` tính vị trí, mở/đóng và chuyển tiêu điểm. Các hàm được sử dụng qua `LiquidGlass`. |
+| [controls.js](controls.js) | Điều phối giao diện. `models` ghép tên, thân, biểu tượng, âm phím, mặt có băng và hướng quay. `chooseView()` đổi mặt, `selectModel()` chọn hiệu ứng, `swapModel()` thay máy. Cũng nối nút cửa sổ băng, giao diện sáng/tối, menu và bộ chọn VU. |
+| [player.js](player.js) | Trạng thái bài và âm thanh. `load()`, `play()`, `stopMusic()`, `beginWind()`, `releaseWind()` điều khiển phát. `importMusic()` nhập nhạc, `render()` dựng danh sách, `update()` và `draw()` cập nhật thời gian và tiến trình. |
+| [metadata.js](metadata.js) | `readInfo()` đọc dữ liệu nhị phân của tệp. `showInfo()` chọn tên, nghệ sĩ, album để hiển thị và kiểm tra bài hiện hành trước khi áp dụng kết quả đọc bất đồng bộ. |
+| [playlist.js](playlist.js) | `reorderHandle()` tạo tay nắm. `positionTrack()` tính vị trí khi kéo. `moveTrack()` cập nhật thứ tự. `finishReorder()` hoàn tất hoặc hủy. Việc phát và xóa bài nằm trong `player.js`. |
+| [demo.js](demo.js) | Khai báo đường dẫn và tên bài mẫu, tải tệp qua HTTP hoặc dùng đường dẫn trực tiếp, xử lý tải thất bại và cho phép hủy bằng `AbortController`. |
+
+### Khi đổi mặt hoặc đổi máy
+
+`chooseView()` đổi lớp `rear` trên vùng chính, cập nhật `aria-pressed` của hai nút và `aria-hidden` của hai mặt. Bấm vùng trống chỉ đổi mặt khi điểm bấm nằm trong thân máy và sự kiện không xuất phát từ nút.
+
+`swapModel()` cất hai mặt cũ vào `DocumentFragment`, đưa hai mặt mới vào vùng `.machine`, di chuyển nút `#tapeKey` đến mặt có băng và gọi `bindTape()`. Sau đó nó đổi bộ âm thanh, lớp CSS trên `body`, cơ cấu máy, biểu tượng, tên máy và chọn Front. Các phần tử đang phát nhạc và đồng hồ vẫn ở nguyên trên trang.
+
+`selectModel()` ưu tiên View Transitions nếu trình duyệt hỗ trợ. `revealModel()` dùng Web Animations cho độ mờ, kích thước và vị trí các vùng bị dịch chuyển. Khi bật giảm chuyển động hoặc thiếu API cần thiết, trang có thể đổi máy trực tiếp.
+
+<a id="glass"></a>
+## 4.1. Liquid Glass được tạo như thế nào?
+
+Hiệu ứng kính được dựng ngay trong trình duyệt bằng HTML, CSS, JavaScript và Web Animations. Cảm giác như giọt nước đến từ ba yếu tố phối hợp với nhau. Viền và bóng tạo chiều sâu. Một vùng cắt di động làm thay đổi màu nội dung bên trong. Mô hình lò xo làm bề mặt co giãn theo vận tốc tay. Đây là mô phỏng thị giác lấy cảm hứng từ iOS, không dùng thư viện giao diện của Apple hay tính khúc xạ quang học thật.
+
+### Ba tệp phối hợp với nhau
+
+| Tệp | Câu hỏi mà tệp này giải quyết |
+| --- | --- |
+| [liquid-glass.css](liquid-glass.css) | Ánh sáng nằm đâu, viền dày bao nhiêu, chữ màu gì, vùng chọn rộng và cao thế nào, chuyển tiếp trong bao lâu? |
+| [liquid-glass.js](liquid-glass.js) | Tay vừa bấm hay kéo, đang chuyển động theo hướng nào, thả ở đâu, kính còn dao động bao lâu và menu mở từ vị trí nào? |
+| [controls.js](controls.js) | Sau khi chọn nửa bên phải, ứng dụng phải hiện mặt sau, bật chế độ tối hay chuyển sang VFD? |
+
+Ví dụ thực tế trong `controls.js` cho thấy một bộ chọn có thể điều khiển ba chức năng khác nhau.
+
+```js
+const syncViewLabels = LiquidGlass.picker($('.views'), chooseView);
+LiquidGlass.picker($('#theme'), paintTheme);
+LiquidGlass.picker($('.mode-picker'), digital => chooseMeter(digital ? 'vfd' : 'analog'));
+```
+
+`picker` nhận một phần tử chứa **hai nút** và hàm xử lý lựa chọn. Nó truyền `false` cho bên trái, `true` cho bên phải. Hàm xử lý cập nhật trạng thái thật, bao gồm `aria-pressed`. CSS đọc trạng thái này để biết vị trí nghỉ. Giá trị trả về của `picker` là hàm đồng bộ bản sao nhãn. Vì biểu tượng Front/Back thay đổi theo máy, `swapModel()` gọi lại `syncViewLabels()` sau khi thay SVG.
+
+### Cách dựng một thanh kính từ dưới lên
+
+1. **Nền và viền.** Nền bán trong suốt cho thấy màu phía dưới. Ở các bề mặt có `backdrop-filter`, trình duyệt làm mờ và tăng độ bão hòa của phần nằm sau kính. Ví dụ bảng nổi dùng `blur(24px) saturate(165%)`. Các lớp `linear-gradient` và `radial-gradient` tạo vùng sáng chéo và đốm sáng. Mặt nạ CSS giữ lại viền mảnh ở mép.
+2. **Nút thật.** Hai nút gốc chứa chữ và SVG, nhận thao tác chuột, cảm ứng, bàn phím và cung cấp tên cho trình đọc màn hình.
+3. **Nhãn thứ hai.** `setupLensPicker()` sao chép nội dung hai nút vào `.lens-labels`. Bản sao có `aria-hidden="true"` và `pointer-events: none` để tránh đọc hay bấm trùng. Chữ và biểu tượng trong lớp này dùng `--water-ink`, màu #007aff ở nền sáng và #69baff ở nền tối.
+4. **Vùng chọn.** `.lens-labels::before` vẽ nền xám `--selection`. `clip-path: inset(... round 99px)` cắt cả nền lẫn nhãn thứ hai thành một viên thuốc. Khi vùng cắt lướt qua một chữ, chỉ phần chữ bên trong đổi sang xanh. Phần còn lại vẫn là chữ gốc.
+5. **Khi nhấn.** `::after` phủ thêm lớp sáng và bóng lõm `--rim`. Độ hiện của lớp này tăng theo `--lens-stretch`. Chữ trong kính phóng tối đa 14%. Bóng ngoài tạo cảm giác kính nhấc lên. Lúc kéo, hai bóng chữ xanh và hồng rất nhỏ dịch ngược chiều để gợi ánh sáng tách màu ở mép.
+
+**Ví dụ về vùng cắt.** Giả sử bề rộng hữu dụng sau khi trừ đệm là 200 px và tạm bỏ qua co giãn. Vị trí 0 để lộ đoạn 0–100 px, vị trí 0,5 để lộ 50–150 px và vị trí 1 để lộ 100–200 px. Hai bộ nhãn nằm thẳng hàng suốt quá trình. Nhờ vậy màu thay đổi liên tục theo mép kính dù giá trị lựa chọn cuối cùng chỉ có hai trạng thái.
+
+### Từ lúc ấn Back đến lúc thả chuột
+
+| Thời điểm | JavaScript và CSS phối hợp ra sao |
+| --- | --- |
+| Đang ở Front | `--lens-position` ở 0. Nửa trái hiện nhãn xanh trên nền xám. |
+| Nhấn Back | `pointerdown` gọi hàm chọn ngay, ghi khoảng cách từ con trỏ đến tâm nút và gọi `setPointerCapture()`. Con trỏ có thể tiếp tục kéo dù ra ngoài nút. |
+| Chỉ bấm nhanh | `data-glide` dùng đường cong `cubic-bezier(.26,.04,.17,1)` trong 380 ms. Hoạt ảnh `glass-glide` biến đổi `--tap-flow` trong 360 ms. Khi đổi lựa chọn, trạng thái phồng giữ tối thiểu khoảng 225 ms, so với 155 ms khi bấm lại lựa chọn hiện tại. |
+| Kéo ngay khi kính còn đang trượt | Dịch ngang dưới 3 px vẫn được xem là bấm. Khi vượt ngưỡng, mã đọc vị trí đang thấy, bỏ `data-glide` và chuyển sang `data-dragging`. Nếu chênh hơn 0,12 hành trình, `--pickup` giảm từ 1 về 0 trong 125 ms để bắt kịp tay. |
+| Đang kéo | `moveLens()` trừ độ lệch lúc đặt tay, chia cho hành trình hai nút rồi giới hạn kết quả trong 0–1. Vị trí đi theo tay, hình dạng chịu ảnh hưởng của vận tốc. |
+| Thả | Từ 0,5 trở lên chọn bên phải. Dưới 0,5 chọn bên trái. Mã xóa vị trí tạm và chặn sự kiện click trùng do trình duyệt phát sau thao tác kéo. Click bàn phím vẫn được xử lý. |
+
+Các khai báo `@property` cho phép trình duyệt nội suy biến CSS dạng số. Công thức rút gọn bên dưới cho thấy vì sao đang trượt vẫn có thể chuyển sang kéo mà không nhảy thẳng tới đích.
+
+```text
+vị trí hiển thị = đích + (vị trí lúc bắt đầu kéo − đích) × pickup
+pickup = 1    → còn ở vị trí đang nhìn thấy
+pickup = 0,5  → ở giữa hai vị trí
+pickup = 0    → theo đích mới
+```
+
+### Độ sóng sánh đến từ đâu?
+
+Trong `setupLiquidMotion()`, hàm `driveSpring()` đo quãng di chuyển ngang và khoảng thời gian giữa hai mẫu. Hàm `tanh` giới hạn tốc độ quy đổi để một cú vẩy mạnh không làm méo kính quá mức. `tick()` chạy theo `requestAnimationFrame`, dùng thời gian thật giữa hai khung hình, giới hạn ở 32 ms và chia thành các bước nhỏ. Mô hình tính gần đúng như sau.
+
+```js
+// h là thời gian một bước nhỏ, tính bằng giây
+speed = Math.tanh(distance / elapsed / 0.58);
+velocity += ((speed - stretch) * 420 - velocity * 15.6) * h;
+stretch += velocity * h;
+```
+
+- `speed` là mục tiêu do tay tạo ra. `stretch` là độ biến dạng hiện tại. `velocity` cho phép kính tiếp tục chuyển động sau khi tay đã chậm lại.
+- Hệ số **420** kéo biến dạng về mục tiêu. Hệ số **15,6** hãm dao động. Sau 32 ms không có mẫu di chuyển mới, mục tiêu suy giảm theo hàm mũ. Khi thả, mục tiêu trở về 0. Lò xo vẫn có thể vượt qua điểm cân bằng rồi mới dừng.
+- `--flow` nhận độ lớn tuyệt đối, tối đa 1. `--drift` giữ hướng trái/phải và được giới hạn trong ±1,15. Khi tổng độ lớn của ba biến chuyển động dưới 0,003, mã dừng vòng lặp và gỡ hai biến CSS tạm.
+- CSS dùng `--wide` và `--tall` để tăng chiều ngang và giảm bớt chiều cao khi kéo nhanh. `--lag` dịch mép kính theo hướng chuyển động. Khi giữ yên, kính còn phồng vì `data-pressed` vẫn tồn tại nhưng độ sóng giảm dần.
+
+### Chuột, trackpad và thanh VU
+
+`wheel` đo khoảng cách thực giữa tâm hai nút. Vuốt ngang dùng `-deltaX`. Với thao tác được nhận diện là con lăn rời, mã dùng `deltaY`. Sự kiện theo pixel được chia cho hành trình, theo dòng được chia cho 3, theo trang được quy về một bước. Mã giữ trục chính của chuỗi vuốt để hạn chế nhiễu chéo và để thao tác dọc trên trackpad tiếp tục cuộn trang. Việc phân biệt dựa trên dữ liệu sự kiện nên có thể khác giữa thiết bị.
+
+Sau 150 ms không có sự kiện mới, `finishScroll()` chốt lựa chọn gần nhất. Khi cuộn, tâm kính theo trực tiếp vị trí tích lũy. Một nấc chuột lớn có thể được làm dịu trong 140 ms. Mẫu đầu tiên dùng khoảng thời gian ước tính 1/60 giây nếu chưa từng bấm chuột.
+
+Thanh VU vẫn là `input[type=range]`. `LiquidGlass.slider()` thêm chuyển động cho núm. CSS vẽ rãnh bằng gradient, vẽ chấm mặc định bằng gradient tròn và tạo núm cho WebKit lẫn Firefox. `vu/meters.js` chịu trách nhiệm thay đổi dB. Đổi hình dạng núm trong CSS không làm đổi độ nhạy.
+
+### Vì sao một nút có thể biến thành cả menu?
+
+`LiquidGlass.panel()` dùng chung cho chọn máy, VU, Playlist và Add music. `setupPanel()` đo kích thước nút và bảng đích. `morph()` tạo bốn hoạt ảnh đồng thời cho vỏ bảng, nội dung, nút gốc và nhãn nút. Vỏ lớn dần bằng `scale(sx, sy)`. Nội dung được bù tỷ lệ theo hai trục bằng `zoom / sx` và `zoom / sy`, đồng thời giảm mờ từ 8 px về 0. Bán kính cũng được bù theo từng trục để góc bo giữ dáng.
+
+Bảng thường mở trong 480 ms. Ở khoảng 69% hành trình, chiều cao đạt 101,6% rồi hạ về 100%, tạo nhịp nảy nhẹ. Add music dùng 360 ms và bỏ hai mốc chờ đầu. Trên màn hình rộng nó mở theo chiều ngang, ở chiều rộng tối đa 740 px nó tính thêm chỗ theo chiều dọc và cuộn trang nếu cần. Khi đóng, hoạt ảnh chạy ngược với tốc độ 1,35×. Đổi ý giữa chừng sẽ đảo chiều hoạt ảnh đang chạy.
+
+`aria-expanded` báo trạng thái nút, `inert` ngăn bấm vào bảng đang đóng và `hidden` ẩn hẳn khi kết thúc. Bấm ngoài bảng, Escape hoặc bấm vùng trống trong bảng sẽ đóng. Nhãn VU sensitivity và số dB cũng được tính là vùng trống. Thao tác kéo bắt đầu trên một điều khiển được ghi nhớ để khi thả ra ngoài điều khiển không vô tình đóng bảng.
+
+| Muốn chỉnh | Tìm trong mã |
+| --- | --- |
+| Nền, màu chữ, viền, độ trong | `--glass`, `--glass-ink`, `--selection`, `--water-ink`, `--rim` và quy tắc theme tối trong CSS. |
+| Độ phồng của lựa chọn và nút tên máy | `--wide`, `--tall`, `--lens-stretch`. Nút tên máy có quy tắc riêng, tăng tỷ lệ tối đa 4,5%. |
+| Tốc độ khi bấm | `[data-glide]`, `@keyframes glass-glide` trong CSS và thời gian giữ trong `tap()`, `release()` của JS. |
+| Độ nảy khi kéo | `driveSpring()`, `tick()` trong JS. Thử cả kéo chậm, đảo hướng nhanh và giữ yên. |
+| Điểm phản sáng | `highlight()` cập nhật `--shine` trên các nút được đăng ký. Bảng playlist không được gắn phản sáng chạy theo chuột trên toàn bảng. |
+| Độ phồng núm VU | `--thumb-shape` và các quy tắc riêng cho núm thanh trượt trong CSS. |
+| Chuyển động của menu | Mảng `frames` trong `morph()`. Mỗi hàng lần lượt chứa mốc thời gian, rộng, cao, độ dịch, bán kính, độ phóng nội dung, độ mờ và độ hiện. |
+
+Khi hệ thống bật **Reduce Motion**, mã bỏ qua chuyển động lò xo và hiệu ứng mở bảng, đồng thời CSS hạn chế các chuyển tiếp. Khi kiểm tra màu hoặc thao tác, thử cả hai trạng thái này.
+
+<a id="nhac"></a>
+## 5. Bài mẫu, nhập nhạc và danh sách phát
+
+### Bài mẫu và tệp do bạn chọn
+
+[music/complicated-heart.m4a](music/complicated-heart.m4a) là tệp âm thanh riêng của bài mẫu. Qua HTTP, `installDemo()` dùng `fetch` để tải bài, lấy `Blob` và tạo một đối tượng `File`. Từ đây bài mẫu được đưa qua cùng bộ đọc thông tin và cùng đường phát với tệp người nghe chọn. Nếu tải thất bại, trang vẫn cho phép thêm nhạc từ thiết bị.
+
+Khi bạn thêm nhạc, các bước sau diễn ra trong [player.js](player.js).
+
+1. **Nhận tệp.** Hai ô chọn tệp phục vụ chọn nhiều bài và chọn thư mục. Thả từ máy tính sử dụng `DataTransfer`. Trình duyệt có hỗ trợ đọc mục thư mục sẽ cho phép `readMusicEntry()` đi qua thư mục con và đọc nhiều đợt cho đến khi hết mục. Khi chọn thư mục, trang sắp xếp đường dẫn có xét phần số, để bài 2 đứng trước bài 10.
+2. **Lọc.** `isMusicFile()` bỏ tệp rỗng, tên bắt đầu bằng `._` và danh sách M3U, M3U8, PLS, CUE. Trang nhận MIME dạng `audio/*` hoặc phần mở rộng quen thuộc như MP3, M4A, AAC, WAV, FLAC, OGG, OPUS, AIFF, ALAC, WEBA và WMA. Trình duyệt vẫn cần hỗ trợ codec bên trong.
+3. **Thay bài mẫu.** Nếu không có tệp hợp lệ, menu báo lỗi và giữ bài mẫu. Khi có tệp phù hợp, `demoDownload.abort()` ngăn bài mẫu tải muộn chen vào danh sách. Nếu danh sách chỉ chứa demo, mã bỏ demo rồi thêm các bài mới. Những lần nhập tiếp theo nối vào cuối danh sách.
+4. **Quét thẻ.** Tối đa ba tác vụ đọc song song. Thanh tiến trình tính theo số tệp đã xử lý chia tổng số tệp, làm tròn xuống phần trăm nguyên. Ví dụ đã xử lý 3/4 tệp sẽ hiện 75% dù tệp cuối lớn hơn ba tệp đầu cộng lại. Đây là tiến độ đọc tại máy.
+5. **Mở bài.** `load()` tạo một địa chỉ tạm bằng `URL.createObjectURL()` nếu nguồn là tệp. Khi đổi bài, trang thu hồi địa chỉ `blob:` cũ, bỏ bộ đệm âm thanh đảo ngược và đặt lại góc khởi động của băng.
+
+### Cách đọc tên bài, ca sĩ và album
+
+[metadata.js](metadata.js) đọc những đoạn byte cần thiết bằng `File.slice()`. Các nhánh xử lý nhận diện cấu trúc dữ liệu đầu tệp và một số thẻ cuối tệp.
+
+| Loại dữ liệu | Nơi tìm thông tin |
+| --- | --- |
+| ID3 | Đọc khung văn bản ID3v2. Nếu còn thiếu trường, thử thẻ ID3v1 ở 128 byte cuối. |
+| FLAC | Duyệt các khối metadata để tìm Vorbis Comment. |
+| Ogg Vorbis, Opus | Ghép các đoạn gói để đọc Vorbis Comment hoặc OpusTags. |
+| MP4, M4A | Duyệt các hộp `moov`, `udta`, `meta`, `ilst` và dữ liệu từng trường. |
+| RIFF/WAV, FORM/AIFF | Đọc các khối phù hợp như LIST/INFO, NAME, AUTH hoặc ID3 nhúng. |
+
+Tên bài ưu tiên thẻ tiêu đề, sau đó dùng tên tệp bỏ phần mở rộng. Ca sĩ ưu tiên `artist`, rồi `albumartist`. Dòng ca sĩ hay album trống sẽ được ẩn để phần dưới dồn lên. **Trong playlist**, mỗi dòng dùng tên tệp bỏ đuôi. Vì vậy tên trong danh sách có thể khác tiêu đề lớn của bài.
+
+`tagCache` là một `WeakMap` gắn kết quả đọc đang chờ với từng đối tượng tệp. Nếu người nghe chuyển bài rất nhanh, `showInfo()` kiểm tra `songs[index] === file` trước khi thay chữ để kết quả đến muộn của bài cũ không ghi đè bài mới.
+
+### Vì sao kéo đổi thứ tự không làm bài phát lại?
+
+Giả sử danh sách là A, B, C và đang nghe B tại 01:20. Kéo C lên đầu tạo thứ tự C, A, B. `moveTrack()` nhớ đối tượng B, đổi mảng bằng `splice()`, tìm lại chỉ số của B và di chuyển dòng HTML đã có. Chỉ số B đổi từ 1 sang 2 nhưng nguồn âm thanh vẫn giữ nguyên, nên bài tiếp tục từ 01:20.
+
+Khi xóa bài đang chọn, trang chọn bài ở cùng vị trí mới hoặc bài cuối nếu vừa xóa dòng cuối. Xóa hết sẽ gỡ nguồn âm thanh. Khi một bài kết thúc tự nhiên, trang tự phát bài kế tiếp nếu còn, nếu hết danh sách sẽ hiện **End of track**.
+
+<a id="phat"></a>
+## 6. Phát, dừng và tua
+
+| Biến trong [player.js](player.js) | Vai trò |
+| --- | --- |
+| `songs`, `index` | Danh sách hiện tại và chỉ số tính từ 0. Giá trị −1 biểu thị chưa có bài được chọn. |
+| `audio`, `url` | Phần tử phát nhạc và nguồn hiện tại. `currentTime` là vị trí tính bằng giây, `duration` là tổng thời lượng. |
+| `starting` | Lần khởi động đang đợi tiếng PLAY kết thúc. Lưu đoạn âm phím, thời điểm tính góc gần nhất và hàm dọn sự kiện. |
+| `wind` | Trạng thái tua gồm hướng, thời điểm bắt đầu, vị trí xuất phát, phím đang giữ và trạng thái phát trước khi tua. |
+| `context`, `reverseBuffer` | Ngữ cảnh Web Audio và dữ liệu âm thanh đảo chiều dành cho bài hiện tại. |
+| `keySounds` | Bộ âm phím đang được chọn từ `ddSounds` hoặc `wm20Sounds`. |
+
+### PLAY và STOP
+
+- `startWithClick()` gài phím và phát WAV. Băng quay ngay trong khoảng chờ nhờ `spinUp()`. Khi nhận `ended` của âm phím, hàm `finish()` mới gọi `play()`. Nếu WAV lỗi, bị từ chối phát hoặc không kết thúc sau 2,5 giây, mã có đường dự phòng để tiếp tục.
+- STOP hủy lần khởi động đang chờ, kết thúc tua và gọi `audio.pause()`. Không đặt `currentTime` về 0. Hiệu ứng nhấn STOP giữ khoảng 180 ms để chạm nhanh trên trackpad vẫn nhìn thấy.
+- Chọn bài trực tiếp trong danh sách hoặc chuyển tự động ở cuối bài đi qua `load(i, true)`. Đường này gọi `play()` trực tiếp vì người dùng không bấm phím cơ.
+- Nhạc và đoạn WAV đều có `volume = 1`. Âm lượng nghe thực tế còn phụ thuộc bản ghi và âm lượng thiết bị. Các WAV đã xử lý sẵn theo mức FX 100% của phiên bản có thanh điều chỉnh. Đổi độ nhạy VU không đổi âm lượng.
+
+### Hai cách tua 10×
+
+| Tình huống | Cách xử lý |
+| --- | --- |
+| FF khi đang phát | Trình duyệt phát ở `audio.playbackRate = 10`. Khả năng nghe tiếng ở tốc độ cao tùy trình duyệt. |
+| REW khi đang phát | Tạm dừng nguồn chính. `reverseSound()` giải mã bài, đảo thứ tự mẫu trong từng kênh rồi phát bộ đệm đảo với tốc độ 10×. |
+| FF hoặc REW khi đang dừng | Di chuyển vị trí mà không cần phát bài. |
+| Kết thúc tua | `releaseWind()` dọn bộ hẹn giờ, dừng nguồn đảo, trả tốc độ về 1 và xét trạng thái trước khi tua cùng công tắc PAUSE. |
+
+Với tua thủ công, `windPosition()` dùng **vị trí đầu + hướng × thời gian đã qua × 10**. Sau 2 giây REW từ 01:00, đích là 00:40. Mã cập nhật nguồn âm thanh theo nhịp khoảng 35 ms, còn phần hình dùng thời điểm của khung hình. Vị trí bị giới hạn trong thời lượng bài. Chuyển khỏi cửa sổ hoặc ẩn thẻ trình duyệt sẽ kết thúc thao tác tua.
+
+Để hạn chế bộ nhớ, `reverseSound()` bỏ qua giải mã đảo khi bài dài hơn 1.200 giây (20 phút). Nếu không đọc được dữ liệu hoặc trình duyệt không giải mã được, vị trí vẫn lùi. Đây là lý do có thể thấy băng tua mà không nghe tiếng nhạc đảo.
+
+### Thanh tiến trình có phải sóng âm thật?
+
+Các cột do `draw()` vẽ trên Canvas bằng tổ hợp sin và cos theo số thứ tự cột. Chiều cao là họa tiết minh họa. Vị trí vạch và phần được tô màu lấy từ thời gian phát thật. `ResizeObserver` giúp vẽ lại khi vùng hiển thị đổi kích thước. Phép đo biên độ âm thanh thật nằm ở [bộ VU](#vu).
+
+<a id="bang"></a>
+## 7. Băng cassette và chuyển động của hai cuộn
+
+| Tệp trong [cassette/](cassette/) | Vai trò |
+| --- | --- |
+| [tape.svg](cassette/tape.svg) | Hình nguồn của băng TDK MA-X46, phần cửa sổ, nhãn, vùng cắt và vị trí hai cuộn. Sửa tại đây khi đổi thiết kế băng chung. |
+| [reel.svg](cassette/reel.svg) | Các định nghĩa SVG dùng lại cho cuộn, chất liệu, trục và ổ đỡ. Thay đổi họa tiết quay ở đây có thể ảnh hưởng cả bảy máy. |
+| [build.cjs](cassette/build.cjs) | Công cụ Node.js lấy nội dung `<defs>` của reel, ghép vào tape và đổi tham chiếu ngoài `reel.svg#...` thành tham chiếu nội bộ `#...`. |
+| [artwork.js](cassette/artwork.js) | Kết quả sinh tự động chứa chuỗi `cassetteMarkup`. Trang dùng chuỗi này để tạo SVG ngay cả khi mở tệp trực tiếp. Sửa tay sẽ bị ghi đè trong lần tạo kế tiếp. |
+| [cassette.css](cassette/cassette.css) | Quy tắc hiển thị dùng chung của băng. Kiểu riêng như kích thước cửa sổ, góc đặt và lớp kính nằm cùng mẫu máy. |
+| [cassette.js](cassette/cassette.js) | Tạo và gắn băng, liên kết hai cuộn, tính bán kính, góc quay, đồng bộ với âm thanh và dừng hoạt ảnh khi không còn cần thiết. |
+
+### Hình tĩnh và phần chuyển động
+
+`createCassette()` sao chép khuôn SVG. `mountVerticalTape()` lấy các phần cần dùng cho WM-50 và WM-100 rồi phóng cuộn 1,25 lần quanh tâm từng trục. `bindTape()` tìm bốn phần tử của máy đang hiện. `#supply` và `#takeup` biểu diễn lượng băng. `#wheelL` và `#wheelR` là hai phần quay. Chỉ máy hiện hành nằm trong tài liệu nên các mẫu có thể dùng lại cùng ID.
+
+### Vì sao một cuộn nhỏ dần và cuộn kia lớn dần?
+
+Băng quấn thành nhiều lớp. Chiều dài băng tỷ lệ với diện tích vành tròn quanh lõi, do đó phải nội suy **bình phương bán kính**. Trong `reelRadii()`, gọi p là phần bài đã phát từ 0 đến 1, R là bán kính đầy và r là bán kính lõi.
+
+```text
+A = R² − r²
+bán kính cuộn nhả = √(R² − A × p)
+bán kính cuộn thu = √(r² + A × p)
+```
+
+| Vị trí | Cuộn nhả | Cuộn thu |
+| --- | --- | --- |
+| Đầu bài | R | r |
+| Giữa bài | √((R² + r²) / 2) | √((R² + r²) / 2) |
+| Cuối bài | r | R |
+
+Cấu hình thường dùng r = 174, R = 268 theo hệ tọa độ SVG. Hai mẫu băng dọc dùng r = 217,5 và R = 308. Cả hai cuộn phải bằng nhau ở giữa bài. Đây là phép thử nhanh khi nghi ngờ hình băng bị lệch.
+
+`tapePose()` chuyển thời gian thành góc theo bán kính thay đổi. Cùng một vận tốc băng, cuộn nhỏ phải quay nhanh hơn cuộn lớn. `tapeSpeed = 560` là hằng số mô phỏng bằng đơn vị hình vẽ. `phaseL` và `phaseR` giữ góc quay thêm trong tiếng khởi động để nhạc vẫn bắt đầu đúng vị trí. WM-100 dùng `clockwise: true` để khớp hướng FWD.
+
+### Cách giữ chuyển động đều
+
+1. `connectTape()` lắng nghe phát, dừng, thay đổi tốc độ, nhảy thời gian và trạng thái hiển thị. `refreshTape()` chỉ đặt lịch nếu chưa có khung hình đang chờ.
+2. `showTape()` dùng thời gian phát hoặc vị trí tua tính tại chính khung hình đó. Bán kính chỉ được ghi lại khi thay đổi sau khi làm tròn đến 0,25 đơn vị SVG.
+3. `runHubMotion()` lấy mẫu đường góc theo thời lượng, từ 32 đến 1.200 khoảng. Góc được giữ liên tục qua 360° để tránh quay ngược khi nội suy. Web Animations chạy hai chuyển động trên cùng mốc thời gian. Khi chỉ đổi tốc độ hoặc tua, mã có thể dùng lại đường góc.
+4. Cứ khoảng 500 ms, mã so đồng hồ hoạt ảnh với thời gian bài. Sai lệch trên 20 ms được hiệu chỉnh nhẹ với mức bù tối đa ±0,02 vào tốc độ. Khi vượt 120 ms nhân trị tuyệt đối tốc độ, mã đặt lại mốc thời gian.
+5. WM-20 và WM-50 đặt hai tâm quay vào `.hub-layer` riêng để kính và phần tĩnh không phải quay theo. Khi chưa sẵn sàng chạy hoạt ảnh, đang khởi động hoặc thiếu API, `turnHub()` đặt góc trực tiếp.
+6. Khi băng khuất, hoạt ảnh cuộn được hủy. Máy có bộ đếm vẫn có thể cần cập nhật số. Khi thẻ bị ẩn, mã ngừng vẽ băng và đồng bộ lại khi trở về.
+
+<a id="vu"></a>
+## 8. Đồng hồ VU và màn hình VFD
+
+| Tệp trong [vu/](vu/) | Vai trò |
+| --- | --- |
+| [controls.js](vu/controls.js) | Dựng nút VU, bảng độ nhạy, thanh `#vuTrim`, nút đặt lại, số dB và bộ chọn Analog/VFD. Đây là nơi khai báo mặc định −7 dB, dải −18 đến +12 dB, bước 0,5 dB. |
+| [analog.js](vu/analog.js) | Tạo hai mặt đồng hồ và kim SVG. Kim nằm trên nền tĩnh để có thể xoay riêng từng kênh. |
+| [meter.png](vu/meter.png) | Ảnh nền đồng hồ đã dựng sẵn, dùng lại cho cả hai kênh. Khi chỉnh mặt số, cần kiểm tra cả bảng góc `graduations`. |
+| [vfd.js](vu/vfd.js) | Dựng thang số, ký hiệu và hai hàng ô sáng bằng mã. Mỗi hàng có 25 ô. Vì thế không cần tệp ảnh chụp màn hình VFD. |
+| [styles.css](vu/styles.css) | Định dạng mặt đồng hồ, vị trí kim, màu nền VFD, ô đang sáng và vùng sáng giữ đỉnh. |
+| [meters.js](vu/meters.js) | Khởi tạo Web Audio, lấy mẫu hai kênh, tính độ lệch kim, đỉnh tín hiệu và cập nhật đồng hồ, VFD cùng đèn trên máy. |
+
+### Tín hiệu đi đâu?
+
+```text
+Phần tử audio ───────┐
+                     ├─→ vuBus ─┬─→ đầu ra âm thanh
+Nguồn đảo khi REW ───┘          └─→ tách hai kênh → hai AnalyserNode
+                                                   ├─→ kim Analog
+                                                   ├─→ hai hàng VFD
+                                                   └─→ đèn D3 / D6C
+```
+
+`startVU()` tạo đường âm thanh khi cần rồi dùng lại. Mỗi kênh có bộ đệm 4.096 mẫu. `renderVU()` ước tính số mẫu mới theo thời gian giữa hai khung hình và tần số lấy mẫu, chia thành nhóm tối đa 128 mẫu. Tiếng phím được phát bằng các đối tượng Audio riêng, ngoài đường đo nhạc.
+
+- **Analog.** Tính trung bình trị tuyệt đối của mẫu, chuẩn hóa theo sóng sin tham chiếu −16 dBFS. `moveCoil()` giữ cả vị trí lẫn vận tốc kim theo mô hình dao động có giảm chấn. `deflection()` nội suy bảng `graduations` ra góc trên mặt số. Kim có quán tính ngay cả khi nhạc vừa dừng.
+- **VFD.** `driveBars()` lấy đỉnh từng nhóm, cho mức sáng tăng nhanh rồi giảm dần và giữ đỉnh khoảng 0,32 giây. `paintBars()` đổi biên độ sang dB, so với 25 ngưỡng từ −40 đến +15 dB và chỉ cập nhật khi số ô hoặc vị trí đỉnh đổi. Do cách đo khác nhau, kim và thanh sáng có thể phản ứng khác nhau với cùng một tiếng trống.
+- **Độ nhạy.** `setTrim()` chuyển dB thành hệ số `10 ** (dB / 20)`. Ở −7 dB, hệ số xấp xỉ 0,447. Hệ số này chỉ áp dụng cho phần đo, kể cả đèn mức tín hiệu của máy. Chấm đặt lại lấy vị trí từ `defaultValue` của thanh trượt.
+- **Khi dừng.** Vòng cập nhật chạy thêm đến khi kim và các đỉnh sáng trở về nghỉ. Khi đổi kiểu hiển thị, `chooseMeter()` bật phần đang chọn và dùng ngay giá trị hiện tại, không cần khởi động lại âm thanh.
+
+<a id="may"></a>
+## 9. Từng tệp của bảy mẫu máy
+
+Đọc bảng theo hàng để tìm mã của một máy. Mỗi liên kết dẫn đến **một tệp riêng**. Ảnh PNG giữ phần ngoại hình tĩnh. Tệp giao diện dựng các lớp tương tác và biểu tượng Front/Back. CSS đặt vị trí, tỷ lệ và trạng thái của từng phần.
+
+| Máy | Mã dựng giao diện | Kiểu dáng và phím | Ảnh mặt trước | Ảnh mặt sau |
+| --- | --- | --- | --- | --- |
+| WM-DD | [view.js](wm-dd/view.js) dựng máy mặc định, cụm phím chéo, đèn pin và băng sau | [styles.css](wm-dd/styles.css) đặt nút, đèn, chuyển mặt dọc/ngang | [front.png](wm-dd/front.png) thân máy dọc | [back.png](wm-dd/back.png) vỏ quanh cửa sổ ngang |
+| WM-20 | [view.js](wm-20/view.js) ghép băng trước, tách hai lớp quay và đồng bộ hình phím hai mặt | [styles.css](wm-20/styles.css) căn vùng băng, phím, độ sáng 125% | [front.png](wm-20/front.png) nền mặt có băng | [back.png](wm-20/back.png) nền mặt đối diện |
+| WM-F5 | [view.js](wm-f5/view.js) gắn băng DD vào nhóm SVG `#f5Cassette` phía sau | [styles.css](wm-f5/styles.css) căn thân máy, kính, phím và cửa sổ riêng | [front.png](wm-f5/front.png) mặt điều khiển | [back.png](wm-f5/back.png) mặt cửa sổ băng |
+| WM-50 | [view.js](wm-50/view.js) đặt băng dọc, tách hai cuộn quay khỏi ổ đỡ và kính | [styles.css](wm-50/styles.css) căn lớp cuộn trong cửa sổ cong và phím bên | [front.png](wm-50/front.png) mặt có cửa sổ dọc | [back.png](wm-50/back.png) mặt lưng |
+| WM-100 | [view.js](wm-100/view.js) lắp băng dọc vào cửa sổ chéo, tạo biểu tượng máy | [styles.css](wm-100/styles.css) bố trí vùng băng, mặt máy và phím bên | [front.png](wm-100/front.png) mặt AUTO REVERSE | [back.png](wm-100/back.png) mặt lưng |
+| WM-D3 | [view.js](wm-d3/view.js) dựng bộ đếm, reset, PAUSE, dãy đèn và băng sau | [styles.css](wm-d3/styles.css) định vị phím chéo, số cuộn, công tắc và đèn | [front.png](wm-d3/front.png) mặt điều khiển Professional | [back.png](wm-d3/back.png) mặt khoang băng |
+| WM-D6C | [view.js](wm-d6c/view.js) ghép khoang băng, nắp, cạnh điều khiển và công tắc ba nấc | [styles.css](wm-d6c/styles.css) điều khiển lớp nắp, trạng thái đèn, góc nhìn cạnh | [front.png](wm-d6c/front.png) thân trước | [back.png](wm-d6c/back.png) đáy máy có bốn chân |
+
+### Các tệp riêng ngoài bốn tệp cơ bản
+
+| Tệp | Dùng ở đâu |
+| --- | --- |
+| [wm-dd/play.wav](wm-dd/play.wav) | Tiếng gài PLAY của WM-DD, WM-F5, WM-D3 và WM-D6C. |
+| [wm-dd/stop.wav](wm-dd/stop.wav) | Tiếng nhả STOP của cùng nhóm máy. Mở nắp D6C lúc đã dừng bỏ qua tiếng này. |
+| [wm-dd/wind.wav](wm-dd/wind.wav) | Tiếng nhấn FF và REW của nhóm DD. Đây là tiếng cơ khí lúc nhấn, tách biệt với âm thanh của bài khi tua. |
+| [wm-20/play.wav](wm-20/play.wav) | Tiếng PLAY cho WM-20, WM-50 và WM-100. Trong `makeKeySounds()`, nếu thiếu âm tua riêng, `sounds.wind` dùng lại `sounds.play`. |
+| [wm-20/stop.wav](wm-20/stop.wav) | Tiếng STOP của nhóm WM-20. |
+| [wm-20/keys.png](wm-20/keys.png) | Ảnh cụm phím nhìn từ mặt trước WM-20. |
+| [wm-20/back-keys.png](wm-20/back-keys.png) | Ảnh cùng cụm phím nhìn từ phía sau, giúp biểu diễn thao tác ở đúng góc nhìn. |
+| [wm-d3/mechanism.js](wm-d3/mechanism.js) | Hàm `makeRecorder()` tạo hai bộ điều khiển PAUSE, đèn và bộ đếm cho D3 và D6C. Sửa tệp này cần thử cả hai máy. |
+| [wm-d6c/lid.png](wm-d6c/lid.png) | Hình nắp riêng để di chuyển độc lập với thân và băng khi mở. |
+| [wm-d6c/side.png](wm-d6c/side.png) | Hình cạnh điều khiển đặt dưới máy, gồm khu vực âm lượng và nền cụm phím. |
+
+**Phạm vi mô phỏng.** WM-F5 dùng OFF để dừng và FM là chi tiết ngoại hình. Các chữ REC, Dolby và AUTO REVERSE trên vỏ không kích hoạt thu âm, xử lý giảm nhiễu hoặc tự đảo mặt bài. Vạch HEADPHONE VOLUME trên WM-D6C cố định ở 8. Trang phát nhạc với âm lượng phần tử audio bằng 100%.
+
+<a id="co"></a>
+## 10. Bộ đếm, PAUSE và đèn trên máy
+
+### WM-D3 và WM-D6C
+
+Hai máy có hai biến trạng thái riêng trong từng lần gọi `makeRecorder()`. `armed` cho biết PLAY đã gài, còn `held` cho biết PAUSE đang chặn chuyển động. Chỉ thao tác trên công tắc PAUSE mới thay đổi `held`.
+
+| Thao tác | Kết quả |
+| --- | --- |
+| Gạt PAUSE sang trái khi đang nghe | Nhạc và băng ngừng, PLAY vẫn gài. Công tắc không phát tiếng phím. |
+| Nhấn PLAY trong khi PAUSE đang gài | Vẫn có tiếng PLAY. Nhạc chờ người nghe nhả PAUSE. |
+| Nhấn STOP khi PAUSE đang gài | PLAY nhả, PAUSE giữ nguyên. Gạt PAUSE về phải sau đó không tự phát nhạc. |
+| Gạt PAUSE sang phải khi PLAY còn gài | Phát tiếp từ vị trí đang giữ. Nếu đang tạm ngưng tua, thao tác tua được tiếp tục. |
+
+Có thể bấm hoặc kéo công tắc. Mã giữ con trỏ, bỏ qua chuyển động nhỏ dưới 3 px và chọn nấc gần hơn khi thả.
+
+**TAPE COUNTER** đếm vòng cuộn thu mô phỏng, không tính số giây. `turns()` suy ra số vòng từ vị trí bài và bán kính cuộn. `paint()` hiển thị ba trống số trong khoảng 000–999. Hàng đơn vị di chuyển liên tục, các hàng cao hơn bắt đầu chuyển ở phần cuối chu kỳ 9 sang 0. Nút reset nằm bên phải chữ số cuối trên D3 và phía dưới trên D6C. Reset ghi mốc vòng hiện tại vào `origin`, cho ba trống về 000 với thời gian hơi lệch nhau và không đổi vị trí nhạc. Tua ngược qua mốc 000 có thể đưa số về 999. Khi đổi bài, mốc được khởi tạo lại.
+
+**Năm đèn mức tín hiệu** dùng giá trị lớn hơn của hai kênh sau khi chỉnh độ nhạy. Hàm `level()` giảm thêm 5 dB riêng cho đèn rồi so với −10, −5, 0, +3 và +6 dB. Thay đổi phần giảm riêng này không đổi thang kim Analog.
+
+### Các vùng bấm riêng của WM-D6C
+
+- Bấm **cửa sổ băng** để phát hoặc dừng. Bấm **phần nắp bao quanh** để đổi lớp `d6open` và mở hoặc đóng nắp.
+- Nhấn STOP khi máy đang chạy để dừng. Nhấn STOP khi máy đã dừng và nắp đang đóng để mở nắp trong im lặng.
+- Công tắc dưới dãy đèn có ba vị trí. **PEAK** hiển thị mức tín hiệu, **OFF** tắt đèn và **BATT** mô phỏng pin đầy khi chạy. BATT không đọc pin của điện thoại hay máy tính.
+- Các thao tác trên cụm điều khiển cạnh máy và công tắc đo được chặn lan truyền để không vô tình đổi mặt máy.
+
+<a id="sua"></a>
+## 11. Chỉnh sửa và phát hành
+
+### Sau khi sửa hình băng
+
+Chỉnh [reel.svg](cassette/reel.svg) hoặc [tape.svg](cassette/tape.svg) rồi chạy từ thư mục chứa HTML.
+
+```sh
+node cassette/build.cjs
+git diff --stat -- cassette/
+```
+
+Đưa cả SVG nguồn đã sửa và `cassette/artwork.js` mới tạo vào cùng bản cập nhật. Nếu chỉ đổi SVG, trang vẫn có thể hiển thị hình cũ vì lúc chạy nó đọc `cassetteMarkup`. Nếu chỉ thay CSS hoặc logic quay, không cần tạo lại hình.
+
+### Các thay đổi thường gặp
+
+| Nhu cầu | Nơi bắt đầu và các phần cần kiểm tra |
+| --- | --- |
+| Đổi tên thẻ trình duyệt hoặc dòng cuối trang | Sửa `<title>` hoặc `<footer>` trong `index.html`. |
+| Đổi bài mẫu | Đặt tệp mới trong `music/`, sửa `src`, `name`, MIME và thông tin dự phòng trong `demo.js`. Kiểm tra thẻ thật của tệp qua HTTP. |
+| Đổi máy mặc định | WM-DD đang nằm sẵn trong DOM. Cần đồng bộ thân máy, biểu tượng, tên, `modelIndex` và âm phím. Chỉ đổi chỉ số sẽ làm trạng thái khác hình đang hiện. |
+| Sắp xếp menu máy | Sửa thứ tự trong `models` ở `controls.js`, chú ý máy đang gắn lúc khởi động. Giữ thứ tự phụ thuộc script trong HTML. |
+| Đổi vị trí nút hoặc kích thước một máy | Mở `styles.css` của máy đó. Kiểm tra vùng bấm thật lẫn hình phím ở cả hai mặt. |
+| Đổi âm thanh phím | Kiểm tra `ddSounds`, `wm20Sounds` trong `player.js` và trường `sounds` của từng máy. Thay WAV chung ảnh hưởng mọi máy dùng nó. |
+| Đổi tốc độ tua | Tìm `WIND_RATE` trong `player.js`. Sửa cả chuỗi hiển thị 10× và thử cả hai hướng. |
+| Đổi độ nhạy ban đầu | Sửa `value` của `#vuTrim` trong `vu/controls.js`. Chấm mặc định và thao tác reset đọc từ cùng giá trị. |
+| Đổi thang VFD | Cập nhật nhãn và số ô trong `vu/vfd.js`, các mốc `marks` trong `vu/meters.js` và cách chia cột trong `vu/styles.css`. |
+| Đổi giao diện kính | Xem [hướng dẫn Liquid Glass](#glass). Các nút cơ trên thân máy có CSS riêng. |
+
+### Khi thêm mẫu máy mới
+
+1. Tạo thư mục riêng với hai ảnh, `view.js` và `styles.css`. Dựa vào một máy có hướng cửa sổ gần nhất. Chuẩn bị khuôn hai mặt `.original`, `.backcase` và hai SVG biểu tượng.
+2. Thêm vị trí chèn khuôn nếu cần và đăng ký CSS, script trong HTML. Nạp giao diện sau bộ băng và trước mã cần truy cập mẫu mới.
+3. Dùng `createCassette()` hoặc `mountVerticalTape()`. Giữ đúng bốn ID mà `bindTape()` cần. Dùng lại các nút chung của bộ phát và căn vùng nhấn lên hình phím.
+4. Thêm mục `models` với `name`, `body`, `icons`, `sounds`. Chỉ đặt `frontTape: true` khi băng ở mặt trước. Chọn `roll` và `clockwise` theo hình học thực tế. Cập nhật lớp trên `body` trong `swapModel()` để bật đúng CSS.
+5. Thử chuyển liên tục giữa máy mới và các máy cũ khi đang nghe, đang dừng và đang tua. Nếu mẫu mới có công tắc hoặc bộ đếm riêng, kiểm tra cả cách chọn `recorder`.
+
+### Phát hành trên GitHub Pages
+
+Trang công khai lấy mã từ nhánh `main` của kho liên kết ở đầu tài liệu. Kiểm tra thay đổi bằng `git status` và `git diff` trước khi đưa lên GitHub. Với tài nguyên đã đổi, kiểm tra tham số phiên bản `?v=...` trong HTML hoặc CSS để tránh dùng bản lưu cũ. Sau khi gộp thay đổi, theo dõi [GitHub Actions](https://github.com/walkman-ngocthai/walkman-ngocthai.github.io/actions) và kiểm tra trang công khai. Nếu chỉ sửa README, không cần tạo lại băng hay thay tham số phiên bản.
+
+<a id="thu"></a>
+## 12. Kiểm thử và xử lý lỗi
+
+### Danh sách kiểm tra sau khi sửa
+
+- [ ] Mở phiên mới qua HTTP, kiểm tra WM-DD, Front, bài mẫu, Analog và −7 dB.
+- [ ] Nhấn PLAY rồi STOP ngay trong tiếng phím. Nhạc không được tự bật sau khi đã dừng.
+- [ ] Thử lần lượt DD → 20 → F5 → 50 → 100 → D3 → D6C. Đổi mặt, bấm cửa sổ và thử cả hai hướng tua trên mỗi máy.
+- [ ] Kiểm tra băng ở đầu, giữa và cuối bài. Ở giữa bài hai cuộn có bán kính bằng nhau. Quan sát cả kim khi băng đang quay, sau khi đổi máy và khi trở về từ thẻ khác.
+- [ ] Thử công tắc PAUSE và reset trên D3, D6C. Thử STOP lần hai, cửa sổ, nắp và PEAK/OFF/BATT trên D6C.
+- [ ] Nhập nhiều tệp và thư mục con, thử bài có và thiếu thẻ. Kiểm tra demo được bỏ, danh sách sắp xếp đúng và bài đang nghe không phát lại khi kéo.
+- [ ] Thử Liquid Glass bằng bấm nhanh, bấm rồi kéo ngay, đổi hướng, lăn chuột và vuốt ngang trước lần bấm đầu. Kiểm tra vuốt dọc vẫn cuộn trang.
+- [ ] Thử màn hình hẹp, hai giao diện sáng/tối và chế độ giảm chuyển động. Kiểm tra các menu không tràn mép, Escape và bấm ngoài đóng được bảng.
+
+### Chẩn đoán nhanh
+
+| Hiện tượng | Kiểm tra đầu tiên |
+| --- | --- |
+| Có khung trang nhưng thiếu máy hoặc nút | Mở Console tìm lỗi đầu tiên. Trong Network, kiểm tra đường dẫn, phân biệt chữ hoa/thường và tài nguyên báo 404. |
+| Bài mẫu có tiếng nhưng VU đứng yên | Kiểm tra có đang mở `file://` không. Thử HTTP, bấm PLAY và tìm cảnh báo `VU unavailable`. |
+| Thêm được tệp nhưng không phát được | Kiểm tra codec và thử một tệp khác. Bộ lọc nhận tên tệp không bảo đảm bộ giải mã của trình duyệt hỗ trợ. |
+| Tên trong playlist khác tên đang hiển thị | So tên tệp với thẻ tiêu đề. Kiểm tra thẻ artist, albumartist và album nếu thiếu dòng. |
+| Đổi SVG nhưng hình băng chưa đổi | Tạo lại `artwork.js`, kiểm tra đường dẫn phiên bản và tải lại trang. |
+| Chỉ một máy bị lệch hoặc giật | Kiểm tra vùng cắt, lớp kính, bộ lọc và tâm quay trong thư mục máy đó trước khi sửa công thức chung. So sánh cùng bài, cùng mốc thời gian, cùng kích thước với DD. |
+| Tất cả máy đều bị giật | Dùng bảng Performance của trình duyệt để tìm tác vụ dài và thời gian vẽ lại. Thử ẩn mặt có băng, đổi Analog/VFD và so sánh để khoanh vùng. |
+| Vùng chọn kính có biểu tượng cũ sau khi đổi máy | Kiểm tra thứ tự thay SVG rồi gọi `syncViewLabels()` trong `swapModel()`. |
+| Menu mở tức thì, không có độ nảy | Kiểm tra cài đặt giảm chuyển động của hệ thống và hỗ trợ Web Animations của trình duyệt. |
+
+---
+
+Walkman Player · copyright by NgocThai
