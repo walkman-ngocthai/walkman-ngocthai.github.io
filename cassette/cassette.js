@@ -6,6 +6,15 @@ function createCassette() {
   tape.setAttribute('data-cassette', '');
   return tape;
 }
+function createExposedCassette() {
+  const tape = createCassette();
+  tape.querySelector('#port path').setAttribute('d','M240 180H1170V530H240Z');
+  // Let the single navy cassette shell show through behind the moving insert.
+  // Keep the inner window shadow and the textured A label.
+  const port = tape.querySelector('g[clip-path="url(#port)"]');
+  for (const layer of port.querySelectorAll(':scope > rect[x="240"]')) layer.remove();
+  return tape;
+}
 const verticalScale = 1.25;
 const verticalRoll = {core: 174 * verticalScale, full: 308};
 const tapeSpeed = 560;

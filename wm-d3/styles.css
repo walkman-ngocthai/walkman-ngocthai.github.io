@@ -8,10 +8,32 @@ body.d3 .machine:before { opacity:1; inset: 2% 1%; border-radius: 2%; }
 body.d3 main.rear > section { translate:none; }
 body.d3 .machine :is(.original,.backcase) {
   width:100%; height:100%; inset:0; aspect-ratio:auto; translate:none;
-  filter:none; background:url(front.png?v=redrec) center/contain no-repeat;
+  filter:none; background:none; isolation:isolate;
   box-shadow:none; border-radius:0;
 }
-body.d3 .machine .backcase { background-image:url(back.png); }
+/* Keep the shared DD coating behind the printed artwork and moving parts. */
+.d3-shell, .d3-shell::after {
+  position:absolute; inset:0; pointer-events:none;
+}
+.d3-shell { z-index:-1; }
+.d3-shell::after {
+  content:""; background:url(front.svg?v=ddfinish) center/100% 100% no-repeat;
+}
+.backcase .d3-shell::after { background-image:url(back.svg?v=ddfinish); }
+.d3-paint {
+  position:absolute; left:.46%; top:3.1%; width:99.08%; height:92.82%;
+  overflow:hidden; border-radius:1% / 1.5%; background:#303032;
+  filter:brightness(.8);
+}
+/* Turn the DD's unprinted vertical strip to fit the horizontal D3 case. */
+.d3-paint .paper {
+  width:30.87%; height:81.29%; left:25%; top:25%; translate:-50% -50%;
+  background-size:270.27% 200%; background-position:6.3492% 20%;
+  background-repeat:no-repeat; transform:rotate(90deg);
+}
+.d3-paint .paper:nth-child(even) { left:75%; scale:-1 1; }
+.d3-paint .paper:nth-child(n+3) { top:75%; scale:1 -1; }
+.d3-paint .paper:last-child { scale:-1 -1; }
 body.d3 .backcase::before, body.d3 .original::after,body.d3 .led { display:none; }
 body.d3 .backcase > svg, body.d3 .d3Keys {
   position:absolute; stroke:none; fill:none; stroke-width:1;

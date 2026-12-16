@@ -1,8 +1,11 @@
 (() => {
+  const casing = '<span class="d3-shell" aria-hidden="true"><span class="d3-paint">' +
+    '<span class="paper"></span>'.repeat(4) + '</span></span>';
   const digits = '<span><b>0<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>0</b></span>';
   document.querySelector('#d3Templates').outerHTML = `
     <template id="d3Model">
       <div class="original" aria-label="Sony Walkman Professional WM-D3" role="group">
+        ${casing}
         <svg class="d3Keys" viewBox="0 0 1080 710" aria-hidden="true">
           <defs>
             <linearGradient id="cap3" x2=".1" y2="1">
@@ -30,7 +33,7 @@
         <button id="d3Reset" aria-label="Reset tape counter"><i></i></button>
         <button id="d3Pause" aria-label="Pause tape" aria-pressed="false"><i></i></button>
       </div>
-      <div class="backcase" aria-hidden="true" role="group" aria-label="Sony WM-D3 cassette window"></div>
+      <div class="backcase" aria-hidden="true" role="group" aria-label="Sony WM-D3 cassette window">${casing}</div>
     </template>
     <template id="d3Icons">
       <svg viewBox="0 0 32 28" aria-hidden="true"><rect x="2" y="5" width="28" height="18" rx="2"/><path d="M5 8h5m-5 12h6m3-12h13m-12 3h11m-10 3 6 6m0-6 4 4m-11 0 2 2"/></svg>
