@@ -688,3 +688,20 @@ main.changing-model > :is(.machine, section) {
     scale: 0.94;
   }
 }
+
+.reel-plane, .reel-plane > span, .reel-plane svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  stroke: none;
+  stroke-width: 1;
+  fill: none;
+  stroke-linejoin: miter;
+  stroke-linecap: butt;
+}
+body.d6c .reel-plane {
+  left: 26.48%; top: 17.81%; width: 48.33%; height: 30%;
+  filter: brightness(.81);
+}

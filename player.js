@@ -43,6 +43,7 @@ function draw() {
 }
 new ResizeObserver(draw).observe(canvas);
 function update() {
+  recorder.tick();
   let t = audio.currentTime || 0,
     d = Number.isFinite(audio.duration) ? audio.duration : 0;
   seek.disabled = !d;
@@ -105,6 +106,8 @@ function render() {
   });
 }
 function load(i, start) {
+  d3.trackChanged();
+  d6c.trackChanged();
   cancelStart();
   releaseWind(false);
   reverseBuffer = null;
@@ -128,6 +131,8 @@ function load(i, start) {
   if (start) play();
 }
 function play() {
+  if (recorder.active && !wind) recorder.setPlay(true);
+  if (recorder.paused) { label('Paused'); return; }
   startVU();
   let current = url;
   audio.play().catch((e) => {
@@ -139,11 +144,13 @@ audio.onplaying = () => {
   if (!wind && !audio.paused) label('Playing');
 };
 audio.onerror = () => {
+  if (recorder.active) recorder.setPlay(false);
   cancelStart();
   releaseWind(false);
   if (index >= 0) label('Unable to read this file. Try another track.');
 };
 audio.onended = () => {
+  if (recorder.active) recorder.setPlay(false);
   releaseWind(false);
   if (index < songs.length - 1) load(index + 1, true);
   else label('End of track');
@@ -398,15 +405,13 @@ function spinUp() {
   const elapsed = (now - starting.lastSpin) / 1000;
   starting.lastSpin = now;
   const p = audio.duration ? Math.min(1, audio.currentTime / audio.duration) : 0;
-  const { l, r } = reelRadii(p);
+  const { l, r } = reelRadii(p, models[modelIndex].roll);
   const degrees = (560 * elapsed * 180) / Math.PI;
   phaseL = (phaseL + degrees / l) % 360;
   phaseR = (phaseR + degrees / r) % 360;
 }
-function reelRadii(p) {
-  const core = 174,
-    full = 268,
-    area = full * full - core * core;
+function reelRadii(p, { core = 174, full = 268 } = {}) {
+  const area = full * full - core * core;
   return { core, full, l: Math.sqrt(full * full - area * p), r: Math.sqrt(core * core + area * p) };
 }
 function cancelStart() {
@@ -417,6 +422,13 @@ function cancelStart() {
   syncMechanism();
 }
 function startWithClick() {
+  if (recorder.active) recorder.setPlay(true);
+  if (recorder.paused) {
+    clickSound('play');
+    label('Paused');
+    tapeAction();
+    return;
+  }
   startVU();
   const clip = keySounds.play;
   const request = (starting = {
@@ -450,6 +462,7 @@ function startWithClick() {
   syncMechanism();
 }
 function toggle() {
+  if (recorder.active && !wind && recorder.playing) return clickSound('play');
   if (starting) return stopMusic();
   if (index < 0) return choose(true);
   if (wind) {
@@ -464,6 +477,7 @@ function toggle() {
   }
 }
 function stopMusic() {
+  if (recorder.active) recorder.setPlay(false);
   cancelStart();
   clickSound('stop');
   if (index < 0 || audio.error) return;
@@ -490,28 +504,36 @@ stopKey.addEventListener('pointerdown', (e) => {
 });
 stopKey.onclick = () => {
   if (!$('.stopCap').classList.contains('pressed') && !stopKey.matches(':active')) showStopPress();
+  // STOP/EJECT only releases a closed D6C lid when the transport is at rest.
+  if (d6c.active && !d6c.playing && !wind && !starting && audio.paused) {
+    const door = $('#d6Door');
+    if (door.getAttribute('aria-expanded') === 'false') door.click();
+    return;
+  }
   stopMusic();
 };
 
 // Fast-forward and rewind
 const WIND_RATE = 10;
 function windPosition(w) {
+  if (w.suspended) return w.from;
   return w.from + (w.direction * (performance.now() - w.start) * WIND_RATE) / 1000;
 }
 let wind = null,
   context,
   reverseBuffer;
 async function reverseSound(w) {
+  const generation = w.start;
   try {
     if (audio.duration > 1200) return;
     context ||= new AudioContext();
     await context.resume();
-    if (wind !== w) return;
+    if (wind !== w || w.suspended || w.start !== generation) return;
     if (!reverseBuffer) {
       const data = await songs[index].arrayBuffer();
-      if (wind !== w) return;
+      if (wind !== w || w.suspended || w.start !== generation) return;
       const buffer = await context.decodeAudioData(data);
-      if (wind !== w) return;
+      if (wind !== w || w.suspended || w.start !== generation) return;
       for (let c = 0; c < buffer.numberOfChannels; c++) buffer.getChannelData(c).reverse();
       reverseBuffer = buffer;
     }
@@ -543,6 +565,7 @@ function releaseWind(resume = true) {
   w.button.ariaPressed = 'false';
   audio.playbackRate = 1;
   if (!resume) return;
+  if (recorder.paused) { label('Paused'); syncMechanism(); return; }
   if (w.playing && audio.currentTime < audio.duration) {
     play();
     label('Playing');
@@ -559,7 +582,7 @@ function beginWind(button, direction) {
     label('Stopped');
   }
   if (index < 0 || !Number.isFinite(audio.duration) || audio.error) return;
-  const playing = wind ? wind.playing : !audio.paused;
+  const playing = wind ? wind.playing : recorder.active ? recorder.playing : !audio.paused;
   if (wind?.button === button) {
     releaseWind();
     return;
@@ -575,19 +598,35 @@ function beginWind(button, direction) {
   });
   button.ariaPressed = 'true';
   machine.classList.add('winding');
-  label(direction > 0 ? 'Fast-forward 10×' : 'Rewind 10×');
+  if (recorder.paused) {
+    w.suspended = true;
+    label('Paused');
+  } else runWind(w);
+  syncMechanism();
+  return w;
+}
+function suspendWind(w) {
+  clearInterval(w.timer);
+  if (!w.native) moveTape(w);
+  w.source?.stop();
+  w.source = null;
+  w.from = audio.currentTime;
+  w.suspended = true;
+}
+function runWind(w) {
+  w.suspended = false;
+  w.start = performance.now();
+  label(w.direction > 0 ? 'Fast-forward 10×' : 'Rewind 10×');
   if (w.native) {
     audio.playbackRate = WIND_RATE;
     play();
   } else {
     audio.pause();
-    if (playing && direction < 0) reverseSound(w);
+    if (w.playing && w.direction < 0) reverseSound(w);
     w.timer = setInterval(() => {
       if (wind === w && moveTape(w)) releaseWind();
     }, 35);
   }
-  syncMechanism();
-  return w;
 }
 for (const [id, dir] of [
   ['ff', 1],

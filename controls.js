@@ -55,26 +55,42 @@ const models = [
   { name: 'WM-DD', body: new DocumentFragment(), icons: new DocumentFragment(), sounds: ddSounds },
   { name: 'WM-20', body: $('#otherModel').content, icons: $('#otherIcons').content, sounds: wm20Sounds, frontTape: true },
   { name: 'WM-F5', body: $('#f5Model').content, icons: $('#f5Icons').content, sounds: ddSounds },
+  { name: 'WM-100', independentReels: true, smoothReels: true, body: $('#wm100Model').content, icons: $('#wm100Icons').content, sounds: wm20Sounds, frontTape: true, clockwise: true },
+  // Enlarged 1.25× hubs. Keep two half-full rolls inside the 542-unit spindle spacing.
+  { name: 'WM-50', independentReels: true, roll: { core: 174 * 1.25, full: 308 }, smoothReels: true, body: $('#wm50Model').content, icons: $('#wm50Icons').content, sounds: wm20Sounds, frontTape: true },
+  { name: 'WM-D3', smoothReels: true, body: $('#d3Model').content, icons: $('#d3Icons').content, sounds: ddSounds },
+  { name: 'WM-D6C', independentReels: true, smoothReels: true, body: $('#d6cModel').content, icons: $('#d6cIcons').content, sounds: ddSounds, frontTape: true },
 ];
 let modelIndex = 0;
 function tapeParts() {
-  return { rotorL: $('#wheelL'), rotorR: $('#wheelR'), supply: $('#supply'), takeup: $('#takeup') };
+  const rotorL = $('#wheelL'), rotorR = $('#wheelR');
+  const motion = models[modelIndex].independentReels ? createReelMotion(rotorL,rotorR) : null;
+  return { rotorL, rotorR, motion, supply: $('#supply'), takeup: $('#takeup') };
 }
 let reels = tapeParts();
 function swapModel(index) {
   if (index === modelIndex) return;
   const old = models[modelIndex];
+  resetReelClock();
   modelIndex = index;
   const current = models[modelIndex];
   const model = current.name;
   keySounds = current.sounds;
-  const back = stage.classList.contains('rear');
+  if (wind?.suspended) releaseWind(false);
+  reels.motion?.stop();
   old.body.append($('.original'), $('.backcase'));
   deck.prepend(current.body);
   if (current.frontTape) deck.insertBefore(tapeKey, $('.transport'));
   else $('.backcase').append(tapeKey);
   reels = tapeParts();
   document.body.classList.toggle('wm20', model === 'WM-20');
+  document.body.classList.toggle('wm100', model === 'WM-100');
+  document.body.classList.toggle('wm50', model === 'WM-50');
+  document.body.classList.toggle('d3', model === 'WM-D3');
+  document.body.classList.toggle('d6c', model === 'WM-D6C');
+  recorder = model === 'WM-D6C' ? d6c : d3;
+  recorder.select(recorder.active);
+  recorder.level(0);
   document.body.classList.toggle('f5', model === 'WM-F5');
   modelSwitch.querySelector('span').textContent = model;
   modelSwitch.setAttribute('aria-label', 'Choose model, ' + model);
@@ -84,8 +100,8 @@ function swapModel(index) {
     icon.replaceWith(current.icons.firstElementChild);
     old.icons.append(icon);
   }
+  chooseView(false);
   syncViewLabels();
-  chooseView(back);
   syncMechanism();
   draw();
 }
@@ -156,45 +172,98 @@ function selectModel(index) {
     if (modelTransition === transition) modelTransition = null;
   });
 };
+// Media time can advance in audio-buffer steps. Use the display clock for
+// motion, correcting the position gently against the transport while playing.
 let tapeFrame = 0;
-function showTape() {
+let clockFrame, clockPosition, clockRate;
+function resetReelClock() {
+  clockFrame = undefined;
+}
+for (const event of ['seeking','waiting','emptied','pause','ratechange'])
+  audio.addEventListener(event, resetReelClock);
+
+function reelPosition(frame, measured) {
+  if (!models[modelIndex].smoothReels) return measured;
+  if (wind && !wind.native) {
+    resetReelClock();
+    return wind.suspended ? wind.from :
+      wind.from + wind.direction * WIND_RATE * Math.max(0, frame - wind.start) / 1000;
+  }
+  if (starting || audio.paused || audio.seeking || audio.readyState < 3) {
+    resetReelClock();
+    return measured;
+  }
+  const rate = audio.playbackRate;
+  const dt = (frame - clockFrame) / 1000;
+  const predicted = clockPosition + dt * rate;
+  const error = measured - predicted;
+  if (dt > 0 && dt < .2 && rate === clockRate && Math.abs(error) < .125 * rate) {
+    clockPosition = predicted + error * (1 - Math.exp(-dt / .35));
+  } else {
+    clockPosition = measured;
+  }
+  clockFrame = frame;
+  clockRate = rate;
+  return clockPosition;
+}
+function showTape(frame) {
   tapeFrame = 0;
-  if (stage.classList.contains('rear') === Boolean(models[modelIndex].frontTape) || document.hidden) return;
+  if (document.hidden) { reels.motion?.stop(); return; }
+  const visibleTape = stage.classList.contains('rear') !== Boolean(models[modelIndex].frontTape);
+  if (!visibleTape) reels.motion?.stop();
+  if (!visibleTape && !recorder.active) return;
+  if (!recorder.paused && (starting || wind || (!audio.paused && !audio.ended))) tapeFrame = requestAnimationFrame(showTape);
+  recorder.tick();
+  if (!visibleTape) return;
   const { rotorL, rotorR, supply, takeup } = reels;
   const d = Number.isFinite(audio.duration) ? audio.duration : 0;
-  const t = wind && !wind.native ? windPosition(wind) : audio.currentTime;
+  const t = reelPosition(frame, wind && !wind.native ? windPosition(wind) : audio.currentTime);
   const p = d ? Math.min(1, Math.max(0, t / d)) : 0;
   // Wound tape area is proportional to elapsed time. Integrate angular speed v/r.
-  const { core, full, l, r } = reelRadii(p);
+  const roll = models[modelIndex].roll;
+  const { core, full, l, r } = reelRadii(p, roll);
   if (starting) spinUp();
   const travel = (2 * 560 * d * p * 180) / Math.PI;
+  const direction = models[modelIndex].clockwise ? 1 : -1;
+  if (reels.motion) {
+    // A quarter SVG unit is under a tenth of a CSS pixel on this deck.
+    // Keep the film still between visible changes, rotating only the hubs.
+    const left = Math.round(l * 4) / 4, right = Math.round(r * 4) / 4;
+    if (reels.left !== left) supply.setAttribute('r', reels.left = left);
+    if (reels.right !== right) takeup.setAttribute('r', reels.right = right);
+    const rate = recorder.paused || wind?.suspended ? 0 :
+      starting ? 1 : wind ? wind.direction * WIND_RATE :
+      audio.paused || audio.ended || audio.seeking || audio.readyState < 3 ? 0 : audio.playbackRate;
+    const speed = direction * rate * 560 * 180 / Math.PI;
+    reels.motion.update(frame, rate,
+      33 + direction * (phaseL + travel / (full + l)),
+      -8 + direction * (phaseR + travel / (core + r)),
+      speed / l, speed / r);
+    return;
+  }
   supply.setAttribute('r', l);
   takeup.setAttribute('r', r);
-  rotorL.setAttribute('transform', 'rotate(' + ((33 - phaseL - travel / (full + l)) % 360) + ')');
-  rotorR.setAttribute('transform', 'rotate(' + ((-8 - phaseR - travel / (core + r)) % 360) + ')');
-  if (starting || wind || (!audio.paused && !audio.ended)) tapeFrame = requestAnimationFrame(showTape);
+
+  rotorL.setAttribute('transform', 'rotate(' + ((33 + direction * (phaseL + travel / (full + l))) % 360) + ')');
+  rotorR.setAttribute('transform', 'rotate(' + ((-8 + direction * (phaseR + travel / (core + r))) % 360) + ')');
 }
 function refreshTape() {
   if (!tapeFrame) tapeFrame = requestAnimationFrame(showTape);
 }
-for (const evt of ['play', 'pause', 'seeking', 'loadedmetadata', 'emptied', 'ended'])
+audio.addEventListener('seeking', () => {
+  if (!wind || wind.native) reels.motion?.stop();
+});
+for (const evt of ['play', 'pause', 'seeking', 'seeked', 'playing', 'loadedmetadata', 'emptied', 'ended'])
   audio.addEventListener(evt, refreshTape);
 document.addEventListener('visibilitychange', refreshTape);
 const tapeKey = $('#tapeKey');
 tapeKey.onclick = () => {
-  if (starting || wind || !audio.paused) stopMusic();
+  if (recorder.playing || starting || wind || !audio.paused) stopMusic();
   else toggle();
 };
 function tapeAction() {
-  const action = starting || wind || !audio.paused ? 'Stop' : 'Play';
+  const action = recorder.playing || starting || wind || !audio.paused ? 'Stop' : 'Play';
   tapeKey.setAttribute('aria-label', action + ' via cassette window');
 }
 for (const evt of ['play', 'pause', 'ended', 'emptied']) audio.addEventListener(evt, tapeAction);
 tapeAction();
-
-// Direct preview links leave the default model unchanged for regular visits.
-const requestedModel = new URLSearchParams(location.search).get('model')?.toUpperCase();
-const initialIndex = models.findIndex(model => model.name === requestedModel);
-if (initialIndex > 0) {
-  swapModel(initialIndex);
-}

@@ -1,0 +1,32 @@
+/* Shared hit areas and press travel for upright players with side buttons. */
+body:is(.wm100,.wm50) main .machine .transport :is(#play,#stop,#ff,#rew) {
+  position: absolute; top: var(--y); left: var(--front-key, 4%);
+  rotate: none; translate: -50% -50%;
+  width: 16%; height: 7.6%;
+  transform: none; background: transparent;
+  touch-action: manipulation;
+}
+body:is(.wm100,.wm50) main.rear .machine .transport :is(#play,#stop,#ff,#rew) { left: var(--rear-key, 96%); }
+body:is(.wm100,.wm50) .machine .edgeKey {
+  position: absolute; top: var(--y); left: 0;
+  width: 2.65%; height: 4.4%; translate: 0 -50%;
+  background: linear-gradient(90deg,#fff6,transparent 25%,#0006),
+    linear-gradient(#151517,#dbdad4 9%,#54504a 18%,#262527 75%,#97928c 90%,#131316);
+  border-radius: 18% 0 0 18%;
+  box-shadow: inset 0 0 0 .5px #151517;
+  transform-origin: right; transition: scale .12s, filter .12s;
+}
+body:is(.wm100,.wm50) .machine .edgeKey:is(.ffCap,.rewCap) { height: 1.85%; }
+body:is(.wm100,.wm50) .backcase .edgeKey { left: auto; right: 0; transform-origin: left; border-radius: 0 18% 18% 0; }
+body:is(.wm100,.wm50) .machine .edgeKey { transform: none; }
+body:is(.wm100,.wm50) .machine:is(.running,:has(#play:active)) .playCap,
+body:is(.wm100,.wm50) .machine:has(.stopCap.pressed) .stopCap,
+body:is(.wm100,.wm50) .machine:has(#ff[aria-pressed=true]) .ffCap,
+body:is(.wm100,.wm50) .machine:has(#rew[aria-pressed=true]) .rewCap {
+  scale: .24 1; filter: brightness(.75);
+}
+
+/* Keep the cassette window clear while the pointer is over it. */
+body:is(.wm50,.wm100) main:not(.rear) #tapeKey:hover:not(:active) {
+  background: transparent;
+}
