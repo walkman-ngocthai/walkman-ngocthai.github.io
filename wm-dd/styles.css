@@ -436,3 +436,8 @@ html[data-theme='dark'] .rear #play {
     width: 100%;
   }
 }
+
+/* Keep the diagonal reflection below the DD's top cassette rail (y=239). */
+.backcase > svg > g > rect[fill="url(#glass)"] {
+  clip-path: inset(59px 0 0) fill-box;
+}
