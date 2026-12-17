@@ -58,6 +58,8 @@ const models = [
   { name: 'WM-DD', body: new DocumentFragment(), icons: new DocumentFragment(), sounds: ddSounds },
   { name: 'WM-20', body: $('#otherModel').content, icons: $('#otherIcons').content, sounds: wm20Sounds, frontTape: true },
   { name: 'WM-F5', body: $('#f5Model').content, icons: $('#f5Icons').content, sounds: ddSounds },
+  { name: 'TPS-L2', body: $('#tpsL2Model').content, icons: $('#tpsL2Icons').content,
+    sounds: wm3Sounds, frontTape:true },
   { name: 'WM-3', body: $('#wm3Model').content, icons: $('#wm3Icons').content,
     sounds: wm3Sounds, frontTape:true },
   { name: 'WM-50', body: $('#wm50Model').content, icons: $('#wm50Icons').content, sounds: wm20Sounds, frontTape: true },
@@ -119,7 +121,8 @@ function swapModel(index) {
   bindTape();
   document.body.classList.toggle('wm20', model === 'WM-20');
   document.body.classList.toggle('wm100', model === 'WM-100');
-  document.body.classList.toggle('wm3', model === 'WM-3');
+  document.body.classList.toggle('wm3', model === 'WM-3' || model === 'TPS-L2');
+  document.body.classList.toggle('tps-l2', model === 'TPS-L2');
   document.body.classList.toggle('wm50', model === 'WM-50');
   document.body.classList.toggle('d3', model === 'WM-D3');
   document.body.classList.toggle('d6c', model === 'WM-D6C');
@@ -141,16 +144,7 @@ function swapModel(index) {
   draw();
 }
 
-// Warm the inactive artwork. The standalone HTML already embeds these images.
-if (document.currentScript?.src) {
-  for (const file of ['wm-3/side.svg?v=ticks', 'wm-3/front.svg?v=ddfinish', 'wm-3/back.svg?v=keys7', 'wm-20/front.png?v=render1', 'wm-20/back.png?v=rear1', 'wm-20/keys.png?v=render1', 'wm-20/back-keys.png?v=rear1', 'wm-f5/front.png', 'wm-f5/back.png']) {
-    const image = new Image();
-    image.decoding = 'async';
-    image.src = file;
-    image.decode?.().catch(() => {});
-  }
-}
-
+// Inactive shells load on demand through the active model’s CSS.
 let modelTransition;
 let modelAnimations = [];
 function revealModel(index) {
