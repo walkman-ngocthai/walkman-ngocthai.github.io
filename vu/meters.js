@@ -5,12 +5,13 @@ const channels = [...document.querySelectorAll('.dial')].map((dial) => ({
   level: 0,
   speed: 0,
 }));
-// WM-3's stereo faders return to unity on other decks.
+// WM-D6C uses one stereo fader, WM-3 has independent channels.
 function syncStereoVolume() {
   const faders = document.querySelectorAll('.wm3-side input');
+  const stereo = document.querySelector('.d6Volume input');
   channels.forEach((channel,i) => {
     if (channel.levelGain) channel.levelGain.gain.setTargetAtTime(
-      faders[i] ? faders[i].valueAsNumber / 10 : 1, context.currentTime, .008);
+      ((stereo ?? faders[i])?.valueAsNumber ?? 10) / 10, context.currentTime, .008);
   });
 }
 function startVU() {
