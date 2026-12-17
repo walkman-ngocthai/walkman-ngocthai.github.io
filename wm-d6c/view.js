@@ -1,16 +1,14 @@
 (() => {
-  // Match the D3's DD finish. The artwork above it retains the original controls.
-  const finish = '<span class="d3-paint" aria-hidden="true">' + '<span class="paper"></span>'.repeat(4) + '</span>';
   const caps = '<span class="d6Keys" aria-hidden="true">' +
     ['stop','pause','play','rew','ff'].map(key => '<span class="'+key+'Cap"></span>').join('') + '</span>';
   document.querySelector('#d6cTemplates').outerHTML = `
     <template id="d6cModel">
       <div class="original" aria-label="Sony Walkman Professional WM-D6C" role="group">
-        <span class="d6Front">${finish}</span>
-        <span class="d6Lid">${finish}</span>
+        <span class="d6Front"></span>
+        <span class="d6Lid"></span>
         <button id="d6Door" aria-label="Open cassette lid" aria-expanded="false"></button>
         <button type="button" class="side-toggle" aria-label="Side controls" aria-expanded="false" aria-controls="d6Side"></button>
-        <span id="d6Side" class="d6Side" role="group" aria-label="Side controls">${finish}${caps}
+        <span id="d6Side" class="d6Side" role="group" aria-label="Side controls">${caps}
           <span class="d6Volume">
             <svg viewBox="0 0 327 46" aria-hidden="true">
               <defs>
@@ -33,7 +31,12 @@
         </span>
         ${caps}
       </div>
-      <div class="backcase" aria-hidden="true" role="group" aria-label="Sony WM-D6C back"><span class="d6Back">${finish}</span><span class="playCap"></span><span class="rewCap"></span><span class="ffCap"></span></div>
+      <div class="backcase" aria-hidden="true" role="group" aria-label="Sony WM-D6C back">
+        <span class="d6Back"></span>
+        <span class="d6Keys" aria-hidden="true">
+          <span class="playCap"></span><span class="rewCap"></span><span class="ffCap"></span>
+        </span>
+      </div>
     </template>
     <template id="d6cIcons">
       <svg viewBox="0 0 32 28" aria-hidden="true"><rect x="1" y="5" width="30" height="17" rx="2"/><rect x="9" y="9" width="14" height="6" rx="1"/><path d="M4 8h3m-3 11h7m16-10v8m-10 2h7"/></svg>

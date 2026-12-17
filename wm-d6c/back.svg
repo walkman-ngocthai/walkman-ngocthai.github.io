@@ -1,18 +1,69 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 640" font-family="Arial,sans-serif"><defs>
-<linearGradient id="case" x2="0" y2="1"><stop offset="0" stop-color="#525458"/><stop offset=".02" stop-color="#333538"/><stop offset=".04" stop-color="#151518"/><stop offset=".94" stop-color="#303134"/><stop offset=".97" stop-color="#111115"/><stop offset="1" stop-color="#070809"/></linearGradient>
-<linearGradient id="body" x1=".08" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#38393b"/><stop offset=".35" stop-color="#252628"/><stop offset=".76" stop-color="#1d1e21"/><stop offset="1" stop-color="#313235"/></linearGradient>
-<linearGradient id="brushed" x1=".08" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#363639"/><stop offset=".3" stop-color="#19191b"/><stop offset=".84" stop-color="#101013"/><stop offset="1" stop-color="#252629"/></linearGradient>
-<linearGradient id="lip" x2="0" y2="1"><stop offset="0" stop-color="#626469"/><stop offset=".17" stop-color="#0b0b0d"/><stop offset=".86" stop-color="#09090a"/><stop offset="1" stop-color="#55565b"/></linearGradient>
-<linearGradient id="rim" x1=".08" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#75767a"/><stop offset=".14" stop-color="#18191a"/><stop offset=".86" stop-color="#08090b"/><stop offset="1" stop-color="#505154"/></linearGradient>
-<linearGradient id="dark" x2="0" y2="1"><stop offset="0" stop-color="#0b0b0e"/><stop offset=".5" stop-color="#27282b"/><stop offset=".95" stop-color="#151518"/><stop offset="1" stop-color="#060609"/></linearGradient>
-<linearGradient id="arm" x2="0" y2="1"><stop offset="0" stop-color="#212124"/><stop offset=".13" stop-color="#39393b"/><stop offset=".64" stop-color="#28292c"/><stop offset=".75" stop-color="#48484a"/><stop offset=".83" stop-color="#19191a"/><stop offset="1" stop-color="#080809"/></linearGradient>
-<linearGradient id="knob" x2="0" y2="1"><stop offset="0" stop-color="#5a5b5e"/><stop offset=".27" stop-color="#302f32"/><stop offset=".88" stop-color="#141416"/><stop offset="1" stop-color="#44454a"/></linearGradient>
-<linearGradient id="wheel" x2="1" y2="0"><stop offset="0" stop-color="#09090a"/><stop offset=".23" stop-color="#505155"/><stop offset=".88" stop-color="#212225"/><stop offset="1" stop-color="#09090b"/></linearGradient>
-<radialGradient id="rec"><stop stop-color="#510900"/><stop offset=".65" stop-color="#a6281c"/><stop offset="1" stop-color="#cf4b39"/></radialGradient>
-<pattern id="lines" width="145" height="49" patternUnits="userSpaceOnUse"><path d="M0 0h145" stroke="#000" opacity="0.02"/><path d="M0 2.72h145" stroke="#fff" opacity="0.05500000000000001"/><path d="M0 5.44h145" stroke="#000" opacity="0.034"/><path d="M0 8.16h145" stroke="#fff" opacity="0.069"/><path d="M0 10.88h145" stroke="#000" opacity="0.048"/><path d="M0 13.600000000000001h145" stroke="#fff" opacity="0.027"/><path d="M0 16.32h145" stroke="#000" opacity="0.062"/><path d="M0 19.040000000000003h145" stroke="#fff" opacity="0.041"/><path d="M0 21.76h145" stroke="#000" opacity="0.02"/><path d="M0 24.48h145" stroke="#fff" opacity="0.05500000000000001"/><path d="M0 27.200000000000003h145" stroke="#000" opacity="0.034"/><path d="M0 29.92h145" stroke="#fff" opacity="0.069"/><path d="M0 32.64h145" stroke="#000" opacity="0.048"/><path d="M0 35.36h145" stroke="#fff" opacity="0.027"/><path d="M0 38.080000000000005h145" stroke="#000" opacity="0.062"/><path d="M0 40.800000000000004h145" stroke="#fff" opacity="0.041"/><path d="M0 43.52h145" stroke="#000" opacity="0.02"/><path d="M0 46.24h145" stroke="#fff" opacity="0.05500000000000001"/></pattern>
-<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/></filter></defs><defs><mask id="cut0" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="640"><rect width="1080" height="640" fill="white"/><rect x="43" y="66" width="990" height="520" rx="5" fill="black"/></mask></defs><g mask="url(#cut0)"><rect x="21" y="10" width="657" height="41" rx="8" fill="url(#knob)" /><rect x="21" y="36" width="1034" height="581" rx="12" fill="url(#case)" /><rect x="23" y="44" width="1030" height="560" rx="11" fill="url(#knob)" />
-</g>
-<circle cx="80" cy="126" r="33" fill="url(#rim)"/><circle cx="80" cy="126" r="30" fill="url(#knob)"/><circle cx="80" cy="126" r="26" fill="#414146"/><circle cx="80" cy="536" r="33" fill="url(#rim)"/><circle cx="80" cy="536" r="30" fill="url(#knob)"/><circle cx="80" cy="536" r="26" fill="#414146"/><circle cx="994" cy="126" r="33" fill="url(#rim)"/><circle cx="994" cy="126" r="30" fill="url(#knob)"/><circle cx="994" cy="126" r="26" fill="#414146"/><circle cx="994" cy="536" r="33" fill="url(#rim)"/><circle cx="994" cy="536" r="30" fill="url(#knob)"/><circle cx="994" cy="536" r="26" fill="#414146"/>
-<rect x="213" y="453" width="222" height="64" rx="4" fill="#232326" />
-<text x="222" y="466" font-size="9" fill="#ccc" textLength="204" lengthAdjust="spacingAndGlyphs">DOLBY NOISE REDUCTION MANUFACTURED</text><text x="222" y="477" font-size="9" fill="#ccc" textLength="204" lengthAdjust="spacingAndGlyphs">UNDER LICENSE FROM DOLBY LABORATORIES</text><text x="222" y="488" font-size="9" fill="#ccc" textLength="204" lengthAdjust="spacingAndGlyphs">LICENSING CORPORATION. DOLBY AND THE</text><text x="222" y="499" font-size="9" fill="#ccc" textLength="204" lengthAdjust="spacingAndGlyphs">DOUBLE-D SYMBOL ARE TRADEMARKS OF</text><text x="222" y="510" font-size="9" fill="#ccc" textLength="204" lengthAdjust="spacingAndGlyphs">DOLBY LABORATORIES LICENSING CORPORATION.</text>
-<rect x="1053" y="364" width="13" height="102" rx="3" fill="url(#arm)" /><rect x="1051" y="484" width="22" height="100" rx="11" fill="url(#wheel)" /></svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 640">
+  <defs>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#636367"/><stop offset=".01" stop-color="#414146"/>
+      <stop offset=".032" stop-color="#28282c"/><stop offset=".044" stop-color="#505054"/>
+      <stop offset=".056" stop-color="#232327"/><stop offset=".955" stop-color="#303035"/>
+      <stop offset=".978" stop-color="#46464a"/><stop offset="1" stop-color="#101014"/>
+    </linearGradient>
+    <linearGradient id="sides">
+      <stop stop-color="#252529"/><stop offset=".016" stop-color="#595a60"/>
+      <stop offset=".033" stop-color="#414248" stop-opacity="0"/>
+      <stop offset=".965" stop-color="#39393c" stop-opacity="0"/>
+      <stop offset=".992" stop-color="#616165"/><stop offset="1" stop-color="#27272a"/>
+    </linearGradient>
+    <radialGradient id="light" cx="0" cy=".9" r="1.1">
+      <stop stop-color="#81838b" stop-opacity=".68"/><stop offset=".52" stop-color="#53555c" stop-opacity=".31"/>
+      <stop offset="1" stop-color="#1c1b20" stop-opacity=".16"/>
+    </radialGradient>
+    <linearGradient id="sheen" x2=".14" y2="1">
+      <stop stop-color="#76767a" stop-opacity=".34"/><stop offset=".67" stop-color="#27272c" stop-opacity="0"/>
+      <stop offset="1" stop-color="#101017" stop-opacity=".4"/>
+    </linearGradient>
+    <linearGradient id="rim" x1=".2" y1="1" x2=".84" y2="0">
+      <stop stop-color="#aeafb1"/><stop offset=".19" stop-color="#242428"/><stop offset=".61" stop-color="#101014"/><stop offset="1" stop-color="#6c6c70"/>
+    </linearGradient>
+    <linearGradient id="rubber" x2=".74" y2="1">
+      <stop stop-color="#65666b"/><stop offset=".55" stop-color="#505156"/><stop offset="1" stop-color="#424348"/>
+    </linearGradient>
+    <linearGradient id="wheel">
+      <stop stop-color="#101014"/><stop offset=".48" stop-color="#39393e"/><stop offset="1" stop-color="#17171b"/>
+    </linearGradient>
+    <pattern id="ridges" width="21" height="3.3" patternUnits="userSpaceOnUse">
+      <path d="M0 1H21" stroke="#070709" opacity=".56"/>
+    </pattern>
+    <path id="outline" d="M21 574V68Q22 38 33 38H701L708 50Q710 55 718 55H1048Q1055 55 1055 77V573Q1055 587 1044 587H34Q21 587 21 574Z"/>
+    <path id="panel" d="M43 76Q43 67 51 67H660L667 87Q668 91 676 91H1027Q1035 91 1035 99V560Q1035 568 1027 568H51Q43 568 43 560Z"/>
+    <mask id="bevel"><use xlink:href="#outline" fill="white"/><use xlink:href="#panel" fill="black"/></mask>
+    <g id="foot">
+      <circle r="32" fill="#101013" opacity=".55"/>
+      <circle r="31" fill="url(#rim)"/>
+      <circle r="28.7" fill="#131317"/>
+      <circle cy="-1.5" r="27" fill="url(#rubber)" stroke="url(#rim)" stroke-width="2"/>
+      <circle cy="-1.5" r="25.5" fill="none" stroke="#fff" stroke-opacity=".18"/>
+    </g>
+  </defs>
+  <rect x="1050" y="351" width="18" height="96" rx="3" fill="url(#wheel)"/>
+  <defs><path id="dial" d="M1052 470Q1074 473 1074 516T1052 563Z"/></defs>
+  <use xlink:href="#dial" fill="url(#wheel)"/>
+  <use xlink:href="#dial" fill="url(#ridges)" style="mix-blend-mode:multiply"/>
+  <g mask="url(#bevel)">
+    <use xlink:href="#outline" fill="url(#edge)"/>
+    <use xlink:href="#outline" fill="url(#sides)"/>
+  </g>
+  <use xlink:href="#panel" fill="url(#light)" opacity=".08"/>
+  <use xlink:href="#panel" fill="url(#sheen)" opacity=".12"/>
+  <path d="M664 38L672 66Q674 73 682 73H1054" fill="none" stroke="#111114" stroke-width="2"/>
+  <path d="M666 39L674 65Q676 71 683 71H1054" fill="none" stroke="#87878a" stroke-opacity=".48"/>
+  <path d="M42 66H658L666 87Q668 92 675 92H1035" fill="none" stroke="#a2a2a4" stroke-opacity=".21" stroke-width="2"/>
+  <use xlink:href="#foot" x="78" y="132"/><use xlink:href="#foot" x="989" y="155"/>
+  <use xlink:href="#foot" x="78" y="519"/><use xlink:href="#foot" x="989" y="519"/>
+  <rect x="205" y="432" width="218" height="65" rx="2" fill="#313136" fill-opacity=".6"/>
+  <g font-family="Arial,sans-serif" font-size="10" fill="#dddde0">
+    <text x="226" y="444" textLength="189" lengthAdjust="spacingAndGlyphs">DOLBY NOISE REDUCTION MANUFACTURED</text>
+    <text x="215" y="455" textLength="200" lengthAdjust="spacingAndGlyphs">UNDER LICENSE FROM DOLBY LABORATORIES</text>
+    <text x="215" y="466" textLength="200" lengthAdjust="spacingAndGlyphs">LICENSING CORPORATION. “DOLBY” AND THE</text>
+    <text x="215" y="477" textLength="200" lengthAdjust="spacingAndGlyphs">DOUBLE-D SYMBOL ARE TRADEMARKS OF</text>
+    <text x="215" y="488" textLength="200" lengthAdjust="spacingAndGlyphs">DOLBY LABORATORIES LICENSING CORPORATION.</text>
+  </g>
+</svg>

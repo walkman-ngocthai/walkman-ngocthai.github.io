@@ -18,30 +18,10 @@ body.d6c .backcase::before,body.d6c .original::after,body.d6c .led { display:non
 .d6Front::after,.d6Back::after,.d6Side::before,.d6Lid::after {
   content:""; background:center / 100% 100% no-repeat;
 }
-.d6Front::after {background-image:url(front.svg?v=keys5)}
-.d6Back::after {background-image:url(back.svg)}
-.d6Lid::after {background-image:url(lid.svg?v=window1)}
-.d6Side::before {background-image:url(side.svg?v=keys5); z-index:1}
-.d6Front .d3-paint {inset:1.4% 2.4% 17.7% 2%;width:auto;height:auto}
-.d6Back .d3-paint {inset:10% 4.2% 8.1% 3.8%;width:auto;height:auto}
-.d6Side .d3-paint {inset:7% 30.5% 21% .7%;width:auto;height:auto}
-/* Each rotated patch covers a half-width and half-height, with a small
-   overlap to prevent gaps caused by fractional CSS pixels. */
-.d6Front .d3-paint .paper {width:25.2%;height:100.2%}
-.d6Back .d3-paint .paper {width:25.2%;height:100%;top:50%;left:12.5%;transform:none;scale:none;background-size:400% 240%;background-position:10% 24%}
-.d6Back .d3-paint .paper:nth-child(2) {left:37.5%;scale:-1 1}
-.d6Back .d3-paint .paper:nth-child(3) {left:62.5%}
-.d6Back .d3-paint .paper:nth-child(4) {left:87.5%;scale:-1 1}
-.d6Lid .d3-paint .paper {width:25.4%;height:99.6%}
-.d6Side .d3-paint .paper {width:17.8%;height:142.6%;top:50%;left:12.5%;scale:none}
-.d6Side .d3-paint .paper:nth-child(2) {left:37.5%;scale:-1 1}
-.d6Side .d3-paint .paper:nth-child(3) {left:62.5%}
-.d6Side .d3-paint .paper:nth-child(4) {left:87.5%;scale:-1 1}
-.d6Lid .d3-paint {
-  inset:1.55% 18.8% 31.1% 2.05%;width:auto;height:auto;
-  clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,
-    30% 22%,30% 60%,93% 60%,93% 22%,30% 22%);
-}
+.d6Front::after {background-image:url(../rendered/d6c-front.webp)}
+.d6Back::after {background-image:url(../rendered/d6c-back.webp?v=paint1)}
+.d6Lid::after {background-image:url(../rendered/d6c-lid.webp)}
+.d6Side::before {background-image:url(../rendered/d6c-side.webp); z-index:1}
 body.d6c .original :is(#d3Reset,#d3Pause,#d6Door) {
   rotate:none; translate:none; pointer-events:auto; border-radius:3px;
   touch-action:none; background:none; transform:none;
@@ -120,7 +100,7 @@ body.d6c .machine .transport :is(#play,#stop,#ff,#rew) {rotate:none;translate:no
 .d6Keys > span {
   position:absolute; left:calc(var(--x) * 100% / 1034); width:calc(var(--w) * 100% / 1034);
   top:calc(var(--y) * 100% / 174); height:calc(var(--h) * 100% / 174);
-  background:url(keys.svg?v=triangles2) no-repeat;
+  background:url(../rendered/keys.png) no-repeat;
   background-size:calc(1034 * 100% / var(--w)) auto;
   background-position:calc(var(--x) * 100% / (1034 - var(--w))) calc(var(--y) * 100% / (174 - var(--h)));
   transform-origin:top; transition:translate .11s,filter .11s;
@@ -175,18 +155,41 @@ body.d6c .machine #ff {left:90.4%;top:85.3%;width:6.4%;height:13.4%}
 body.d6c main:not(.rear) .machine :is(#d6Door,#tapeKey) {
   touch-action:pan-x pinch-zoom; user-select:none; -webkit-user-select:none;
 }
-body.d6c .rear .machine:before {inset:7% 3% 5%}
-body.d6c .machine .backcase > span:not(.d6Back) {
-  position:absolute;top:1.6%;width:4%;height:4%;border-radius:.2cqw;
-  background:repeating-linear-gradient(90deg,#18181a,#4c4c50 .2cqw,#18181a .4cqw);
-  box-shadow:inset 0 .13cqw #777;transition:transform .12s;
+/* Rear elevation. The lip at y=55 conceals the lower part of each key. */
+body.d6c .rear .machine:before {inset:8% 3% 9%;opacity:1}
+.d6Back + .d6Keys {
+  bottom:auto; height:8.59375%; overflow:hidden;
 }
-body.d6c .machine .backcase .playCap {left:69%;width:9%}
-body.d6c .machine .backcase .rewCap {left:83%}
-body.d6c .machine .backcase .ffCap {left:91%}
-body.d6c .machine:is(.running,.d3Held) .backcase .playCap,
-body.d6c .machine:has(#ff[aria-pressed=true]) .backcase .ffCap,
-body.d6c .machine:has(#rew[aria-pressed=true]) .backcase .rewCap {translate:none;transform:translateY(65%)}
+.d6Back + .d6Keys > span {
+  --travel:78%;
+  left:calc(var(--x) * 100% / 1080); width:calc(var(--w) * 100% / 1080);
+  top:62%; height:44%; transform:none;
+  background:linear-gradient(90deg,#25252a,#5d5d61 8%,#414145 12%,#47474b 92%,#303034);
+  border-radius:.25cqw .25cqw 0 0;
+  box-shadow:inset 0 .2cqw .24cqw #fff3,inset 0 -.55cqw .7cqw #0005;
+}
+.d6Back + .d6Keys > span::before {
+  content:""; position:absolute; inset:-5% 1% 81%;
+  background:repeating-linear-gradient(90deg,#838387 0 .17cqw,#303035 .17cqw .36cqw);
+}
+.d6Back + .d6Keys > span::after {
+  content:""; position:absolute; right:99%; bottom:0; width:.9cqw; height:98%;
+  background:linear-gradient(90deg,#18181d,#46464a);
+  clip-path:polygon(100% 0,100% 100%,0 100%,0 55%);
+}
+.d6Back + .d6Keys .playCap {--x:742;--w:101}
+.d6Back + .d6Keys .rewCap {--x:894;--w:34}
+.d6Back + .d6Keys .ffCap {--x:978;--w:34}
+/* Reuse the live controls so hold-to-wind and latching work on either face. */
+body.d6c main.rear .machine .transport {display:contents}
+body.d6c main.rear .machine .transport :is(svg,#stop) {display:none}
+body.d6c main.rear .machine .transport :is(#play,#rew,#ff) {
+  position:absolute; top:0; height:max(13%,36px); z-index:3; pointer-events:auto;
+  background:transparent; transform:none; touch-action:none; -webkit-tap-highlight-color:transparent;
+}
+body.d6c main.rear .machine #play {left:66%;width:13%}
+body.d6c main.rear .machine #rew {left:79%;width:9.2%}
+body.d6c main.rear .machine #ff {left:88.2%;width:9.2%}
 
 /* The front ends at y=557 and the extended panel ends at y=766. */
 body.d6c main {--slide:.46s cubic-bezier(.22,.75,.22,1)}
