@@ -368,9 +368,12 @@ Cả tám máy dùng chung r = 174, R = 268 và khoảng cách hai trục 542 đ
 
 ```text
 Nhạc hoặc nguồn đảo khi REW → vuBus → tách kênh trái và phải
-  Mỗi kênh → levelGain ┬→ ghép lại thành stereo → loa hoặc tai nghe
-                       └→ AnalyserNode → Analog, VFD, đèn D3 và D6C
+  Mỗi kênh ┬→ AnalyserNode riêng → đèn PEAK của WM-D6C
+           └→ levelGain ┬→ ghép lại thành stereo → loa hoặc tai nghe
+                        └→ AnalyserNode → Analog, VFD và đèn WM-D3
 ```
+
+**Âm lượng WM-D6C.** Đèn PEAK trên thân máy đo tín hiệu trước thanh HEADPHONE VOLUME. Khi nhạc chạy ở mức âm lượng 0, tai nghe im tiếng nhưng đèn vẫn nhảy theo bài hát. Đồng hồ Analog và VFD bên ngoài đo tín hiệu sau thanh âm lượng. Khi đổi sang máy khác, `syncStereoVolume()` ngắt nhánh đo riêng của WM-D6C.
 
 **Âm lượng WM-3.** Hai thanh LEFT và RIGHT điều chỉnh riêng từng kênh từ 0 đến 10. `syncStereoVolume()` chia giá trị cho 10 rồi thay đổi hệ số của `levelGain` với hằng số thời gian 8 ms. Hạ một bên sẽ giảm cả tiếng lẫn mức đo bên đó. Khi chuyển máy khác, cả hai kênh trở về hệ số 1.
 
