@@ -1,5 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 276 1280" font-family="Arial,Helvetica,sans-serif">
+<style>
+  #tps-l2:target ~ .panel { fill:url(#silver); stroke:#868588 }
+  /* The recessed half shades the same molded silver base as the mic panel. */
+  #tps-l2:target ~ .brushing { display:none }
+  #tps-l2:target ~ .controls { fill:#27272a; fill-opacity:.18; stroke:#989799 }
+  #tps-l2:target ~ .legend-strip { fill:#ffffff; fill-opacity:.12; stroke:#a3a2a1 }
+  #tps-l2:target ~ .divider { fill:#949395 }
+  #tps-l2:target ~ .volume-ink, #tps-l2:target ~ defs #scale { stroke:none }
+  #tps-l2:target ~ .volume-track { fill:url(#silver-track); stroke:#777779 }
+</style>
+<g id="tps-l2"/>
 <defs>
+<linearGradient id="silver-track">
+  <stop stop-color="#343436"/><stop offset=".08" stop-color="#757577"/>
+  <stop offset=".46" stop-color="#919193"/><stop offset=".54" stop-color="#858587"/>
+  <stop offset=".92" stop-color="#68686a"/><stop offset="1" stop-color="#29292c"/>
+</linearGradient>
+<linearGradient id="silver" x2="0" y2="1">
+    <stop stop-color="#908f90"/><stop offset=".006" stop-color="#ecebeb"/><stop offset=".015" stop-color="#d2d1d2"/>
+    <stop offset=".51" stop-color="#dedcd9"/><stop offset=".97" stop-color="#d8d6d3"/><stop offset=".992" stop-color="#cbc9c7"/><stop offset="1" stop-color="#888687"/>
+  </linearGradient>
 <linearGradient id="alloy" x2=".1" y2="1">
 <stop stop-color="#deddd6"/><stop offset=".16" stop-color="#aaa79d"/><stop offset=".36" stop-color="#c7c3b9"/><stop offset=".57" stop-color="#a29f98"/><stop offset=".86" stop-color="#d9d6ce"/><stop offset="1" stop-color="#bdbab4"/>
 </linearGradient>
@@ -9,20 +29,31 @@
 <linearGradient id="trim"><stop stop-color="#333"/><stop offset=".12" stop-color="#f7f6f2"/><stop offset=".42" stop-color="#8b8986"/><stop offset=".82" stop-color="#fff"/><stop offset="1" stop-color="#34343a"/></linearGradient>
 <linearGradient id="well"><stop stop-color="#19181b"/><stop offset=".13" stop-color="#57534f"/><stop offset=".48" stop-color="#716d69"/><stop offset=".52" stop-color="#65615d"/><stop offset=".88" stop-color="#484541"/><stop offset="1" stop-color="#09090a"/></linearGradient>
 <pattern id="brush" width="13" height="120" patternUnits="userSpaceOnUse"><path d="M0 0v120M4 0v120M10 0v120" stroke="#19191a" opacity=".09"/><path d="M2 0v120M7 0v120" stroke="#fff" opacity=".18"/></pattern>
-<pattern id="mic" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="4.6" fill="#ccc"/><circle cx="7" cy="6" r="4" fill="#121316"/></pattern>
+<g id="mic-hole">
+  <circle cy="1" r="4.8" fill="#fff" opacity=".75"/>
+  <circle r="4.2" fill="#272729" stroke="#66666a" stroke-width=".6"/>
+  <path d="M-3.6 0a3.6 3.6 0 0 1 7.2 0" fill="#0b0b0e"/>
+</g>
+<g id="mic-row">
+  <use href="#mic-hole"/><use href="#mic-hole" x="15"/><use href="#mic-hole" x="30"/>
+  <use href="#mic-hole" x="45"/><use href="#mic-hole" x="60"/>
+</g>
 <pattern id="ticks" width="49" height="19" patternUnits="userSpaceOnUse"><path d="M5 16h31" stroke="#121214" stroke-width="3"/></pattern>
 <g id="scale" fill="#070708" stroke="#eaeaea" stroke-width=".85" text-anchor="middle" font-weight="bold" font-size="17">
 <text y="502">10</text><text y="597">5</text><text y="692">0</text>
 <path d="M-8 514h16v4H-8zM-8 533h16v4H-8zM-8 552h16v4H-8zM-8 571h16v4H-8zM-8 609h16v4H-8zM-8 628h16v4H-8zM-8 647h16v4H-8zM-8 666h16v4H-8z"/>
 </g>
 </defs>
-<rect x="2" y="2" width="272" height="1276" rx="16" fill="url(#alloy)" stroke="#575653" stroke-width="4"/>
-<rect x="7" y="7" width="262" height="1266" rx="11" fill="url(#brush)" stroke="#4a4743" stroke-width="2"/>
-<path d="M112 5H259Q272 5 272 19V1260Q272 1275 259 1275H112Z" fill="url(#steel)" stroke="#efebe2" stroke-width="2"/>
-<rect x="114" y="7" width="28" height="464" rx="3" fill="#161923" stroke="#ddd" stroke-width="2"/>
-<rect x="141" y="4" width="8" height="454" fill="url(#trim)"/>
-<rect x="19" y="22" width="83" height="84" rx="10" fill="#929392" stroke="#d2d1cd" stroke-width="2"/>
-<rect x="23" y="26" width="75" height="75" fill="url(#mic)"/>
+<rect x="2" y="2" width="272" height="1276" rx="16" class="panel" fill="url(#alloy)" stroke="#575653" stroke-width="4"/>
+<rect x="7" y="7" width="262" height="1266" rx="11" class="brushing" fill="url(#brush)" stroke="#4a4743" stroke-width="2"/>
+<path class="controls" d="M112 5H259Q272 5 272 19V1260Q272 1275 259 1275H112Z" fill="url(#steel)" stroke="#efebe2" stroke-width="2"/>
+<rect class="legend-strip" x="114" y="7" width="28" height="464" rx="3" fill="#161923" stroke="#ddd" stroke-width="2"/>
+<rect class="divider" x="141" y="4" width="8" height="454" fill="url(#trim)"/>
+<rect x="19" y="22" width="83" height="84" rx="10" fill="#e3e2df" stroke="#9c9a96" stroke-width="2"/>
+<g transform="translate(60.5 63.5)">
+  <use href="#mic-row" x="-30" y="-30"/><use href="#mic-row" x="-30" y="-15"/>
+  <use href="#mic-row" x="-30"/><use href="#mic-row" x="-30" y="15"/><use href="#mic-row" x="-30" y="30"/>
+</g>
 <g text-anchor="middle" font-size="22" fill="#131314"><text x="60" y="128">MIC</text><text x="64" y="435">STOP</text><text x="64" y="459">EJECT</text></g>
 <rect x="28" y="139" width="85" height="267" rx="12" fill="url(#well)" stroke="#ece7df" stroke-width="2"/>
 <rect x="47" y="141" width="66" height="261" rx="8" fill="#0b0b0c"/>
@@ -31,14 +62,25 @@
 <rect x="158" y="17" width="105" height="72" rx="9"/><rect x="158" y="127" width="105" height="72" rx="9"/><rect x="158" y="249" width="105" height="184" rx="12"/>
 </g>
 <path d="M147 447H273V467H147Z" fill="url(#well)" stroke="#989690" stroke-width="2"/>
-<rect x="140" y="481" width="100" height="401" rx="9" fill="url(#well)" stroke="#ccc7be" stroke-width="2"/>
+<rect class="volume-track" x="140" y="481" width="100" height="401" rx="9" fill="url(#well)" stroke="#ccc7be" stroke-width="2"/>
 <rect x="147" y="484" width="91" height="392" fill="url(#ticks)"/>
 <use href="#scale" x="127"/><use href="#scale" x="253"/>
-<g fill="#111" stroke="#e2ded6" stroke-width=".8" text-anchor="middle" font-weight="bold">
+<g class="volume-ink" fill="#111" stroke="#e2ded6" stroke-width=".8" text-anchor="middle" font-weight="bold">
 <text x="189" y="909" font-size="18" textLength="122" lengthAdjust="spacingAndGlyphs">LEFT　 RIGHT</text>
 <text x="189" y="938" font-size="22">VOLUME</text></g>
-<circle cx="178" cy="1164" r="26" fill="#141414" stroke="#cac6bd"/><circle cx="178" cy="1164" r="18" fill="#020203"/><circle cx="178" cy="1164" r="4" fill="#888"/>
-<text x="178" y="1217" text-anchor="middle" font-weight="bold" font-size="18">DC IN 3V</text>
-<path d="M146 1232h64M146 1226v12" stroke="#080808" stroke-width="3"/><g fill="none" stroke="#080808" stroke-width="3"><circle cx="146" cy="1232" r="8"/><circle cx="178" cy="1232" r="9"/><circle cx="210" cy="1232" r="8"/></g>
+<g transform="translate(178 1164)">
+  <circle r="26" fill="#111114" stroke="#aaa8a2"/>
+  <circle r="21" fill="#030305" stroke="#1c1c1f" stroke-width="2"/>
+  <path d="M-20 -5Q-22 2 -18 8M-10 -14Q-9 -18 -5 -18M9 -17L10 -13M19 -6L19 2" stroke="#67676a" opacity=".65" fill="none"/>
+  <circle r="4" fill="#737477"/><circle cx="1" cy="1" r="1.6" fill="#424247"/>
+</g>
+<text x="175" y="1217" text-anchor="middle" font-weight="bold" font-size="17" textLength="82" lengthAdjust="spacingAndGlyphs">DC IN 3V</text>
+<!-- Centre-negative barrel connector -->
+<g transform="translate(175 1231)" fill="none" stroke="#080808" stroke-width="3.1">
+  <circle cx="-28" r="8"/><circle cx="28" r="8"/>
+  <path d="M-35 0h26M-28 -7V7M0 0H35"/>
+  <path d="M7 -4A8 8 0 1 0 7 4" stroke-width="4.4"/>
+  <circle r="4" fill="#080808" stroke="none"/>
+</g>
 <text x="21" y="1241" font-family="Georgia,serif" font-size="22" font-weight="bold" textLength="80" lengthAdjust="spacingAndGlyphs">SONY</text>
 </svg>

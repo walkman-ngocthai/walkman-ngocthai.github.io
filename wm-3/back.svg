@@ -1,38 +1,71 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 1000">
+<style>
+  #tps-l2:target ~ .silver-key {display:none}
+  #tps-l2:target ~ .orange-key {display:inline}
+  #tps-l2:target ~ .engraving {color:#102943}
+  #tps-l2:target ~ .engraving .light {opacity:.32}
+  #tps-l2:target ~ g .play-label {display:none}
+  #tps-l2:target ~ g .listen-label {display:inline}
+</style>
+<g id="tps-l2"/>
 <defs>
-<linearGradient id="case" x2=".55" y2="1"><stop stop-color="#353435"/><stop offset=".34" stop-color="#232225"/><stop offset=".74" stop-color="#29282b"/><stop offset="1" stop-color="#161519"/></linearGradient>
-<linearGradient id="round"><stop stop-color="#121215"/><stop offset=".01" stop-color="#6d6b6b"/><stop offset=".027" stop-color="#414041"/><stop offset=".06" stop-color="#161617" stop-opacity="0"/><stop offset=".965" stop-color="#060508" stop-opacity="0"/><stop offset="1" stop-color="#020203"/></linearGradient>
-<linearGradient id="metal" x2=".18" y2="1"><stop stop-color="#89837d"/><stop offset=".08" stop-color="#d1c9be"/><stop offset=".31" stop-color="#aba198"/><stop offset=".57" stop-color="#eee6da"/><stop offset=".75" stop-color="#c7beb0"/><stop offset=".98" stop-color="#aaa194"/><stop offset="1" stop-color="#635c55"/></linearGradient>
-<linearGradient id="ink" x2=".9" y2=".4"><stop stop-color="#fff2d1"/><stop offset=".55" stop-color="#d4b890"/><stop offset="1" stop-color="#f1dbb7"/></linearGradient>
-<linearGradient id="rim" x2="0" y2="1"><stop stop-color="#030303"/><stop offset=".003" stop-color="#eee" stop-opacity=".47"/><stop offset=".013" stop-color="#888" stop-opacity="0"/><stop offset=".985" stop-color="#111" stop-opacity="0"/><stop offset=".998" stop-color="#000" stop-opacity=".85"/></linearGradient>
-<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
-<pattern id="texture" width="140" height="140" patternUnits="userSpaceOnUse"><rect width="140" height="140" filter="url(#grain)" opacity=".15"/></pattern>
-<linearGradient id="glass" x2=".85" y2=".23"><stop stop-color="#030308" stop-opacity=".78"/><stop offset=".2" stop-color="#777883" stop-opacity=".24"/><stop offset=".32" stop-color="#e6e9ee" stop-opacity=".12"/><stop offset=".42" stop-color="#39353a" stop-opacity=".14"/><stop offset="1" stop-color="#0c080b" stop-opacity=".5"/></linearGradient>
-<mask id="door"><rect width="700" height="1000" fill="white"/><rect x="151" y="333" width="202" height="484" rx="15" fill="black"/></mask>
-<pattern id="groove" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M1 0v7" stroke="#050507" stroke-width="3"/><path d="M4 0v7" stroke="#777"/></pattern>
-</defs>
-<g id="shell" transform="translate(700 0) scale(-1 1)">
-<rect x="180" y="17.5" width="80" height="23.5" rx="5" fill="url(#metal)" stroke="#545051" stroke-width="2"/>
-<path d="M186 22h67" stroke="#fffaed" stroke-width="3"/>
-<rect x="21" y="31" width="652" height="958" rx="17" fill="none" stroke="#121214" stroke-width="3"/>
-<rect x="21" y="31" width="652" height="958" rx="17" fill="url(#round)"/>
-<path d="M547 30H665Q674 30 674 42V979Q674 989 665 989H547Z" fill="url(#metal)" stroke="#171617" stroke-width="3"/>
-<path d="M550 37h118v942M552 41v937" fill="none" stroke="#fff9e9" stroke-width="2" opacity=".65"/>
-<rect x="21" y="31" width="652" height="958" rx="14" fill="url(#rim)"/>
+<linearGradient id="silver" x2="0" y2="1">
+    <stop stop-color="#908f90"/><stop offset=".006" stop-color="#ecebeb"/><stop offset=".015" stop-color="#d2d1d2"/>
+    <stop offset=".51" stop-color="#dedcd9"/><stop offset=".97" stop-color="#d8d6d3"/><stop offset=".992" stop-color="#cbc9c7"/><stop offset="1" stop-color="#888687"/>
+  </linearGradient>
+<linearGradient id="key"><stop stop-color="#827e78"/><stop offset=".08" stop-color="#e5dfd5"/><stop offset=".9" stop-color="#faf7ed"/><stop offset="1" stop-color="#aca69e"/></linearGradient>
+<linearGradient id="orange" x2="0" y2="1"><stop stop-color="#ffca57"/><stop offset=".38" stop-color="#ff9e15"/><stop offset="1" stop-color="#f78905"/></linearGradient>
+<linearGradient id="round">
+  <stop stop-color="#000" stop-opacity="0"/><stop offset=".95" stop-color="#000" stop-opacity="0"/>
+  <stop offset=".981" stop-color="#fff" stop-opacity=".09"/><stop offset="1" stop-color="#040408" stop-opacity=".72"/>
+</linearGradient>
+<linearGradient id="rim" x2="0" y2="1">
+  <stop stop-color="#0c0d11"/><stop offset=".004" stop-color="#fff" stop-opacity=".35"/><stop offset=".014" stop-color="#fff" stop-opacity="0"/>
+  <stop offset=".98" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#020307" stop-opacity=".85"/>
+</linearGradient>
+<linearGradient id="latch" x2=".12" y2="1"><stop stop-color="#76787d"/><stop offset=".28" stop-color="#484a50"/><stop offset="1" stop-color="#35373c"/></linearGradient>
+<linearGradient id="steel" x2=".85" y2=".55"><stop stop-color="#39393b"/><stop offset=".35" stop-color="#eee"/><stop offset=".64" stop-color="#444347"/><stop offset="1" stop-color="#aaa"/></linearGradient>
+<g id="screw">
+  <circle cy=".8" r="7.7" fill="#fff" opacity=".28"/><circle r="7.6" fill="#09090c"/><circle r="6.2" fill="url(#steel)"/>
+  <path d="M-5 0H5M0 -5V5" transform="rotate(-17)" stroke="#101012" stroke-width="3.4"/>
 </g>
-<!-- Recess along the silver rail, seen from the back. -->
-<path d="M25 34H56V350L44 360H25Z" fill="#171614" stroke="#433f39" stroke-width="2"/>
-<path d="M57 35V350L44 361H27" fill="none" stroke="#ede6db" stroke-width="3"/>
-<path d="M18 40H51V345H18Z" fill="#746e65"/>
-<path d="M20 42V343M51 42V343" stroke="#cdc6b9" stroke-width="2"/>
-<path d="M18 105H51M18 185H51M18 327H51" stroke="#292520" stroke-width="10"/>
-<path d="M153 85H676M229 985V756H677" stroke="#101012" stroke-width="5" fill="none"/>
-<path d="M155 88H674M232 979V759H676" stroke="#fff" stroke-opacity=".22" stroke-width="2" fill="none"/>
-<rect x="599" y="89" width="60" height="846" rx="6" fill="url(#groove)" opacity=".65"/>
-<text x="217" y="185" fill="#222225" stroke="#141416" stroke-width="2" font-family="Arial" font-size="80" font-weight="bold" textLength="339" lengthAdjust="spacingAndGlyphs">STEREO</text>
-<text x="218" y="188" fill="#303033" stroke="#646366" stroke-width="1" font-family="Arial" font-size="80" font-weight="bold" textLength="339" lengthAdjust="spacingAndGlyphs">STEREO</text>
-<rect x="371" y="701" width="99" height="54" rx="4" stroke="#131315" stroke-width="4" fill="url(#rim)"/>
-<rect x="377" y="707" width="87" height="37" rx="2" fill="#4b4b4f"/><path d="M379 710h81" stroke="#969494" stroke-width="3"/>
-<path d="M385 733h71v13h-71z" fill="url(#groove)"/>
-<g transform="translate(178 170)"><circle r="8" fill="#111"/><circle r="6" fill="#535357"/><path d="M-4 -4l8 8m0-8l-8 8" stroke="#151515" stroke-width="3"/></g><g transform="translate(178 740)"><circle r="8" fill="#111"/><circle r="6" fill="#535357"/><path d="M-4 -4l8 8m0-8l-8 8" stroke="#151515" stroke-width="3"/></g>
+<path id="seams" d="M153 84H678 M234 989V761Q234 754 241 754H678"/>
+<path id="flutes" d="M605 86V930 M612 86V936 M619 86V939 M626 86V940 M633 86V940 M640 86V940 M647 86V940 M654 86V939 M661 86V936 M668 86V930"/>
+<text id="stereo" x="213" y="189" font-family="Arial,Helvetica,sans-serif" font-size="94" font-weight="bold" textLength="365" lengthAdjust="spacingAndGlyphs">STEREO</text>
+<path id="ribs" d="M393 714H469 M393 719H469 M393 724H469 M393 729H469 M393 734H469"/>
+</defs>
+<rect class="silver-key" x="445" y="16" width="80" height="15" rx="2" fill="url(#key)"/>
+<path class="orange-key" display="none" d="M445 31V15Q445 9 451 9H519Q525 9 525 15V31Z" fill="url(#orange)" stroke="#b86005" stroke-width="1.5"/>
+<rect x="151" y="31" width="528" height="958" rx="15" fill="url(#round)"/>
+<path d="M153 31H46Q36 31 36 42V978Q36 989 46 989H153Z" fill="url(#silver)" stroke="#17171b" stroke-width="2"/>
+<path d="M39 356V978Q39 985 47 985M150 38V982" stroke="#fff" opacity=".58" stroke-width="2" fill="none"/>
+<!-- The moving key caps are overlaid by the player. -->
+<path d="M33 36H56V344L36 356H33Z" fill="#17171a" stroke="#756f69" stroke-width="2"/>
+<path d="M58 36V345L37 358" stroke="#fff" stroke-width="2" fill="none"/>
+<g transform="translate(70 0) rotate(-90)" fill="#49494b" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="bold" text-anchor="middle">
+  <rect x="-344" y="-8" width="304" height="16" rx="4" fill="#fff" fill-opacity=".15" stroke="#767678" stroke-width="1.3"/>
+  <text x="-71" y="5" textLength="49" lengthAdjust="spacingAndGlyphs">FF/CUE</text>
+  <text x="-152" y="5" textLength="83" lengthAdjust="spacingAndGlyphs">REW/REVIEW</text>
+  <text class="play-label" x="-259" y="5" textLength="36" lengthAdjust="spacingAndGlyphs">PLAY</text>
+  <text class="listen-label" display="none" x="-259" y="5" textLength="47" lengthAdjust="spacingAndGlyphs">LISTEN</text>
+</g>
+<g class="engraving" color="#040406" fill="none">
+  <g class="light" stroke="#fff" opacity=".18" transform="translate(.9 1.4)">
+    <use href="#stereo" stroke-width="1.5"/><use href="#flutes"/><use href="#seams" stroke-width="2"/>
+  </g>
+  <g stroke="currentColor">
+    <use href="#stereo" stroke-width="1.55" opacity=".86"/>
+    <use href="#flutes" stroke-width="1.35" opacity=".72"/>
+  </g>
+  <use href="#seams" stroke="#090b11" stroke-width="2.6"/>
+</g>
+<use href="#screw" x="175" y="156"/><use href="#screw" x="175" y="754"/>
+<rect x="384" y="698" width="94" height="56" rx="4" fill="none" stroke="#101115" stroke-width="2.6"/>
+<path d="M387 700H475" stroke="#fff" opacity=".36" stroke-width="2"/>
+<rect x="386" y="706" width="90" height="47" rx="3" fill="url(#latch)" stroke="#101116" stroke-width="2"/>
+<use href="#ribs" stroke="#aaa" opacity=".48" y="1.5"/>
+<use href="#ribs" stroke="#24262a" stroke-width="1.6"/>
+<path d="M404 749L409 739L414 749Z" stroke="#16171b" fill="none" stroke-width="1.7"/>
+<text x="419" y="750" fill="#131419" font-size="14" font-family="Arial" textLength="41" lengthAdjust="spacingAndGlyphs">OPEN</text>
+<rect x="36" y="31" width="643" height="958" rx="14" fill="url(#rim)"/>
 </svg>

@@ -1,4 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 968">
+<style>#tps-l2:target ~ .wm3-only { display:none }
+#tps-l2:target ~ .first-edition { display:inline }
+</style>
+<g id="tps-l2"/>
 <defs>
   <linearGradient id="edge">
     <stop stop-color="#101012"/><stop offset=".008" stop-color="#565659"/><stop offset=".016" stop-color="#19191c"/><stop offset=".04" stop-color="#222226" stop-opacity="0"/>
@@ -23,22 +27,31 @@
 <path d="M529 2V965M637 4V964" stroke="#fff" stroke-opacity=".4" stroke-width="2"/>
 <circle cx="552" cy="619" r="15" fill="url(#screw)" stroke="#6f6c69"/>
 <circle cx="552" cy="619" r="11.8" fill="#b2afab" stroke="#999692"/>
-<g font-family="Helvetica Neue,Helvetica,Arial,sans-serif" fill="#d6c394">
+<g class="wm3-only" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" fill="#d6c394">
   <text x="94" y="40" font-size="17.5" textLength="326" lengthAdjust="spacingAndGlyphs">STEREO CASSETTE PLAYER WM-3</text>
   <text x="93" y="67" font-size="28" textLength="105" lengthAdjust="spacingAndGlyphs">METAL</text>
 </g>
 <!-- Drawn logotypes keep the lettering independent of local fonts. -->
-<g transform="translate(93 192) scale(.94 .816)" fill="#f3f3f1">
-<path d="M45 5Q46 2 48 2H50Q52 2 52 5V16Q52 18 50 18H47Q45 18 44 15C41 5 12 4 11 13C10 17 14 18 23 19L36 20C49 21 55 26 55 35C55 47 42 53 28 53Q16 53 8 49L6 52H3Q1 52 1 49V37Q1 35 3 35H6Q8 35 9 38C13 47 43 49 43 39C43 34 39 34 28 33L16 32C5 31 0 26 0 18C0 7 12 1 27 1Q37 1 45 5Z"/>
+<defs><g id="sony"><path d="M45 5Q46 2 48 2H50Q52 2 52 5V16Q52 18 50 18H47Q45 18 44 15C41 5 12 4 11 13C10 17 14 18 23 19L36 20C49 21 55 26 55 35C55 47 42 53 28 53Q16 53 8 49L6 52H3Q1 52 1 49V37Q1 35 3 35H6Q8 35 9 38C13 47 43 49 43 39C43 34 39 34 28 33L16 32C5 31 0 26 0 18C0 7 12 1 27 1Q37 1 45 5Z"/>
 <path fill-rule="evenodd" d="M96 0C114 0 127.5 11 127.5 27S114 54 96 54S64.5 43 64.5 27S78 0 96 0ZM96 7C85 7 78 15 78 27S85 47 96 47S114 39 114 27S107 7 96 7Z"/>
 <path d="M138 2H155Q158 2 160 4L184 29V11Q184 8 181 8H178Q176 8 176 5T179 2H197Q200 2 200 5T197 8H195Q192 8 192 11V49Q192 52 189 52H186Q184 52 182 50L152 17V43Q152 46 155 46H158Q160 46 160 49T157 52H138Q135 52 135 49T138 46H141Q144 46 144 43V11Q144 8 141 8H138Q135 8 135 5T138 2Z"/>
 <path d="M210 2H233Q236 2 236 5T233 8H231Q228 8 230 11L241 25L252 11Q254 8 251 8H250Q247 8 247 5T250 2H267Q270 2 270 5T267 8H265Q262 8 259 12L245 31V43Q245 46 249 46H250Q253 46 253 49T250 52H228Q225 52 225 49T228 46H230Q233 46 233 43V31L217 11Q215 8 212 8H210Q207 8 207 5T210 2Z"/>
+</g></defs>
+<use class="wm3-only" href="#sony" transform="translate(93 192) scale(.94 .816)" fill="#f3f3f1"/>
+<g class="first-edition" display="none" font-family="Helvetica,Arial,sans-serif">
+  <use href="#sony" transform="translate(40 25) scale(.57 .47)" fill="#ebebea"/>
+  <text x="40" y="69" textLength="330" lengthAdjust="spacingAndGlyphs" font-size="16" fill="#e5e7e9">STEREO CASSETTE PLAYER TPS-L2</text>
+  <g text-anchor="middle" font-weight="bold" font-size="67" fill="none" stroke-linejoin="round">
+    <text x="224" y="260" textLength="255" lengthAdjust="spacingAndGlyphs" stroke="#152b40" stroke-width="5">STEREO</text>
+    <text x="223" y="258" textLength="255" lengthAdjust="spacingAndGlyphs" stroke="#f5f5ed" stroke-width="3.3">STEREO</text>
+  </g>
 </g>
+<rect class="wm3-only" x="96" y="281" width="256" height="541" rx="2" fill="none" stroke="#f5f4f1" stroke-width="3.7"/>
 <g fill="none" stroke="#f5f4f1" stroke-width="3.7" stroke-linejoin="round">
-  <rect x="96" y="281" width="256" height="541" rx="2"/>
+
   <path d="M420 494L444 552H430V620H410V552H396Z"/>
 </g>
-<g transform="translate(94 866) scale(0.9415384615384615 0.8103448275862069)" fill="#f5f5f3" stroke="#f5f5f3" stroke-linejoin="round">
+<g class="wm3-only" transform="translate(94 866) scale(0.9415384615384615 0.8103448275862069)" fill="#f5f5f3" stroke="#f5f5f3" stroke-linejoin="round">
  <g fill="none" stroke-width="9.6">
  <path d="M5 1V42C5 57 26 57 26 42V1M26 42C26 57 47 57 47 42V1"/>
  <path d="M63 57V23C63 -1 95 -1 95 23V57M244 57V23C244 -1 276 -1 276 23V57"/>
