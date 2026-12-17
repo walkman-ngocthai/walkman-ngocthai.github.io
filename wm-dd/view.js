@@ -164,6 +164,7 @@ document.querySelector('#ddBody').outerHTML = `
 {
   const tape = createCassette();
   tape.setAttribute('viewBox','0 0 1408 986');
+  fitReels(tape, 1470 / 1070);
   tape.classList.add('dd-tape');
   document.querySelector('.backcase').prepend(tape);
 }
