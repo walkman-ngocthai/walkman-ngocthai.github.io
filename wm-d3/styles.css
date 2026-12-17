@@ -17,7 +17,7 @@ body.d3 .machine :is(.original,.backcase) {
 }
 .d3-shell { z-index:-1; }
 .d3-shell::after {
-  content:""; background:url(front.svg?v=ddfinish) center/100% 100% no-repeat;
+  content:""; background:url(front.svg?v=peak1) center/100% 100% no-repeat;
 }
 .backcase .d3-shell::after { background-image:url(back.svg?v=ddfinish); }
 .d3-paint {
@@ -97,7 +97,31 @@ body.d3 .original #d3Count {
 #d3Count::after {content:''; position:absolute;inset:0;background:linear-gradient(#000c,transparent 30%,#fff1 50%,transparent 68%,#000c)}
 body.d3 .original .d3Levels { inset:23.5% auto auto 65.2%;width:21.8%;height:1.65%;display:flex;justify-content:space-between; }
 .d3Levels i {width:11.8%;border-radius:15%;background:linear-gradient(#414146,#717074); box-shadow:0 0 0 .25cqw #09090b;transition:background .05s,box-shadow .085s}
-.d3Levels i.lit {background:#ff4761;box-shadow:0 0 .55cqw #ff003d,0 0 1.3cqw #ff1235aa,inset 0 0 .2cqw #fff9}
+.meterSwitch {
+  position:absolute;
+  cursor:ew-resize;pointer-events:auto;
+}
+.meterSwitch input {
+  position:absolute;inset:0;width:100%;height:100%;margin:0;
+  appearance:none;-webkit-appearance:none;opacity:0;cursor:inherit;touch-action:none;
+}
+.meterSwitch input::-webkit-slider-thumb {appearance:none;-webkit-appearance:none;width:3.89cqw;height:6cqw}
+.meterSwitch input::-moz-range-thumb {width:3.89cqw;height:6cqw;border:0}
+.meterSwitch:has(:focus-visible) {outline:1px solid white;border-radius:.5cqw}
+
+body.d3 .meterSwitch {left:48.89%;top:18.59%;width:11.57%;height:11.27%}
+body.d3 .meterSwitch i {
+  position:absolute;left:2.4%;top:37.5%;width:55.2%;height:25%;border-radius:.28cqw;
+  background:repeating-linear-gradient(90deg,#09090a 0,#656569 .16cqw,#151518 .32cqw,transparent .46cqw) .55cqw center / 4.65cqw 85% no-repeat,
+    linear-gradient(#5a5b5e,#302f32 27%,#141416 88%,#44454a);
+  box-shadow:0 .15cqw .22cqw #000;transition:transform .14s ease-out;
+}
+body.d3 .meterSwitch[data-mode=off] i {transform:translateX(36.23%)}
+body.d3 .meterSwitch[data-mode=battery] i {transform:translateX(72.46%)}
+body.d3 .rear .meterSwitch {visibility:hidden}
+@media(prefers-reduced-motion:reduce){body:is(.d3,.d6c) .meterSwitch i{transition:none}}
+body.d3 .original:has([data-mode=peak]) .d3Levels i.lit,
+body.d3 .machine:is(.running,.d3Held,:has(.transport [aria-pressed=true])) .original:has([data-mode=battery]) .d3Levels i {background:#ff4761;box-shadow:0 0 .55cqw #ff003d,0 0 1.3cqw #ff1235aa,inset 0 0 .2cqw #fff9}
 @media(max-width:740px){body.d3 main .machine{width:min(95vw,61svh,550px)}}
 @media (min-width:741px) {
   body.d3 main { --gap: clamp(36px,5vw,108px); padding-inline:3%; }

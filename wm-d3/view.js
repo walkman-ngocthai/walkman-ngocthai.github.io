@@ -28,6 +28,10 @@
             <path d="M70 0l-20 -9V9ZM50 0l-20 -9V9Z" fill="#dedfda"/></g>
           </g>
         </svg>
+        <span class="meterSwitch" data-mode="peak">
+          <i aria-hidden="true"></i>
+          <input type="range" min="0" max="2" step="1" value="0" aria-label="Meter mode" aria-valuetext="Peak">
+        </span>
         <div class="d3Levels" aria-hidden="true">${'<i></i>'.repeat(5)}</div>
         <div id="d3Count" role="img" aria-label="Tape counter 000">${digits.repeat(3)}</div>
         <button id="d3Reset" aria-label="Reset tape counter"><i></i></button>

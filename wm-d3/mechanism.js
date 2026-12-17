@@ -4,6 +4,14 @@ function makeRecorder(templateId) {
   const latch = part.querySelector('#d3Pause'), reset = part.querySelector('#d3Reset');
   const count = part.querySelector('#d3Count'), drums = [...count.querySelectorAll('b')];
   const lights = [...part.querySelectorAll('.d3Levels i')];
+  const meter = part.querySelector('.meterSwitch');
+  const selector = meter.querySelector('input');
+  meter.onclick = event => event.stopPropagation();
+  selector.oninput = () => {
+    const mode = ['Peak','Off','Battery'][selector.valueAsNumber];
+    meter.dataset.mode = mode.toLowerCase();
+    selector.setAttribute('aria-valuetext', mode);
+  };
   let held = false, armed = false, origin = 0, last = 0, resetTimer, pointer;
   // Only the physical switch writes held. PLAY and STOP own armed.
   function setPlay(next) {
