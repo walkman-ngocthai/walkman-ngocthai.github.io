@@ -410,14 +410,6 @@ html[data-theme='dark'] .rear #play {
 .rear .machine .backcase {
   pointer-events: auto;
 }
-/* Continue the original case grain underneath the transparent decal. */
-.original .cleanSurface {
-  clip-path: inset(60.68% 61.5% 11.12% 3.14%);
-}
-.original .cleanSurface .paper {
-  left: -37.38%;
-  top: 10.5%;
-}
 @media (max-width: 740px) {
   .machine {
     width: min(78vw, 37svh, 375px);

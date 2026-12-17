@@ -22,8 +22,8 @@ document.querySelector('#ddViews').outerHTML = `
 `;
 document.querySelector('#ddBody').outerHTML = `
 <div class="original" role="img" aria-label="Sony Walkman WM-DD">
-          <div class="paper"></div>
-          <div class="cleanSurface"><div class="paper"></div></div>
+          <!-- Only moving keys remain live over the pre-rendered case. -->
+          <img class="face" src="wm-dd/face.webp" alt="" draggable="false" />
           <svg class="face" viewBox="0 0 1070 1470" aria-hidden="true">
             <defs>
               <linearGradient id="floor" x1=".2" y1="0" x2=".4" y2="1">
@@ -31,11 +31,6 @@ document.querySelector('#ddBody').outerHTML = `
                 <stop offset=".25" stop-color="#333336" />
                 <stop offset=".8" stop-color="#363639" />
                 <stop offset="1" stop-color="#28282b" />
-              </linearGradient>
-              <linearGradient id="bezel" x2="0" y2="1">
-                <stop stop-color="#202023" />
-                <stop offset=".48" stop-color="#0e0e10" />
-                <stop offset="1" stop-color="#606063" />
               </linearGradient>
               <linearGradient id="metal" x1=".28" y1="0" x2=".68" y2="1">
                 <stop stop-color="#bcbcbc" />
@@ -76,161 +71,8 @@ document.querySelector('#ddBody').outerHTML = `
                 <stop offset=".62" stop-color="#c5c5c7" />
                 <stop offset="1" stop-color="#cbcbcc" />
               </linearGradient>
-              <radialGradient id="stopPad">
-                <stop stop-color="#303032" />
-                <stop offset=".83" stop-color="#2b2b2d" />
-                <stop offset=".94" stop-color="#222224" />
-                <stop offset="1" stop-color="#101012" />
-              </radialGradient>
-              <radialGradient id="padRing">
-                <stop offset=".72" stop-color="#878788" />
-                <stop offset=".78" stop-color="#ececed" />
-                <stop offset=".87" stop-color="#dcdcdc" />
-                <stop offset=".96" stop-color="#c3c3c4" />
-                <stop offset="1" stop-color="#828284" />
-              </radialGradient>
-              <linearGradient id="leftSeam" x1="0" x2="1" y1="0" y2="0">
-                <stop stop-color="#141416" stop-opacity="0" />
-                <stop offset=".23" stop-color="#151517" />
-                <stop offset=".37" stop-color="#101012" />
-                <stop offset=".46" stop-color="#18181a" />
-                <stop offset=".51" stop-color="#454547" />
-                <stop offset=".6" stop-color="#323234" />
-                <stop offset=".76" stop-color="#2c2c2e" />
-                <stop offset="1" stop-color="#2c2c2e" stop-opacity="0" />
-              </linearGradient>
-              <g id="supportPad">
-                <circle r="36" fill="#2d2d2f" />
-                <circle r="34" fill="#19191a" />
-                <circle r="31.6" fill="url(#padRing)" />
-                <circle r="23" fill="url(#stopPad)" />
-                <circle r="22" fill="url(#grain)" opacity=".3" />
-              </g>
             </defs>
-            <rect x="16" y="4" width="20" height="1462" fill="url(#leftSeam)" />
-            <defs>
-              <linearGradient id="labelInk" x2=".25" y2="1">
-                <stop stop-color="#fa854d" />
-                <stop offset="1" stop-color="#f27640" />
-              </linearGradient>
-            </defs>
-            <g aria-label="It's a Sony">
-              <rect
-                x="35"
-                y="894"
-                width="372"
-                height="409"
-                rx="0"
-                stroke-linejoin="miter"
-                fill="#010206"
-                fill-opacity=".04"
-                stroke="#09090a"
-                stroke-opacity=".58"
-                stroke-width="2"
-              />
-              <rect
-                x="36.5"
-                y="895.5"
-                width="369"
-                height="406"
-                rx="0"
-                stroke-linejoin="miter"
-                fill="none"
-                stroke="#fff"
-                stroke-opacity=".18"
-                stroke-width="2.2"
-              />
-              <g transform="translate(5 1) scale(.97 1)" fill="url(#labelInk)">
-                <circle cx="80" cy="933" r="9" />
-                <circle cx="126" cy="933" r="12.5" />
-                <circle cx="172" cy="933" r="14.5" />
-                <circle cx="217" cy="933" r="16.5" />
-                <circle cx="263" cy="933" r="18" />
-                <circle cx="309" cy="933" r="18.5" />
-                <circle cx="80" cy="977" r="9" />
-                <circle cx="126" cy="977" r="12.5" />
-                <circle cx="172" cy="977" r="14.5" />
-                <circle cx="217" cy="977" r="16.5" />
-                <circle cx="263" cy="977" r="18" />
-                <circle cx="80" cy="1021" r="9" />
-                <circle cx="126" cy="1021" r="12.5" />
-                <circle cx="172" cy="1021" r="14.5" />
-                <circle cx="217" cy="1021" r="16.5" />
-                <circle cx="263" cy="1021" r="18" />
-                <circle cx="80" cy="1065" r="9" />
-                <circle cx="126" cy="1065" r="12.5" />
-                <circle cx="172" cy="1065" r="14.5" />
-                <circle cx="217" cy="1065" r="16.5" />
-                <circle cx="263" cy="1065" r="18" />
-                <circle cx="309" cy="1065" r="18.5" />
-                <circle cx="80" cy="1109" r="9" />
-                <circle cx="126" cy="1109" r="12.5" />
-                <circle cx="172" cy="1109" r="14.5" />
-                <circle cx="217" cy="1109" r="16.5" />
-                <circle cx="263" cy="1109" r="18" />
-                <circle cx="309" cy="1109" r="18.5" />
-                <circle cx="354" cy="1109" r="19" />
-                <circle cx="80" cy="1153" r="9" />
-                <circle cx="126" cy="1153" r="12.5" />
-                <circle cx="172" cy="1153" r="14.5" />
-                <circle cx="217" cy="1153" r="16.5" />
-                <circle cx="263" cy="1153" r="18" />
-                <circle cx="309" cy="1153" r="18.5" />
-                <circle cx="354" cy="1153" r="19" />
-                <circle cx="80" cy="1197" r="9" />
-                <circle cx="126" cy="1197" r="12.5" />
-                <circle cx="172" cy="1197" r="14.5" />
-                <circle cx="217" cy="1197" r="16.5" />
-                <circle cx="263" cy="1197" r="18" />
-                <circle cx="309" cy="1197" r="18.5" />
-              </g>
-              <g
-                transform="translate(6 -94) scale(.98 1.075)"
-                fill="none"
-                stroke="#ad6357"
-                stroke-width="3.5"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-              >
-                <path
-                  d="M79 1227v45 M94 1229v36q0 9 8 6 M86 1238h16 M106 1227v5l-2 5
-M130 1246c-1-12-24-11-24 0 0 12 25 5 25 17 0 12-26 13-27-1
-M151 1247c0-13 25-13 25-1v22q0 4 4 3 M176 1248c0 8-26 1-26 15 0 13 26 11 26-3
-M230 1238c-2-17-31-15-31-1 0 17 32 7 32 23 0 17-33 17-34 0
-M266 1255a15 17 0 1 1-30 0 15 17 0 1 1 30 0
-M272 1238v34 M272 1251c0-16 24-19 24-2v23
-M300 1238l14 34 M328 1238l-16 39q-3 8-11 6"
-                />
-              </g>
-            </g>
-            <use href="#supportPad" x="549" y="64" />
-            <use href="#supportPad" x="1005" y="64" />
-
-            <g transform="translate(664 255) rotate(-39.1)">
-              <rect
-                x="-188"
-                y="-67"
-                width="376"
-                height="134"
-                rx="67"
-                fill="url(#floor)"
-                stroke="url(#bezel)"
-                stroke-width="5"
-              />
-              <rect
-                x="-184"
-                y="-63"
-                width="368"
-                height="126"
-                rx="63"
-                fill="none"
-                stroke="#151518"
-                stroke-width="2.3"
-              />
-            </g>
             <g transform="translate(596 308)">
-              <circle r="38" fill="#161618" stroke="#39393b" stroke-width="2" />
-              <circle r="34" fill="#0a0a0c" stroke="#242427" stroke-width="2" />
               <circle class="seated ffSeat" r="39" fill="url(#floor)" />
               <g class="ffCap">
                 <circle r="29" fill="url(#pin)" stroke="url(#edge)" stroke-width="2" />
@@ -245,8 +87,6 @@ M300 1238l14 34 M328 1238l-16 39q-3 8-11 6"
               </g>
             </g>
             <g transform="translate(722 206)">
-              <circle r="38" fill="#161618" stroke="#39393b" stroke-width="2" />
-              <circle r="34" fill="#0a0a0c" stroke="#242427" stroke-width="2" />
               <circle class="seated rewSeat" r="39" fill="url(#floor)" />
               <g class="rewCap">
                 <circle r="29" fill="url(#pin)" stroke="url(#edge)" stroke-width="2" />
@@ -262,36 +102,6 @@ M300 1238l14 34 M328 1238l-16 39q-3 8-11 6"
             </g>
             <g transform="translate(591 518)">
               <g transform="rotate(-39.1)">
-                <rect
-                  x="-139"
-                  y="-56"
-                  width="278"
-                  height="112"
-                  rx="56"
-                  fill="url(#floor)"
-                  stroke="#2e2e30"
-                  stroke-width="2"
-                />
-                <rect
-                  x="-132"
-                  y="-50"
-                  width="264"
-                  height="100"
-                  rx="50"
-                  fill="#131315"
-                  stroke="#303033"
-                  stroke-width="3"
-                />
-                <rect
-                  x="-126.5"
-                  y="-44.5"
-                  width="253"
-                  height="89"
-                  rx="44.5"
-                  fill="#08080a"
-                  stroke="#1f1f20"
-                  stroke-width="2"
-                />
                 <g class="playCap">
                   <rect
                     x="-120"
@@ -320,36 +130,6 @@ M300 1238l14 34 M328 1238l-16 39q-3 8-11 6"
             </g>
             <g transform="translate(869 485)">
               <g transform="rotate(-39.1)">
-                <rect
-                  x="-191"
-                  y="-67.5"
-                  width="382"
-                  height="135"
-                  rx="67.5"
-                  fill="url(#floor)"
-                  stroke="url(#bezel)"
-                  stroke-width="4"
-                />
-                <rect
-                  x="-117"
-                  y="-38"
-                  width="234"
-                  height="76"
-                  rx="38"
-                  fill="#131315"
-                  stroke="#303033"
-                  stroke-width="3"
-                />
-                <rect
-                  x="-111.5"
-                  y="-32.5"
-                  width="223"
-                  height="65"
-                  rx="32.5"
-                  fill="#08080a"
-                  stroke="#1f1f20"
-                  stroke-width="2"
-                />
                 <g class="stopCap">
                   <rect
                     x="-105"
@@ -372,13 +152,6 @@ M300 1238l14 34 M328 1238l-16 39q-3 8-11 6"
                   </g>
                 </g>
               </g>
-            </g>
-            <g transform="translate(963 194)">
-              <circle r="51" fill="#171719" stroke="#202024" stroke-width="4" />
-              <circle r="45" fill="#101013" stroke="url(#metal)" stroke-width="6" />
-              <circle r="14" fill="#3c0e12" stroke="#070709" stroke-width="3" />
-              <circle r="10" fill="#611519" />
-              <ellipse cx="-3" cy="-3" rx="4" ry="2.6" fill="#d3959a" opacity=".72" />
             </g>
           </svg>
         </div>
