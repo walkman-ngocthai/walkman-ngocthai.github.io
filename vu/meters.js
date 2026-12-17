@@ -73,7 +73,9 @@ document.addEventListener('visibilitychange', () => {
 });
 // Rectified sine reference at -16 dBFS. Values are matched to the photographed ticks.
 const reference = (2 / Math.PI) * 10 ** (-16 / 20);
-// Apply trim only to the meter inputs. Audio output is unchanged.
+// Preserve the original recorder calibration independently of the external VU trim.
+const recorderFactor = 10 ** (-7 / 20);
+// User trim applies only to the external Analog and VFD displays.
 const vuTrim = $('#vuTrim'),
   vuValue = $('#vuValue');
 vuTrim.value = vuTrim.defaultValue;
@@ -207,7 +209,7 @@ function renderVU(time) {
     if (!display.hidden) paintBars(m);
     if (m.level || m.speed || m.held || m.envelope) moving = true;
   }
-  recorder.level(live ? lampPeak * vuFactor : 0);
+  recorder.level(live ? lampPeak * recorderFactor : 0);
   vuFrame = live || moving ? requestAnimationFrame(renderVU) : 0;
 }
 
