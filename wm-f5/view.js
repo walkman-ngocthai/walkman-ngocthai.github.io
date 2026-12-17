@@ -28,8 +28,6 @@
     <div class="backcase" aria-hidden="true" role="img" aria-label="WM-F5 cassette window">
       <svg class="f5-art" viewBox="0 0 720 610" aria-hidden="true">
         <g id="f5Cassette"></g>
-        <defs><linearGradient id="f5Glass" x2=".2" y2="1"><stop stop-color="#fff" stop-opacity=".15"/><stop offset=".55" stop-color="#aaa" stop-opacity=".08"/><stop offset="1" stop-color="#14131c" stop-opacity=".24"/></linearGradient></defs>
-        <rect x="143" y="213" width="417" height="92" rx="14" fill="url(#f5Glass)"/>
         <g id="f5Decal" transform="translate(226 288) rotate(-90) scale(.215) translate(-80 -933)" opacity=".94"></g>
       </svg>
     </div>
@@ -55,14 +53,7 @@
   // Match the DD reel diameter relative to window width. Let the shallower
   // F5 slot crop the top and bottom of each reel, including the wound tape.
   const correctWidth = x => `translate(${x} 0) scale(${ratio} 1) translate(${-x} 0)`;
-  const reelScale = `scale(1 ${1 / ratio})`;
-  for (const [filmId, wheelId] of [['supply','wheelL'], ['takeup','wheelR']]) {
-    const film = tape.querySelector('#' + filmId);
-    const y = film.getAttribute('cy');
-    film.setAttribute('transform', `translate(0 ${y}) ${reelScale} translate(0 ${-y})`);
-    const hub = tape.querySelector('#' + wheelId).parentElement;
-    hub.setAttribute('transform', hub.getAttribute('transform') + ' ' + reelScale);
-  }
+  fitReels(tape, 417 / 92);
   tape.querySelector('g[font-weight="bold"]').setAttribute('transform', correctWidth(704));
   tape.querySelector('text[x="1089"]').setAttribute('transform', correctWidth(1089));
 
