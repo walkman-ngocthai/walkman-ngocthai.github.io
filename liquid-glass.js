@@ -365,6 +365,23 @@ const LiquidGlass = (() => {
         document.body.style.removeProperty('--menu-space');
       }
     }
+    // Keep the menu centred on the trigger until it reaches the playlist.
+    const modelPanel = panel.id === 'modelPanel';
+    function positionModelMenu() {
+      if (!matchMedia('(max-width: 550px)').matches) return;
+      const center = button.offsetLeft + button.offsetWidth / 2;
+      const room = document.querySelector('.tools').getBoundingClientRect().left
+        - panel.offsetParent.getBoundingClientRect().left - 6;
+      const width = panel.offsetWidth;
+      const left = Math.max(0, Math.min(center - width / 2, room - width));
+      panel.style.setProperty('--model-left', left + 'px');
+      // Anchor the opening and closing animation to the same button centre.
+      const origin = (button.offsetLeft - left) * width / (width - button.offsetWidth);
+      panel.style.setProperty('--model-origin', origin + 'px');
+    }
+    if (modelPanel) window.addEventListener('resize', () => {
+      if (open) positionModelMenu();
+    });
     if (importPanel) window.addEventListener('resize', () => {
       if (open) positionMenu();
     });
@@ -376,6 +393,7 @@ const LiquidGlass = (() => {
       panel.inert = !open;
       onChange?.(open);
       if (importPanel && open) positionMenu();
+      if (modelPanel && open) positionModelMenu();
       if (!panel.animate || reducedMotion.matches) return finish();
       panel.classList.add('morphing');
       const fresh = !animations.length;

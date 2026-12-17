@@ -940,7 +940,10 @@ html[data-theme="dark"] .model-options button[aria-pressed="true"] { color: #66b
   transform: translateY(-1px) rotate(45deg);
 }
 @media (max-width: 550px) {
-  #modelPanel { left: 0; }
+  #modelPanel {
+    left: var(--model-left, 0px);
+    transform-origin: var(--model-origin, 50%) top;
+  }
   .deck-picker:has(#modelSwitch[aria-expanded="true"]) .views { visibility: hidden; }
   .model-options button { height: 44px; }
 }
