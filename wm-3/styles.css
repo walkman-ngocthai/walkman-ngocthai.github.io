@@ -78,9 +78,10 @@ body.wm3 .original::after {
   -webkit-mask:url(cover-mask.svg) center/100% 100% no-repeat;
   mask:url(cover-mask.svg) center/100% 100% no-repeat;
 }
-.wm3-lid { transform-origin:left 59%; transition:transform .42s var(--ease); }
-.wm3-open .wm3-lid { transform:perspective(1800px) rotateY(-88deg); }
-@media(prefers-reduced-motion:reduce) { .wm3-lid {transition:none} }
+.wm3-lid { transform-origin:left 59%; }
+body.wm3 .machine #wm3Door, body.wm3 main:not(.rear) .machine #tapeKey {
+  touch-action:pan-y pinch-zoom; user-select:none; -webkit-user-select:none;
+}
 body.wm3 .machine #wm3Door {
   left:0; top:18.5%; width:82%; height:81.5%; translate:none; rotate:none;
   background:none; border:0; padding:0; pointer-events:auto;

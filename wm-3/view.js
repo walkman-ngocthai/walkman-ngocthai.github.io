@@ -46,16 +46,6 @@
   const front = body.querySelector('.original');
   const tape = createExposedCassette();
   front.querySelector('.wm3-window').append(tape);
-  const door = front.querySelector('#wm3Door');
-  door.onclick = () => {
-    if (stage.classList.contains('rear')) {
-      chooseView(false);
-      syncViewLabels();
-    }
-    const open = front.classList.toggle('wm3-open');
-    door.setAttribute('aria-expanded', String(open));
-    door.setAttribute('aria-label', open ? 'Close cassette lid' : 'Open cassette lid');
-  };
   const edge = front.querySelector('.wm3-edge');
   edge.onpointerdown = event => {
     if (event.isPrimary && event.button === 0) showStopPress();
