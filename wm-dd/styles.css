@@ -127,16 +127,6 @@
   background: #232325;
   box-shadow: inset 0 0 0 1px #111;
 }
-.paper {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image: url(front.png?v=986d652);
-  background-size: 100% 100%;
-  filter: contrast(1.06);
-}
 .original:after {
   content: '';
   position: absolute;
@@ -147,7 +137,7 @@
     inset 0 1px 1px #ffffff4a,
     inset 1px 0 1px #ffffff20;
 }
-.original > div:not(.paper) {
+.original > div {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -285,7 +275,6 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  filter: contrast(1.05) brightness(0.98);
   background: url(back.png) center / 104.55% 108.42% no-repeat;
 }
 .rear .backcase {
