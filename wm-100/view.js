@@ -12,17 +12,11 @@
             <clipPath id="wm100Window">
               <rect transform="translate(315 460) rotate(-63.435)" x="-238" y="-65" width="476" height="130" rx="4"/>
             </clipPath>
-            <linearGradient id="wm100Pane" x2=".2" y2="1">
-              <stop stop-color="#000" stop-opacity=".28"/>
-              <stop offset=".46" stop-color="#181b22" stop-opacity=".1"/>
-              <stop offset="1" stop-color="#d9e2f5" stop-opacity=".12"/>
-            </linearGradient>
           </defs>
           <g clip-path="url(#wm100Window)">
-            <rect width="630" height="980" fill="#6d6762"/>
+            <rect width="630" height="980" fill="#837f7a"/>
             <g id="wm100Tape" transform="translate(314 460) rotate(-90) scale(.665) translate(-699 -351)"></g>
-            <path d="M234 430h162m-162 12h162m-162 12h162m-162 12h162m-162 12h162m-162 12h162" stroke="#ded8cf" stroke-width="2" opacity=".38"/>
-            <rect width="630" height="980" fill="url(#wm100Pane)"/>
+            <rect width="630" height="980" fill="#090a10" opacity=".328"/>
           </g>
           <rect transform="translate(315 460) rotate(-63.435)" x="-238" y="-65" width="476" height="130" rx="4" stroke="#080808" stroke-width="3"/>
         </svg>

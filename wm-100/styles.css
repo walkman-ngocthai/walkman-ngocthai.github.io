@@ -48,3 +48,9 @@ body.wm100 :is(#rew,.rewCap) { --y: 47%; }
 @media (max-width:740px) {
   body.wm100 main .machine { width: min(74vw, 34svh, 350px); }
 }
+
+/* Keep the detailed static print out of the live tape's repaint area. */
+body.wm100 .machine .original,
+body.wm100 .original > svg {
+  will-change: transform;
+}
