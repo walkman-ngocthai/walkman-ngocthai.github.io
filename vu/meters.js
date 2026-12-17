@@ -42,7 +42,7 @@ function startVU() {
       vuSource.connect(bus);
       vuBus = bus;
     }
-    if (!vuFrame) {
+    if (!vuFrame && !document.hidden) {
       vuTime = document.timeline.currentTime ?? performance.now();
       vuFrame = requestAnimationFrame(renderVU);
     }
@@ -50,6 +50,16 @@ function startVU() {
     console.warn('VU unavailable', err);
   }
 }
+// Suspend visuals only. Keep the audio graph and stereo gains connected.
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    cancelAnimationFrame(vuFrame);
+    vuFrame = 0;
+  } else if (vuBus && !vuFrame) {
+    vuTime = document.timeline.currentTime ?? performance.now();
+    vuFrame = requestAnimationFrame(renderVU);
+  }
+});
 // Rectified sine reference at -16 dBFS. Values are matched to the photographed ticks.
 const reference = (2 / Math.PI) * 10 ** (-16 / 20);
 // Apply trim only to the meter inputs. Audio output is unchanged.
@@ -120,7 +130,7 @@ function deflection(value) {
   return 37.5;
 }
 // Exact damped second-order step, including angular velocity between samples.
-function moveCoil(m, input, seconds) {
+function coilStep(seconds) {
   const z = 0.812,
     w = 13.5,
     k = z * w,
@@ -128,6 +138,13 @@ function moveCoil(m, input, seconds) {
   const decay = Math.exp(-k * seconds),
     c = Math.cos(d * seconds),
     s = Math.sin(d * seconds) / d;
+  return {decay, c, s, k, w};
+}
+let blockStep;
+function moveCoil(m, input, seconds) {
+  // Full 128-sample blocks share the same response on both channels.
+  const {decay, c, s, k, w} = seconds === 128 / context.sampleRate
+    ? (blockStep ??= coilStep(seconds)) : coilStep(seconds);
   const offset = m.level - input;
   m.level = input + decay * (offset * c + (m.speed + k * offset) * s);
   m.speed = decay * (m.speed * c - (k * m.speed + w * w * offset) * s);
@@ -166,7 +183,7 @@ function renderVU(time) {
       moveCoil(m, 0, Math.max(dt, 0.001));
       if (m.level < 0.0001 && Math.abs(m.speed) < 0.01) m.level = m.speed = 0;
     }
-    if (!analog.hidden) m.needle.style.transform = 'rotate(' + deflection(m.level).toFixed(3) + 'deg)';
+    if (!analog.hidden) paintNeedle(m);
     if (!display.hidden) paintBars(m);
     if (m.level || m.speed || m.held || m.envelope) moving = true;
   }
@@ -192,6 +209,12 @@ function bindDisplay() {
     });
   });
 }
+function paintNeedle(m) {
+  const angle = deflection(m.level).toFixed(3);
+  if (angle === m.angle) return;
+  m.angle = angle;
+  m.needle.style.transform = 'rotate(' + angle + 'deg)';
+}
 function paintBars(m) {
   const db = 20 * Math.log10(Math.max(1e-6, m.envelope * vuFactor));
   const heldDb = 20 * Math.log10(Math.max(1e-6, m.held * vuFactor));
@@ -202,12 +225,13 @@ function paintBars(m) {
     if (heldDb >= thresholds[i]) marker = i;
   }
   if (count === m.lit && marker === m.marker) return;
+  const old = Math.max(0, m.lit);
+  for (let i = Math.min(old, count); i < Math.max(old, count); i++)
+    m.cells[i].classList.toggle('lit', i < count);
+  if (m.marker >= old) m.cells[m.marker].classList.remove('ember');
+  if (marker >= count) m.cells[marker].classList.add('ember');
   m.lit = count;
   m.marker = marker;
-  m.cells.forEach((cell, i) => {
-    cell.classList.toggle('lit', i < count);
-    cell.classList.toggle('ember', i === marker && i >= count);
-  });
 }
 function driveBars(m, peak, dt, live) {
   // Fast rise, logarithmic release and a brief, fading peak memory per channel.
@@ -231,7 +255,7 @@ function chooseMeter(mode) {
   $('#digitalMode').setAttribute('aria-pressed', String(digital));
   $('#analogMode').setAttribute('aria-pressed', String(!digital));
   if (digital) channels.forEach(paintBars);
-  else channels.forEach(m => m.needle.style.transform = `rotate(${deflection(m.level)}deg)`);
+  else channels.forEach(paintNeedle);
 }
 bindDisplay();
 chooseMeter('analog');
