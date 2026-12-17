@@ -1,0 +1,212 @@
+<!doctype html><meta charset="utf-8"><title>Walkman artwork build</title>
+<button>Render decks</button><pre></pre><main></main>
+<script>
+const statusBox = document.querySelector('pre');
+const load = async src => {
+  const image = new Image();
+  image.src = src;
+  await image.decode();
+  return image;
+};
+function surface(w,h) {
+  const c = document.createElement('canvas');
+  c.width=w; c.height=h;
+  return c.getContext('2d');
+}
+async function save(ctx,name) {
+  const format = name.endsWith('.png') ? 'image/png' : 'image/webp';
+  const data = await new Promise(resolve=>ctx.canvas.toBlob(resolve,format,.98));
+  const result = await fetch(name,{method:'POST',body:data});
+  if (!result.ok) throw Error(name);
+  const preview = await load(URL.createObjectURL(data));
+  preview.style='max-width:200px;max-height:210px;vertical-align:top';
+  preview.title=name;
+  document.querySelector('main').append(preview);
+  statusBox.textContent='Saved '+name;
+}
+// Render SVG with explicit dimensions so masks, patterns and small type resolve at 2x.
+async function vector(file,scale=2,edit=s=>s) {
+  const [url,variant] = file.split('#');
+  let svg = edit(await (await fetch(url)).text());
+  if (variant) svg=svg.replaceAll('#tps-l2:target','#tps-l2');
+  const [,w,h] = svg.match(/viewBox="[-.\d]+ [-.\d]+ (\d+) (\d+)"/);
+  svg=svg.replace('<svg ',`<svg width="${w*scale}" height="${h*scale}" `);
+  return load('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg));
+}
+async function raster(file,name,scale=2,edit) {
+  const img=await vector(file,scale,edit);
+  const c=surface(img.width,img.height);
+  c.drawImage(img,0,0);
+  await save(c,name);
+}
+// Mirror the original WM-DD unprinted section using the former CSS crop positions.
+function paint(c,dd,box,mode,blue) {
+  const [x,y,w,h]=box;
+  const rear=mode==='rear', rotate=mode==='wide'||mode==='side';
+  const cols=rear||mode==='side'?4:2, rows=cols===4?1:2;
+  const patch=surface(Math.round(w/cols),Math.round(h/rows));
+  const {width:a,height:b}=patch.canvas;
+  if(rotate){patch.translate(a,0);patch.rotate(Math.PI/2)}
+  patch.filter=blue?'grayscale(1) brightness(2.5) contrast(2.12)':
+    mode==='portrait'?'contrast(1.06)':'contrast(1.06) brightness(.8)';
+  patch.drawImage(dd,dd.width*(rear?.075:.04),dd.height*(rear?.14:.10),
+    dd.width*(rear?.25:.37),dd.height*(rear?1/2.4:.50),0,0,rotate?b:a,rotate?a:b);
+  c.save();
+  c.translate(x,y);
+  c.beginPath();c.roundRect(0,0,w,h,mode==='portrait'?0:10);c.clip();
+  c.fillStyle='#303032';c.fillRect(0,0,w,h);
+  for(let i=0;i<cols;i++) for(let j=0;j<rows;j++){
+    c.save();c.translate((i+i%2)*w/cols,2*j*h/rows);
+    c.scale(i%2?-1:1,j?-1:1);c.drawImage(patch.canvas,0,0,w/cols+.5,h/rows+.5);c.restore();
+  }
+  if(blue){
+    const g=c.createLinearGradient(.24*w,-.05*h,.76*w,1.05*h);
+    g.addColorStop(0,'#55789d');
+    g.addColorStop(.4,'#395f89');
+    g.addColorStop(1,'#172946');
+    // Match the tint on top of the amplified DD grain.
+    c.fillStyle=g;c.globalAlpha=.84;c.fillRect(0,0,w,h);
+  }
+  c.restore();
+}
+// Bake the shell colour into both the artwork and the logo backing.
+// Leave the recessed windows, hardware and printed legends intact.
+function matchPaint(ctx,id,face='back') {
+  const {width:w,height:h}=ctx.canvas;
+  const pixels=ctx.getImageData(0,0,w,h), data=pixels.data;
+  const clamp=v=>Math.max(0,Math.min(1,v));
+  for(let i=0;i<data.length;i+=4){
+    if(!data[i+3]) continue;
+    const r=data[i],g=data[i+1],b=data[i+2];
+    const x=(i/4%w)/w, y=Math.floor(i/4/w)/h;
+    let weight,dr,dg,db;
+    if(id==='f5'){
+      // Compress the baked highlight on the yellow shell while leaving
+      // specular edges, neutral hardware and black printing intact.
+      weight=clamp((r-b-34)/56)*clamp((g-b-10)/40)*clamp((g-105)/66);
+      const relief=Math.min(0,g-(face==='back'?162:180))*.85+Math.max(0,g-220)*.95;
+      dr=245+relief-r; dg=194+relief-g; db=44+relief*1.6-b;
+    }else if(id==='50'){
+      // Keep the fine rear grip ridges and the dark edge bevels.
+      weight=clamp((b-r-18)/21)*clamp((g-r-5)/12)*clamp((b-g-5)/12);
+      if(face==='front'){
+        const shade=Math.min(0,g-70);
+        dr=44+shade-r; dg=72+shade-g; db=101+shade-b;
+      }else{
+        const lift=clamp((.16-x)/.10)*clamp((x-.027)/.035)*16;
+        dr=-2+lift; dg=2+lift; db=8+lift;
+      }
+    }else if(id==='100'){
+      if(face==='front'){
+        // Undo the original diagonal paint gradient, retaining brushed grain.
+        const X=x*630, Y=y*980;
+        const dx=X-315, dy=Y-460;
+        const along=(dx-2*dy)/Math.sqrt(5), across=(2*dx+dy)/Math.sqrt(5);
+        if(Math.hypot(Math.max(0,Math.abs(along)-359),across)<109) continue;
+        if(X<200 && Y>101 && Y<258 && X>64) continue;
+        const t=clamp((((X-38)/555-.08)*.77+(Y-18)/889)/1.5929);
+        const base=t<.42 ? 23-14*t/.42 : t<.83 ? 9+40*(t-.42)/.41 : 49-16*(t-.83)/.17;
+        weight=clamp((105-Math.max(r,g,b))/42)*clamp((Math.min(r,g,b)+1)/9);
+        weight*=clamp((Math.min(X-24,606-X,Y-9,908-Y))/12);
+        dr=dg=26-base; db=30-base-(2+clamp((base-23)/26)*6);
+      }else{
+        const dial=Math.hypot((x-.816)*.643,y-.075);
+        const plate=Math.max(Math.abs(x-.488)-.253,Math.abs(y-.803)-.109);
+        weight=clamp((Math.min(r,g,b)-4)/7)*clamp((55-Math.max(r,g,b))/20);
+        weight*=clamp((dial-.065)/.009)*clamp(plate/.009);
+        dr=26-r; dg=26-g; db=30-b;
+      }
+    }else{
+      // Isolate the blues from neutral labels, fasteners and black trim.
+      weight=clamp((b-r-14)/25)*clamp((g-r-4)/14)*clamp((b-g-5)/12);
+      dr=-14+22*x; dg=-13+21*x; db=-12+22*x;
+    }
+    data[i]+=weight*dr; data[i+1]+=weight*dg; data[i+2]+=weight*db;
+  }
+  ctx.putImageData(pixels,0,0);
+}
+async function build(){
+  document.querySelector('main').replaceChildren();
+  const dd=await load('wm-dd/front.png');
+  await raster('cassette/reel.svg','wheel.png',2,s=>s.replace('<use href="#bearing"/>',''));
+  await raster('cassette/reel.svg','bearing.png',3,s=>s.replace('-174 -174 348 348','-32 -32 64 64').replace('<use href="#tdkWheel"/>',''));
+  await raster('wm-3/spindle.svg','spindle.png',3);
+  await raster('wm-20/sticker.svg','sticker.png',1);
+  await raster('wm-3/bay.svg','bay.webp');
+  await raster('wm-d6c/keys.svg','keys.png');
+  for(const [id,face] of [['20','back'],['50','front'],['50','back']]){
+    const base=await load('wm-'+id+'/'+face+'.png');
+    const c=surface(base.width,base.height);
+    c.drawImage(base,0,0);
+    matchPaint(c,id,face);
+    await save(c,id+'-'+face+'.webp');
+  }
+  for(const id of ['100','f5']) for(const face of ['front','back']){
+    const base=await load('wm-'+id+'/'+face+'.png');
+    const ink=await vector('wm-'+id+'/'+face+'-logo'+(face==='front'?'s':'')+'.svg',3);
+    const c=surface(base.width,base.height);
+    c.drawImage(base,0,0);
+    c.drawImage(ink,0,0,base.width,base.height);
+    matchPaint(c,id,face);
+    if(id==='f5' && face==='back'){
+      const sticker=await vector('wm-20/sticker.svg',2,s=>s.replace(/<rect[\s\S]*?<g transform=/,'<g transform=').replace('fill="url(#labelInk)"','fill="#ff4535"').replace('#ad6357','#fd4336').replace('stroke-width="3.5"','stroke-width="5"'));
+      const overlay=surface(sticker.width,sticker.height);
+      overlay.drawImage(sticker,0,0);
+      await save(overlay,'f5-sticker.png');
+    }
+    await save(c,id+'-'+face+'.webp');
+  }
+  const wheel=await vector('cassette/reel.svg');
+  const spindle=await vector('wm-3/spindle.svg');
+  for(const id of ['wm3','tps']){
+    const variant=id==='tps'?'#tps-l2':'';
+    for(const face of ['front','back','side']){
+      const img=await vector('wm-3/'+face+'.svg'+variant,2);
+      const c=surface(img.width,img.height);
+      if(face!=='side'){
+        c.scale(2,2);
+        const front=face==='front';
+        c.save();
+        if(!front){c.beginPath();c.roundRect(150.5,31,528.5,958,15);c.clip()}
+        paint(c,dd,front?[0,0,524.8,968]:[150.5,31,528.5,958],'portrait',variant);
+        c.restore();
+        c.drawImage(img,0,0,img.width/2,img.height/2);
+        if(variant&&front){
+          const decal=await vector('wm-3/walkman-1979.svg');
+          c.drawImage(decal,57.8,808,333.8,130);
+        }
+      }else c.drawImage(img,0,0);
+      await save(c,id+'-'+face+'.webp');
+      if(variant && face==='front'){
+        const icon=surface(74,114);
+        icon.scale(.114,.114);
+        icon.fillStyle='#ff9718';icon.fillRect(154,8,80,25);
+        icon.drawImage(c.canvas,0,32,640,968);
+        icon.beginPath();icon.roundRect(123,338,200,486,16);icon.clip();
+        icon.fillStyle='#101421';icon.fillRect(123,338,200,486);
+        icon.fillStyle='#656264';icon.fillRect(155,338,156,486);
+        for(const y of [392,772]){
+          icon.drawImage(wheel,115,y-121,242,242);
+          icon.drawImage(spindle,186,y-50,100,100);
+        }
+        await save(icon,'tps-icon.webp');
+      }
+    }
+  }
+  for(const [id,face,box,mode] of [
+    ['d3','front',[5,22,1070,659],'wide'],['d3','back',[5,22,1070,659],'wide'],
+    ['d6c','front',[21.6,9,1047.6,517.8],'wide'],['d6c','back',[37.8,57.6,1001.2,518.4],'rear'],
+    ['d6c','lid',[22.14,9.92,854.82,431.04],'wide'],['d6c','side',[7.24,12.18,711.4,125.28],'side']
+  ]){
+    const img=await vector('wm-'+id+'/'+face+'.svg');
+    const c=surface(img.width,img.height);
+    c.scale(2,2);
+    paint(c,dd,box,mode);
+    if(face==='lid')c.clearRect(278.6,104.75,538.5,163.8);
+    c.drawImage(img,0,0,img.width/2,img.height/2);
+    await save(c,id+'-'+face+'.webp');
+  }
+  statusBox.textContent='Complete: '+document.images.length+' files';
+}
+document.querySelector('button').onclick=()=>build().catch(e=>statusBox.textContent=e.stack||e);
+</script>
