@@ -75,8 +75,7 @@ body.d6c .rear .original {visibility:hidden}
 body.d6c main:not(.rear) .machine #tapeKey {top:14.69%;height:19.59%;z-index:2}
 /* The lid masks the cassette. Only the hit area follows the 152/776 opening. */
 body.d6c .original > svg {overflow:hidden;filter:brightness(.81)}
-.d6Lid {position:absolute;inset:0;transform-origin:50% 1%;transition:transform .42s var(--ease)}
-.d6open .d6Lid {transform:scaleY(.055);clip-path:inset(0 19% 31% 2%)}
+.d6Lid {position:absolute;inset:0;transform-origin:50% 1%;clip-path:inset(0 19% 31% 2%)}
 #d6Door {left:2%;top:1%;width:79.3%;height:68.3%}
 body.d6c .original #d3Count {
   inset:22.9% auto auto 86.67%;width:7.9%;height:5.4%;translate:-50% -50%;rotate:90deg;
@@ -173,7 +172,9 @@ body.d6c .machine #stop {left:73.6%;top:76.3%;width:14.8%;height:9%}
 body.d6c .machine #play {left:73%;top:85.3%;width:11%;height:13.4%}
 body.d6c .machine #rew {left:84%;top:85.3%;width:6.4%;height:13.4%}
 body.d6c .machine #ff {left:90.4%;top:85.3%;width:6.4%;height:13.4%}
-@media(prefers-reduced-motion:reduce){.d6Lid{transition:none}}
+body.d6c main:not(.rear) .machine :is(#d6Door,#tapeKey) {
+  touch-action:pan-x pinch-zoom; user-select:none; -webkit-user-select:none;
+}
 body.d6c .rear .machine:before {inset:7% 3% 5%}
 body.d6c .machine .backcase > span:not(.d6Back) {
   position:absolute;top:1.6%;width:4%;height:4%;border-radius:.2cqw;

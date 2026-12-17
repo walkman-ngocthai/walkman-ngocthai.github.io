@@ -76,10 +76,4 @@
   rail.onlostpointercapture = () => { drag = null; };
   side.append(front.querySelector('#d3Pause'));
   side.onclick = event => event.stopPropagation();
-  const door = front.querySelector('#d6Door');
-  door.onclick = () => {
-    const open = front.classList.toggle('d6open');
-    door.setAttribute('aria-expanded', String(open));
-    door.setAttribute('aria-label', open ? 'Close cassette lid' : 'Open cassette lid');
-  };
 })();
