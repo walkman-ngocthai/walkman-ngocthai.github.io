@@ -45,8 +45,6 @@
   const body = document.querySelector('#wm3Model').content;
   const front = body.querySelector('.original');
   const tape = createExposedCassette();
-  // Scale both axes equally inside the rotated cassette opening.
-  tape.setAttribute('preserveAspectRatio', 'xMidYMid slice');
   front.querySelector('.wm3-window').append(tape);
   const door = front.querySelector('#wm3Door');
   door.onclick = () => {
