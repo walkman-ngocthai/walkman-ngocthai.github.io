@@ -225,6 +225,7 @@ body.d6c main.rear .side-toggle {display:none}
   cursor:ew-resize; touch-action:none; user-select:none;
 }
 .d6Volume svg {
+  stroke:none;
   position:absolute; top:50%; width:72.02643%; height:auto; pointer-events:none;
   left:calc(var(--volume, 10) * 2.797357%); transform:translateY(-50%);
   filter:drop-shadow(.16cqw .16cqw .18cqw #000b);
@@ -233,5 +234,5 @@ body.d6c main.rear .side-toggle {display:none}
   position:absolute; inset:0; width:100%; height:100%; margin:0; padding:0; border:0;
   pointer-events:none; opacity:0;
 }
-.d6Volume:has(:focus-visible) svg { outline:1px solid white; }
+.d6Volume:has(:focus-visible) svg > rect:last-child { fill:#8fd4ff; }
 body.d6c .rear .d6Volume, .side-toggle[aria-expanded=false] + .d6Side .d6Volume {visibility:hidden}
