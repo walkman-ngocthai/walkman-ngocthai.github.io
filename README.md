@@ -33,7 +33,7 @@ Lần đầu mở trang, bạn sẽ thấy **WM-DD · Front**, đồng hồ **An
 | Xem mặt còn lại | Chọn **Front / Back** hoặc bấm vùng trống trên thân máy. Trên màn hình nhỏ, dùng hai biểu tượng tương ứng. |
 | Phát hoặc dừng | Bấm PLAY hoặc STOP trên máy. Bấm cửa sổ băng để chuyển giữa phát và dừng. STOP giữ nguyên vị trí. Bấm PLAY lần nữa khi đang nghe không ngắt nhạc. Bấm STOP khi máy đã dừng không phát tiếng phím. |
 | Mở bảng phím | Ở mặt trước WM-3, nhấn mũi tên bên phải máy. Trên WM-D6C, nhấn mũi tên bên dưới máy. Nhấn lại để thu bảng mà vẫn nghe nhạc. |
-| Mở nắp băng | Trên WM-3 và WM-D6C, nhấn STOP khi băng đã dừng. Nhấn vào phần nắp ngoài cửa sổ để đóng lại. |
+| Mở nắp băng | Kéo nắp WM-3 sang trái hoặc WM-D6C lên trên. Kéo ngược lại để đóng. Nhấn STOP khi băng đã dừng cũng mở được nắp. |
 | Tua | Bấm nhanh FF hoặc REW để tua liên tục 10×, bấm lại cùng phím để kết thúc. Nếu giữ từ 260 ms, thả tay để kết thúc. |
 | Đến một đoạn cụ thể | Kéo thanh tiến trình đến đoạn muốn nghe. Bạn có thể chọn vị trí ngay trước lần nhấn PLAY đầu tiên, kể cả trên Safari iPhone. |
 | Thêm bài | Chọn **Add music → Add files** cho một hoặc nhiều tệp, **Add folder** cho cả thư mục. Có thể thả tệp và thư mục vào nền trang. |
@@ -428,6 +428,10 @@ Hai máy dùng chung nút `.side-toggle`. [controls.js](controls.js) đổi `ari
 
 - **WM-3** mở bảng bên phải. Phím đen nhô ở cạnh máy và STOP/EJECT trên bảng cùng kích hoạt `#stop`. Nhấn khi đang phát hoặc tua để dừng, nhấn tiếp để mở nắp sang trái trong im lặng. Bấm cửa sổ vẫn phát hoặc dừng nhạc.
 - **WM-D6C** mở bảng bên dưới. Trên màn hình rộng tối đa 740 px, thân máy dịch lên và cụm VU cùng thông tin bài dịch xuống để chừa chỗ cho bảng. Thu bảng sẽ trả các phần về vị trí cũ. Thao tác này giữ nguyên trạng thái phát và PAUSE.
+
+**Kéo nắp bằng tay hoặc chuột.** [cassette/lid.js](cassette/lid.js) nhận thao tác trên cả nắp và cửa sổ băng. Khi kéo ít nhất 5 px theo chiều mở hoặc đóng, nắp đi theo con trỏ và lần thả đó không kích hoạt Play/Stop. Chạm nhanh vào kính vẫn phát hoặc dừng, chạm phần nắp ngoài kính vẫn mở hoặc đóng.
+
+Khi thả, máy dùng vận tốc trong 95 ms cuối để ước tính vị trí sau 140 ms. Nếu vượt nửa hành trình, nắp mở hẳn. Nếu chưa tới, nắp khép lại. Mô hình lò xo giảm chấn đưa nắp về đích mà không nảy quá bản lề. Giữ yên trước khi thả sẽ triệt tiêu quán tính. Khi hệ thống bật giảm chuyển động, nắp theo tay rồi về ngay đầu gần nhất.
 
 Cả hai dùng `createExposedCassette()` trong [cassette.js](cassette/cassette.js) để ghép cuộn quay với vỏ băng xanh. Chỉ lớp nắp di chuyển, nên mở nắp vẫn thấy đúng lượng băng tại vị trí đang nghe. WM-3 xoay băng 90° và giữ tỷ lệ SVG bằng `xMidYMid slice` để hai cuộn tròn đều.
 

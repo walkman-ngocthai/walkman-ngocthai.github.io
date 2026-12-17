@@ -16,6 +16,7 @@ LiquidGlass.panel($('#queue'), $('#playlist'), $('#playlist'), false, updatePlay
 LiquidGlass.panel($('#vuSwitch'), $('#vuPanel'), vuTrim);
 
 function chooseView(back) {
+  if (back) models[modelIndex].lid?.cancel();
   hideNearbyArrow();
   refreshTape();
   stage.classList.toggle('rear', back);
@@ -88,6 +89,7 @@ window.addEventListener('blur', hideNearbyArrow);
 for (const model of models) {
   const { body } = model;
   const toggle = body.querySelector('.side-toggle');
+  model.lid = bindLid(body, modelMotion);
   model.sideToggle = toggle;
   if (toggle) toggle.onclick = () => {
     hideNearbyArrow();
@@ -95,12 +97,14 @@ for (const model of models) {
   };
 }
 let modelIndex = 0;
+connectLidGestures(deck, () => models[modelIndex].lid);
 bindTape();
 connectTape();
 function swapModel(index) {
   if (index === modelIndex) return;
   hideNearbyArrow();
   const old = models[modelIndex];
+  old.lid?.cancel();
   modelIndex = index;
   const current = models[modelIndex];
   const model = current.name;
