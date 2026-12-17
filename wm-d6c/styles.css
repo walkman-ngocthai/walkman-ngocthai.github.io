@@ -18,10 +18,10 @@ body.d6c .backcase::before,body.d6c .original::after,body.d6c .led { display:non
 .d6Front::after,.d6Back::after,.d6Side::before,.d6Lid::after {
   content:""; background:center / 100% 100% no-repeat;
 }
-.d6Front::after {background-image:url(front.svg?v=logos22)}
+.d6Front::after {background-image:url(front.svg?v=keys5)}
 .d6Back::after {background-image:url(back.svg)}
 .d6Lid::after {background-image:url(lid.svg?v=window1)}
-.d6Side::before {background-image:url(side.svg); z-index:1}
+.d6Side::before {background-image:url(side.svg?v=keys5); z-index:1}
 .d6Front .d3-paint {inset:1.4% 2.4% 17.7% 2%;width:auto;height:auto}
 .d6Back .d3-paint {inset:10% 4.2% 8.1% 3.8%;width:auto;height:auto}
 .d6Side .d3-paint {inset:7% 30.5% 21% .7%;width:auto;height:auto}
@@ -91,25 +91,15 @@ body.d6c .machine:is(.running,.d3Held,:has(.transport [aria-pressed=true])) .ori
   background:#ff4431;box-shadow:0 0 .55cqw #ff003d,0 0 1.3cqw #ff1235aa,inset 0 0 .2cqw #fff9;
 }
 body.d6c .d3Levels i {box-shadow:0 0 0 .25cqw #09090b}
-.meterSwitch {
-  position:absolute;left:81.06%;top:58.75%;width:11.67%;height:12.5%;
-  cursor:ew-resize;pointer-events:auto;
-}
-.meterSwitch input {
-  position:absolute;inset:0;width:100%;height:100%;margin:0;
-  appearance:none;-webkit-appearance:none;opacity:0;cursor:inherit;touch-action:none;
-}
-.meterSwitch input::-webkit-slider-thumb {appearance:none;-webkit-appearance:none;width:3.89cqw;height:6cqw}
-.meterSwitch input::-moz-range-thumb {width:3.89cqw;height:6cqw;border:0}
-.meterSwitch:has(:focus-visible) {outline:1px solid white;border-radius:.5cqw}
-.meterSwitch i {
+body.d6c .meterSwitch {left:81.06%;top:58.75%;width:11.67%;height:12.5%}
+body.d6c .meterSwitch i {
   position:absolute;left:32.54%;top:10%;width:16.67%;height:29%;border-radius:.2cqw;
   background:linear-gradient(#fff1,transparent 35%,#0005),linear-gradient(90deg,#141415,#545458 14%,#282829 33%,#19191a 74%,#404044 88%,#121214);
   box-shadow:0 .2cqw .3cqw #000,inset 0 .08cqw #fff3;transition:transform .14s ease-out;
 }
-.meterSwitch[data-mode=off] i {transform:translateX(55%)}
-.meterSwitch[data-mode=battery] i {transform:translateX(110%)}
-@media(prefers-reduced-motion:reduce){.meterSwitch i{transition:none}}
+body.d6c .meterSwitch[data-mode=off] i {transform:translateX(55%)}
+body.d6c .meterSwitch[data-mode=battery] i {transform:translateX(110%)}
+
 /* Side panel spans x=21..1055, y=592..766 on the 1080-wide deck. */
 .d6Side {
   position:absolute;left:1.944%;top:92.5%;width:95.74%;height:27.1875%;
@@ -117,30 +107,72 @@ body.d6c .d3Levels i {box-shadow:0 0 0 .25cqw #09090b}
   background:none;
   box-shadow:inset 0 0 .3cqw #000,0 .8cqw 1.2cqw #0003,0 2cqw 3cqw #0002;
 }
-body.d6c .d6Side #d3Pause {z-index:2;left:90.8%;top:0;width:8.2%;height:39%;cursor:pointer}
+body.d6c .d6Side #d3Pause {z-index:2;left:90.25%;top:0;width:8.2%;height:39%;cursor:pointer}
 body.d6c .d6Side #d3Pause i {display:none}
 body.d6c .machine .transport :is(#play,#stop,#ff,#rew) {rotate:none;translate:none;border-radius:2px;background:none}
-body.d6c .original > span[class$=Cap] {
-  position:absolute;top:85%;height:2%;border-radius:.15cqw;
-  background:linear-gradient(#08080a99,transparent),repeating-linear-gradient(90deg,#151517,#424247 .2cqw,#19191a .38cqw);
-  box-shadow:inset 0 -.1cqw #555;transition:translate .12s,filter .12s;
+/* Both views share the 1034 x 174 panel coordinates and key artwork. */
+.d6Keys {
+  position:absolute; inset:0; z-index:1; pointer-events:none;
 }
-body.d6c .original .stopCap {left:69%;width:15%;top:83%;height:2%}
-body.d6c .original .playCap {left:71%;width:9%}
-body.d6c .original .rewCap {left:83%;width:4%}
-body.d6c .original .ffCap {left:91%;width:4%}
-body.d6c .machine #stop {left:74%;top:76.3%;width:15%;height:9%}
+.original > .d6Keys {
+  left:1.944%; width:95.74%; top:82.2%; bottom:auto; height:5.15%;
+  overflow:hidden;
+}
+.d6Keys > span {
+  position:absolute; left:calc(var(--x) * 100% / 1034); width:calc(var(--w) * 100% / 1034);
+  top:calc(var(--y) * 100% / 174); height:calc(var(--h) * 100% / 174);
+  background:url(keys.svg?v=triangles2) no-repeat;
+  background-size:calc(1034 * 100% / var(--w)) auto;
+  background-position:calc(var(--x) * 100% / (1034 - var(--w))) calc(var(--y) * 100% / (174 - var(--h)));
+  transform-origin:top; transition:translate .11s,filter .11s;
+  --travel:12%;
+}
+.d6Keys .stopCap {--x:781;--w:148}
+.d6Keys .pauseCap {--x:941;--w:68}
+.d6Keys .playCap {--x:779;--w:99}
+.d6Keys .rewCap {--x:904;--w:39}
+.d6Keys .ffCap {--x:970;--w:39}
+.d6Keys :is(.stopCap,.pauseCap) {--y:15;--h:37;z-index:1}
+.d6Keys :is(.playCap,.rewCap,.ffCap) {--y:82;--h:77}
+/* Only the shallow bevel and ribbed tips face the viewer. */
+.original > .d6Keys > span {
+  top:0; height:86%; --travel:-24%;
+  background:linear-gradient(#09090b, #1d1e21 28%, #28292c 55%, #303134 57%, #151518 94%, #070809);
+  border-radius:0 0 1px 1px;
+}
+.original > .d6Keys :is(.stopCap,.pauseCap)::before {
+  content:""; position:absolute; inset:58% 3% 5% var(--grip-start);
+  background:repeating-linear-gradient(90deg,#111115 0 1px,#333538 1px 2px);
+}
+.original > .d6Keys :is(.stopCap,.pauseCap)::after {
+  content:""; position:absolute; top:62%; height:18%;
+}
+.original > .d6Keys .stopCap {--grip-start:23%}
+.original > .d6Keys .pauseCap {--grip-start:50%}
+.original > .d6Keys .stopCap::after {
+  left:4%; width:17%; background:#8cabca;
+  clip-path:polygon(0 100%,24% 0,48% 100%,60% 100%,60% 0,100% 0,100% 100%);
+}
+.original > .d6Keys .pauseCap::after {
+  left:16%; width:21%;
+  background:linear-gradient(90deg,#d47746 35%,transparent 35% 65%,#d47746 65%);
+}
+.original > .d6Keys :is(.playCap,.rewCap,.ffCap) {
+  top:65%; height:28%; --travel:-100%;
+  background:repeating-linear-gradient(90deg,#18181a 0 1px,#343436 1px 2px);
+  border-radius:0 0 2px 2px;
+}
+body.d6c .machine:is(.running,.d3Held,:has(#play:active)) .d6Keys .playCap,
+body.d6c .machine:has(.stopCap.pressed,#stop:active) .d6Keys .stopCap,
+body.d6c .machine:has(#d3Pause:is(:active,[aria-pressed=true])) .d6Keys .pauseCap,
+body.d6c .machine:has(#ff:is(:active,[aria-pressed=true])) .d6Keys .ffCap,
+body.d6c .machine:has(#rew:is(:active,[aria-pressed=true])) .d6Keys .rewCap {
+  translate:0 var(--travel); filter:brightness(.63);
+}
+body.d6c .machine #stop {left:73.6%;top:76.3%;width:14.8%;height:9%}
 body.d6c .machine #play {left:73%;top:85.3%;width:11%;height:13.4%}
-body.d6c .machine #rew {left:84%;top:85.3%;width:7%;height:13.4%}
-body.d6c .machine #ff {left:91%;top:85.3%;width:7%;height:13.4%}
-body.d6c .machine .transport button,body.d6c .d6Side #d3Pause {transition:box-shadow .11s}
-body.d6c .machine:has(.stopCap.pressed) .transport #stop,
-body.d6c .machine .transport :is(#play,#ff,#rew):is(:active,[aria-pressed=true]),
-body.d6c .d6Side #d3Pause[aria-pressed=true] {box-shadow:inset 0 .7cqw .65cqw #000c,inset 0 -.14cqw #fff5}
-body.d6c .machine:is(.running,.d3Held,:has(#play:active)) .playCap,
-body.d6c .machine .stopCap.pressed,
-body.d6c .machine:has(#ff[aria-pressed=true]) .ffCap,
-body.d6c .machine:has(#rew[aria-pressed=true]) .rewCap {translate:0 -60%;filter:brightness(.72)}
+body.d6c .machine #rew {left:84%;top:85.3%;width:6.4%;height:13.4%}
+body.d6c .machine #ff {left:90.4%;top:85.3%;width:6.4%;height:13.4%}
 @media(prefers-reduced-motion:reduce){.d6Lid{transition:none}}
 body.d6c .rear .machine:before {inset:7% 3% 5%}
 body.d6c .machine .backcase > span:not(.d6Back) {
@@ -185,3 +217,20 @@ body.d6c main.rear .side-toggle {display:none}
 @media(prefers-reduced-motion:reduce) {
   body.d6c main:not(.rear) > section,body.d6c main:not(.rear) .machine,body.d6c .machine .side-toggle,body.d6c .d6Side {transition:none}
 }
+
+/* 454-unit slot, 327-unit grip, 127-unit travel on the 1034-wide panel. */
+.d6Volume {
+  position:absolute; z-index:2; left:23.8878%; width:43.9072%; top:35%; height:47%;
+  cursor:ew-resize; touch-action:none; user-select:none;
+}
+.d6Volume svg {
+  position:absolute; top:50%; width:72.02643%; height:auto; pointer-events:none;
+  left:calc(var(--volume, 10) * 2.797357%); transform:translateY(-50%);
+  filter:drop-shadow(.16cqw .16cqw .18cqw #000b);
+}
+.d6Volume input {
+  position:absolute; inset:0; width:100%; height:100%; margin:0; padding:0; border:0;
+  pointer-events:none; opacity:0;
+}
+.d6Volume:has(:focus-visible) svg { outline:1px solid white; }
+body.d6c .rear .d6Volume, .side-toggle[aria-expanded=false] + .d6Side .d6Volume {visibility:hidden}

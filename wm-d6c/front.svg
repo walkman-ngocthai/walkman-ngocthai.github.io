@@ -47,4 +47,10 @@
 <text x="805" y="490" font-size="12" fill="#eae9e2" textLength="235" lengthAdjust="spacingAndGlyphs">STEREO CASSETTE-CORDER    WM-D6C</text>
 <path d="M21 510H696L682 545H26Q21 545 21 539Z" fill="url(#knob)"/>
 <path d="M686 530L693 511H1054V531Z" fill="url(#dark)"/>
-<rect x="724" y="530" width="294" height="15" rx="2" fill="url(#rim)" /><rect x="725" y="531" width="23" height="12" rx="1" fill="url(#knob)" /></svg>
+<!-- Lower lip, metal shoulder and the recessed key bed. -->
+<path d="M682 545L695 510H1054V524H733L728 545Z" fill="url(#arm)"/>
+<path d="M728 545L733 524H797V545Z" fill="url(#knob)"/>
+<path d="M796 525H1035V546H796Z" fill="#09090b"/>
+<path d="M951 526H961V548H951Z" fill="url(#wheel)"/>
+<path d="M732 524H1035" stroke="#0c0c0e" stroke-width="3"/>
+</svg>
