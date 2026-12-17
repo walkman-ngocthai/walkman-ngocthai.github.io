@@ -699,6 +699,10 @@ main.changing-model > :is(.machine, section) {
   transition:transform .36s var(--ease), opacity .15s;
 }
 .side-toggle[aria-expanded=true]::after {transform:scaleX(-1)}
-.side-toggle:is(:hover,:focus-visible)::after {opacity:.8}
+@media (hover: hover) and (pointer: fine) {
+  .side-toggle:not(.nearby, :hover, :focus-visible)::after {opacity:0}
+  .side-toggle:hover::after {opacity:.8}
+}
+.side-toggle:focus-visible::after {opacity:.8}
 [data-theme="dark"] .side-toggle {--side-arrow:#b5b5b5}
 @media(prefers-reduced-motion:reduce) { .side-toggle::after {transition:none} }

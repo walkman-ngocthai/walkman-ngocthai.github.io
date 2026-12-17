@@ -136,6 +136,11 @@ function render() {
   finishReorder(false);
   showInfo(songs[index]);
   $('#trackCount').textContent = songs.length;
+  const count = $('#queueCount');
+  count.textContent = songs.length;
+  count.classList.toggle('wide', songs.length >= 10);
+  count.classList.toggle('triple', songs.length >= 100);
+  $('#queue').setAttribute('aria-label', `Playlist, ${songs.length} ${songs.length === 1 ? 'track' : 'tracks'}`);
 
   const list = $('#list');
   list.replaceChildren();

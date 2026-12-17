@@ -16,6 +16,7 @@ LiquidGlass.panel($('#queue'), $('#playlist'), $('#playlist'), false, updatePlay
 LiquidGlass.panel($('#vuSwitch'), $('#vuPanel'), vuTrim);
 
 function chooseView(back) {
+  hideNearbyArrow();
   refreshTape();
   stage.classList.toggle('rear', back);
   $('#portrait').setAttribute('aria-pressed', String(!back));
@@ -64,9 +65,33 @@ const models = [
   { name: 'WM-D3', body: $('#d3Model').content, icons: $('#d3Icons').content, sounds: ddSounds },
   { name: 'WM-D6C', body: $('#d6cModel').content, icons: $('#d6cIcons').content, sounds: { ...ddSounds, play: wm3Sounds.play }, frontTape: true },
 ];
-for (const { body } of models) {
+// Detect proximity without expanding the hit area over the transport controls.
+const mouseHover = matchMedia('(hover: hover) and (pointer: fine)');
+let arrowFrame = 0;
+function hideNearbyArrow() {
+  cancelAnimationFrame(arrowFrame);
+  arrowFrame = 0;
+  deck.querySelector('.side-toggle.nearby')?.classList.remove('nearby');
+}
+window.addEventListener('pointermove', ({ clientX, clientY, pointerType }) => {
+  const toggle = models[modelIndex].sideToggle;
+  if (!toggle || pointerType !== 'mouse' || !mouseHover.matches || stage.classList.contains('rear')) return;
+  cancelAnimationFrame(arrowFrame);
+  arrowFrame = requestAnimationFrame(() => {
+    const box = toggle.getBoundingClientRect();
+    const dx = Math.max(box.left - clientX, clientX - box.right, 0);
+    const dy = Math.max(box.top - clientY, clientY - box.bottom, 0);
+    toggle.classList.toggle('nearby', dx * dx + dy * dy <= 48 * 48);
+  });
+}, { passive: true });
+document.documentElement.addEventListener('pointerleave', hideNearbyArrow);
+window.addEventListener('blur', hideNearbyArrow);
+for (const model of models) {
+  const { body } = model;
   const toggle = body.querySelector('.side-toggle');
+  model.sideToggle = toggle;
   if (toggle) toggle.onclick = () => {
+    hideNearbyArrow();
     toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
   };
 }
@@ -75,6 +100,7 @@ bindTape();
 connectTape();
 function swapModel(index) {
   if (index === modelIndex) return;
+  hideNearbyArrow();
   const old = models[modelIndex];
   modelIndex = index;
   const current = models[modelIndex];
@@ -155,7 +181,11 @@ function revealModel(index) {
 const modelOptions = models.map(({name}, index) => {
   const option = document.createElement('button');
   option.type = 'button';
-  option.textContent = name;
+  const icon = document.createElement('span');
+  icon.className = 'model-icon';
+  icon.dataset.model = name.toLowerCase();
+  icon.setAttribute('aria-hidden', 'true');
+  option.append(icon, name);
   option.setAttribute('aria-pressed', String(index === modelIndex));
   option.onclick = () => {
     showModels(false);
