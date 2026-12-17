@@ -454,6 +454,8 @@ Có thể bấm hoặc kéo công tắc. Mã giữ con trỏ, bỏ qua chuyển 
 
 ### Các vùng bấm riêng của WM-D6C
 
+- Kéo **HEADPHONE VOLUME** trên bảng dưới để di chuyển cả thanh có rãnh và vạch chỉ mức từ 0 đến 10. Thang chia đứng yên. Khi dùng Tab để chọn thanh, vạch chỉ mức chuyển từ trắng sang xanh nhạt. Dùng phím mũi tên để chỉnh từng 0,1 mức.
+- Trong [wm-d6c/styles.css](wm-d6c/styles.css), `.d6Volume svg` đặt `stroke: none` để thanh không nhận viền từ quy tắc SVG chung. Các rãnh có nét vẽ riêng trong [wm-d6c/view.js](wm-d6c/view.js) nên vẫn hiện rõ.
 - Bấm **cửa sổ băng** để phát hoặc dừng. Bấm **phần nắp bao quanh** để đổi lớp `d6open` và mở hoặc đóng nắp.
 - Nhấn STOP khi máy đang chạy để dừng. Nhấn STOP khi máy đã dừng và nắp đang đóng để mở nắp trong im lặng.
 - Công tắc dưới dãy đèn có ba vị trí. **PEAK** hiển thị mức tín hiệu, **OFF** tắt đèn và **BATT** mô phỏng pin đầy khi chạy. BATT không đọc pin của điện thoại hay máy tính.
