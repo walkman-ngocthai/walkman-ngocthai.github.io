@@ -154,13 +154,6 @@ M300 1238l14 34 M328 1238l-16 39q-3 8-11 6"
 `;
   tape.querySelector('#slot').innerHTML = '<use href="#tapeOpening"/>';
   tape.querySelector('#shell').setAttribute('x2','0');
-  tape.querySelector('#glass').outerHTML = `
-    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
-      <stop stop-color="#fff" stop-opacity=".025" />
-      <stop offset=".5" stop-color="#fff" stop-opacity=".045" />
-      <stop offset="1" stop-color="#fff" stop-opacity=".025" />
-    </linearGradient>
-`;
   const port = tape.querySelector('g[clip-path="url(#port)"]');
   port.querySelector('rect[y="181"]').remove();
   for (const label of port.querySelectorAll('rect[x="1051"]')) {

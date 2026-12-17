@@ -49,9 +49,11 @@ body.wm20 .photo .cassette {
   left: 13.95%;
   top: 53.3%;
   width: 71.8%;
-  height: 33.85%;
+  height: auto;
+  aspect-ratio: 918 / 340;
   border-radius: 6% / 17%;
-  filter: brightness(0.83) saturate(0.84);
+  /* Compensate for the 125% face brightness. */
+  filter: brightness(.648);
   transform: rotate(180deg);
   transform-origin: center;
 }
