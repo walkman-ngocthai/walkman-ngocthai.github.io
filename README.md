@@ -414,9 +414,10 @@ Nhạc hoặc nguồn đảo khi REW → vuBus → tách kênh trái và phải
 | [wm-3/play.wav](wm-3/play.wav), [stop.wav](wm-3/stop.wav), [wind.wav](wm-3/wind.wav) | WM-3 dùng ba tệp này khi phát, dừng và tua hai hướng. WM-D6C dùng chung tệp PLAY với WM-3. |
 | [wm-d3/mechanism.js](wm-d3/mechanism.js) | Hàm `makeRecorder()` tạo hai bộ điều khiển PAUSE, đèn và bộ đếm cho D3 và D6C. Sửa tệp này cần thử cả hai máy. |
 | [wm-d6c/lid.svg](wm-d6c/lid.svg) | Hình nắp riêng để di chuyển độc lập với thân và băng khi mở. |
+| [wm-d6c/keys.svg](wm-d6c/keys.svg) | Hình năm phím trên bảng điều khiển mặt cạnh. Ở mặt trước, CSS vẽ riêng mép phím và vân nổi theo màu vỏ máy. Hai mặt dùng chung vị trí ngang và trạng thái nhấn. |
 | [wm-d6c/side.svg](wm-d6c/side.svg) | Hình cạnh điều khiển đặt dưới máy, gồm khu vực âm lượng và nền cụm phím. |
 
-**Phạm vi mô phỏng.** WM-F5 dùng OFF để dừng và FM là chi tiết ngoại hình. Các chữ REC, Dolby và AUTO REVERSE trên vỏ không kích hoạt thu âm, xử lý giảm nhiễu hoặc tự đảo mặt bài. Vạch HEADPHONE VOLUME trên WM-D6C cố định ở 8. Trang phát nhạc với âm lượng phần tử audio bằng 100%.
+**Phạm vi mô phỏng.** WM-F5 dùng OFF để dừng và FM là chi tiết ngoại hình. Các chữ REC, Dolby và AUTO REVERSE trên vỏ không kích hoạt thu âm, xử lý giảm nhiễu hoặc tự đảo mặt bài. Trên WM-D6C, kéo thanh HEADPHONE VOLUME để chỉnh hai kênh cùng lúc. Mức 10 mặc định giữ nguyên âm lượng bài hát, mức 0 tắt tiếng nhạc. Âm thanh phím cơ giữ nguyên. Trang phát nhạc với âm lượng phần tử audio bằng 100%.
 
 <a id="co"></a>
 ## 10. Bộ đếm, PAUSE và đèn trên máy
