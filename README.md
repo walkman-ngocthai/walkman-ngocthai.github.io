@@ -321,7 +321,7 @@ Các cột do `draw()` vẽ trên Canvas bằng tổ hợp sin và cos theo số
 
 ### Hình tĩnh và phần chuyển động
 
-`createCassette()` sao chép khuôn SVG. `mountVerticalTape()` lấy các phần cần dùng cho WM-50 và WM-100 rồi phóng cuộn 1,25 lần quanh tâm từng trục. `bindTape()` tìm bốn phần tử của máy đang hiện. `#supply` và `#takeup` biểu diễn lượng băng. `#wheelL` và `#wheelR` là hai phần quay. Chỉ máy hiện hành nằm trong tài liệu nên các mẫu có thể dùng lại cùng ID.
+`createCassette()` sao chép khuôn SVG. `mountVerticalTape()` lấy các phần cần dùng cho cửa sổ chéo WM-100, giữ nguyên khoảng cách hai trục và tỷ lệ cuộn của WM-D6C. `bindTape()` tìm bốn phần tử của máy đang hiện. `#supply` và `#takeup` biểu diễn lượng băng. `#wheelL` và `#wheelR` là hai phần quay. Chỉ máy hiện hành nằm trong tài liệu nên các mẫu có thể dùng lại cùng ID.
 
 ### Vì sao một cuộn nhỏ dần và cuộn kia lớn dần?
 
@@ -339,7 +339,7 @@ bán kính cuộn thu = √(r² + A × p)
 | Giữa bài | √((R² + r²) / 2) | √((R² + r²) / 2) |
 | Cuối bài | r | R |
 
-Cấu hình thường dùng r = 174, R = 268 theo hệ tọa độ SVG. WM-50 và WM-100 dùng r = 217,5 và R = 308. Cả hai cuộn phải bằng nhau ở giữa bài. Đây là phép thử nhanh khi nghi ngờ hình băng bị lệch.
+Cả tám máy dùng chung r = 174, R = 268 và khoảng cách hai trục 542 đơn vị SVG theo mẫu WM-D6C. Cửa sổ mỗi máy cắt phần băng nhìn thấy theo hình dáng riêng. WM-50 có lớp kính khói tối giảm độ sáng và độ bão hòa màu nhưng vẫn giữ nét các chi tiết trên băng. Cả hai cuộn phải bằng nhau ở giữa bài. Đây là phép thử nhanh khi nghi ngờ hình băng bị lệch.
 
 `tapePose()` chuyển thời gian thành góc theo bán kính thay đổi. Cùng một vận tốc băng, cuộn nhỏ phải quay nhanh hơn cuộn lớn. `tapeSpeed = 560` là hằng số mô phỏng bằng đơn vị hình vẽ. `phaseL` và `phaseR` giữ góc quay thêm trong tiếng khởi động để nhạc vẫn bắt đầu đúng vị trí. WM-100 dùng `clockwise: true` để khớp hướng FWD.
 
@@ -349,7 +349,7 @@ Cấu hình thường dùng r = 174, R = 268 theo hệ tọa độ SVG. WM-50 v�
 2. `showTape()` dùng thời gian phát hoặc vị trí tua tính tại chính khung hình đó. Bán kính chỉ được ghi lại khi thay đổi sau khi làm tròn đến 0,25 đơn vị SVG.
 3. `runHubMotion()` lấy mẫu đường góc theo thời lượng, từ 32 đến 1.200 khoảng. Góc được giữ liên tục qua 360° để tránh quay ngược khi nội suy. Web Animations chạy hai chuyển động trên cùng mốc thời gian. Khi chỉ đổi tốc độ hoặc tua, mã có thể dùng lại đường góc.
 4. Cứ khoảng 500 ms, mã so đồng hồ hoạt ảnh với thời gian bài. Sai lệch trên 20 ms được hiệu chỉnh nhẹ với mức bù tối đa ±0,02 vào tốc độ. Khi vượt 120 ms nhân trị tuyệt đối tốc độ, mã đặt lại mốc thời gian.
-5. WM-20 và WM-50 đặt hai tâm quay vào `.hub-layer` riêng để kính và phần tĩnh không phải quay theo. Khi chưa sẵn sàng chạy hoạt ảnh, đang khởi động hoặc thiếu API, `turnHub()` đặt góc trực tiếp.
+5. WM-20 đặt hai tâm quay vào `.hub-layer` riêng để kính và phần tĩnh không phải quay theo. Khi chưa sẵn sàng chạy hoạt ảnh, đang khởi động hoặc thiếu API, `turnHub()` đặt góc trực tiếp.
 6. Khi băng khuất, hoạt ảnh cuộn được hủy. Máy có bộ đếm vẫn có thể cần cập nhật số. Khi thẻ bị ẩn, mã ngừng vẽ băng và đồng bộ lại khi trở về.
 
 <a id="vu"></a>
@@ -392,7 +392,7 @@ Nhạc hoặc nguồn đảo khi REW → vuBus → tách kênh trái và phải
 | WM-20 | [view.js](wm-20/view.js) ghép băng trước, tách hai lớp quay và đồng bộ hình phím hai mặt | [styles.css](wm-20/styles.css) căn vùng băng, phím, độ sáng 125% | [front.png](wm-20/front.png) nền mặt có băng | [back.png](wm-20/back.png) nền mặt đối diện |
 | WM-F5 | [view.js](wm-f5/view.js) gắn băng DD vào nhóm SVG `#f5Cassette` phía sau | [styles.css](wm-f5/styles.css) căn thân máy, kính, phím và cửa sổ riêng | [front.png](wm-f5/front.png) mặt điều khiển | [back.png](wm-f5/back.png) mặt cửa sổ băng |
 | WM-3 | [view.js](wm-3/view.js) đồng bộ STOP/EJECT, nắp và hai thanh âm lượng | [styles.css](wm-3/styles.css) đặt phím hai mặt, kính, bản lề và bảng trượt | [front.svg](wm-3/front.svg) mặt trước và dải bạc | [back.svg](wm-3/back.svg) rãnh phím và nắp pin |
-| WM-50 | [view.js](wm-50/view.js) đặt băng dọc, tách hai cuộn quay khỏi ổ đỡ và kính | [styles.css](wm-50/styles.css) căn lớp cuộn trong cửa sổ cong và phím bên | [front.png](wm-50/front.png) mặt có cửa sổ dọc | [back.png](wm-50/back.png) mặt lưng |
+| WM-50 | [view.js](wm-50/view.js) dùng cùng phần băng động `createExposedCassette()` với WM-D6C | [styles.css](wm-50/styles.css) lấy phần vỏ cassette từ [mặt trước WM-D6C](wm-d6c/front.svg), xoay cả băng −90° sau lớp kính khói tối và căn các phím bên | [front.png](wm-50/front.png) mặt có cửa sổ dọc | [back.png](wm-50/back.png) mặt lưng |
 | WM-100 | [view.js](wm-100/view.js) lắp băng dọc vào cửa sổ chéo, tạo biểu tượng máy | [styles.css](wm-100/styles.css) bố trí vùng băng, mặt máy và phím bên | [front.png](wm-100/front.png) mặt AUTO REVERSE | [back.png](wm-100/back.png) mặt lưng |
 | WM-D3 | [view.js](wm-d3/view.js) dựng bộ đếm, reset, PAUSE, dãy đèn và băng sau | [styles.css](wm-d3/styles.css) định vị phím chéo, số cuộn, công tắc và đèn | [front.svg](wm-d3/front.svg) mặt điều khiển Professional | [back.svg](wm-d3/back.svg) mặt khoang băng |
 | WM-D6C | [view.js](wm-d6c/view.js) ghép khoang băng, nắp, cạnh điều khiển và công tắc ba nấc | [styles.css](wm-d6c/styles.css) điều khiển lớp nắp, trạng thái đèn, góc nhìn cạnh | [front.svg](wm-d6c/front.svg) thân trước | [back.svg](wm-d6c/back.svg) đáy máy có bốn chân |

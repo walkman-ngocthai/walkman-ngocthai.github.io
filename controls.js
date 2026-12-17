@@ -59,9 +59,8 @@ const models = [
   { name: 'WM-F5', body: $('#f5Model').content, icons: $('#f5Icons').content, sounds: ddSounds },
   { name: 'WM-3', body: $('#wm3Model').content, icons: $('#wm3Icons').content,
     sounds: wm3Sounds, frontTape:true },
-  // Enlarged 1.25× hubs. Keep two half-full rolls inside the 542-unit spindle spacing.
-  { name: 'WM-50', roll: verticalRoll, body: $('#wm50Model').content, icons: $('#wm50Icons').content, sounds: wm20Sounds, frontTape: true },
-  { name: 'WM-100', roll: verticalRoll, body: $('#wm100Model').content, icons: $('#wm100Icons').content, sounds: wm20Sounds, frontTape: true, clockwise: true },
+  { name: 'WM-50', body: $('#wm50Model').content, icons: $('#wm50Icons').content, sounds: wm20Sounds, frontTape: true },
+  { name: 'WM-100', body: $('#wm100Model').content, icons: $('#wm100Icons').content, sounds: wm20Sounds, frontTape: true, clockwise: true },
   { name: 'WM-D3', body: $('#d3Model').content, icons: $('#d3Icons').content, sounds: ddSounds },
   { name: 'WM-D6C', body: $('#d6cModel').content, icons: $('#d6cIcons').content, sounds: { ...ddSounds, play: wm3Sounds.play }, frontTape: true },
 ];
