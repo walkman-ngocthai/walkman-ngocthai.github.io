@@ -46,13 +46,6 @@
   const tape = createCassette();
   tape.querySelector('#port path').setAttribute('d','M240 180H1170V530H240Z');
   // Match the rectangular D3 opening without squashing the spindles.
-  for (const id of ['supply','takeup','wheelL','wheelR']) {
-    const node = tape.querySelector('#'+id);
-    const stretch = 'scale(1 1.2)';
-    if (id.startsWith('wheel')) {
-      const spindle = node.parentElement;
-      spindle.setAttribute('transform', spindle.getAttribute('transform')+' '+stretch);
-    } else node.setAttribute('transform','translate(0 351) '+stretch+' translate(0 -351)');
-  }
+  fitReels(tape, (1080 * .664) / (710 * .312));
   document.querySelector('#d3Model').content.querySelector('.backcase').append(tape);
 })();

@@ -43,7 +43,7 @@ body.d3 .backcase > svg, body.d3 .d3Keys {
 body.d3 .backcase > svg,body.d3 main.rear .machine #tapeKey {
   left:22.3%; top:16.1%; width:66.4%; height:31.2%; border-radius:1% / 3%;
 }
-body.d3 .backcase > svg { overflow:hidden; filter:brightness(.87); }
+body.d3 .backcase > svg { overflow:hidden; filter:brightness(.81); }
 body.d3 .machine .transport :is(#play,#stop,#ff,#rew) {
   rotate:47deg; width:13%; height:10%; background:none;
 }
