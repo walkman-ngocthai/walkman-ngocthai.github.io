@@ -21,8 +21,8 @@ body.wm50 .machine :is(.original,.backcase) {
   box-shadow: none;
   background: transparent;
 }
-body.wm50 .machine .backcase { background: url(back.png) center / contain no-repeat; }
-body.wm50 .original::after { border: 0; box-shadow: none; content: ""; position: absolute; inset: 0; background: url(front.png) center / contain no-repeat; }
+body.wm50 .machine .backcase { background: url(../rendered/50-back.webp?v=flat1) center / contain no-repeat; }
+body.wm50 .original::after { border: 0; box-shadow: none; content: ""; position: absolute; inset: 0; background: url(../rendered/50-front.webp) center / contain no-repeat; }
 body.wm50 .backcase::before { content: none; }
 body.wm50 .original::after { transform:translateZ(0); }
 .wm50-bay {
@@ -36,7 +36,7 @@ body.wm50 .original::after { transform:translateZ(0); }
   width:166%; aspect-ratio:618 / 407;
   filter:saturate(.25);
   transform:translate(-50%,-50%) rotate(-90deg);
-  background:url(../wm-d6c/front.svg?v=keys5) calc(23400% / 462) calc(2400% / 233) / calc(108000% / 618) calc(64000% / 407) no-repeat;
+  background:url(../rendered/d6c-front.webp) calc(23400% / 462) calc(2400% / 233) / calc(108000% / 618) calc(64000% / 407) no-repeat;
   border-radius:2.43% / 3.69%;
 }
 .wm50-cassette > svg {
