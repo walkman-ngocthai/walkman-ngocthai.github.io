@@ -146,8 +146,12 @@ function showTape(frame) {
   if (document.hidden || (!visible && !recorder.active)) return;
   const running = !recorder.paused && (starting || wind || (!audio.paused && !audio.ended));
   if (running) tapeFrame = requestAnimationFrame(showTape);
-  recorder.tick();
+  if (recorder.active) recorder.tick();
   if (!visible) return;
+  // WAAPI rotates independently. Only the slow-changing tape radii and
+  // sync check need polling. Transport events always invalidate this gate.
+  const cruising = running && !starting && !wind && reels.motion && !reels.realign;
+  if (cruising && frame < reels.nextRadius) return;
   const d = Number.isFinite(audio.duration) ? audio.duration : 0;
   // Use the paint timestamp for manual wind. Sampling performance.now()
   // after decoding audio would put the animation ahead of this frame.
@@ -161,12 +165,19 @@ function showTape(frame) {
   if (right !== reels.right) reels.takeup.setAttribute('r', reels.right = right);
   const rate = manual ? wind.direction * WIND_RATE : audio.playbackRate;
   const ready = manual || (!audio.seeking && audio.readyState >= 3);
-  if (running && !starting && ready && runHubMotion(frame,t,d,model,rate)) return;
+  if (running && !starting && ready && runHubMotion(frame,t,d,model,rate)) {
+    // For short tracks allow at most a quarter unit of radius change.
+    const {core = 174, full = 268} = model.roll || {};
+    const interval = 500 * core * d / (full * full - core * core);
+    reels.nextRadius = wind ? 0 : Math.min(frame + Math.min(125, interval), reels.nextCheck);
+    return;
+  }
   cancelHubMotion();
   turnHub(reels.rotorL,a);
   turnHub(reels.rotorR,b);
 }
 function refreshTape() {
+  if (reels) reels.nextRadius = 0;
   if (!tapeFrame) tapeFrame = requestAnimationFrame(showTape);
 }
 function connectTape() {
