@@ -6,17 +6,32 @@ function createCassette() {
   tape.setAttribute('data-cassette', '');
   return tape;
 }
+// Compensate only for non-uniform scaling by a deck window. Neither
+// spindle spacing nor the ratio between hub and film changes.
+function fitReels(tape, windowAspect) {
+  const view = tape.viewBox.baseVal;
+  const scaleY = windowAspect * view.height / view.width;
+  for (const film of tape.querySelectorAll('#supply, #takeup')) {
+    const y = film.getAttribute('cy');
+    film.setAttribute('transform', `translate(0 ${y}) scale(1 ${scaleY}) translate(0 -${y})`);
+  }
+  for (const wheel of tape.querySelectorAll('#wheelL, #wheelR')) {
+    const spindle = wheel.parentElement;
+    spindle.setAttribute('transform', spindle.getAttribute('transform') + ` scale(1 ${scaleY})`);
+  }
+}
 function createExposedCassette() {
   const tape = createCassette();
   tape.querySelector('#port path').setAttribute('d','M240 180H1170V530H240Z');
+  tape.setAttribute('preserveAspectRatio', 'xMidYMid slice');
   // Let the single navy cassette shell show through behind the moving insert.
   // Keep the inner window shadow and the textured A label.
   const port = tape.querySelector('g[clip-path="url(#port)"]');
   for (const layer of port.querySelectorAll(':scope > rect[x="240"]')) layer.remove();
   return tape;
 }
-const verticalScale = 1.25;
-const verticalRoll = {core: 174 * verticalScale, full: 308};
+// WM-D6C geometry, in cassette coordinates, for every deck.
+const reelCore = 174, reelFull = 268;
 const tapeSpeed = 560;
 // Only the active deck is mounted, so each model can use the shared transport IDs.
 function mountVerticalTape(art, selector) {
@@ -29,11 +44,9 @@ function mountVerticalTape(art, selector) {
     const node = cassette.querySelector('#' + id);
     tape.append((id.startsWith('wheel') ? node.parentElement : node).cloneNode(true));
   }
-  // Enlarge each reel about its spindle without moving either tape axis.
-  for (const wheel of tape.querySelectorAll('#wheelL, #wheelR')) {
-    const spindle = wheel.parentElement;
-    spindle.setAttribute('transform', spindle.getAttribute('transform') + ` scale(${verticalScale})`);
-  }
+  // Use the D6C index lines between the hubs, rotated with the cassette.
+  for (const line of cassette.querySelectorAll('g[clip-path="url(#slot)"] > path[stroke-opacity]'))
+    tape.append(line.cloneNode(true));
 }
 
 let reels, tapeFrame = 0, phaseL = 0, phaseR = 0;
@@ -61,12 +74,13 @@ function spinUp() {
   const elapsed = (now - starting.lastSpin) / 1000;
   starting.lastSpin = now;
   const p = audio.duration ? Math.min(1, tapeTime() / audio.duration) : 0;
-  const { l, r } = reelRadii(p, models[modelIndex].roll);
+  const { l, r } = reelRadii(p);
   const degrees = (tapeSpeed * elapsed * 180) / Math.PI;
   phaseL = (phaseL + degrees / l) % 360;
   phaseR = (phaseR + degrees / r) % 360;
 }
-function reelRadii(p, { core = 174, full = 268 } = {}) {
+function reelRadii(p) {
+  const core = reelCore, full = reelFull;
   const area = full * full - core * core;
   return { core, full, l: Math.sqrt(full * full - area * p), r: Math.sqrt(core * core + area * p) };
 }
@@ -75,7 +89,7 @@ function reelRadii(p, { core = 174, full = 268 } = {}) {
 // Keep the angle unwrapped: a rotation through 360 must never run backwards.
 function tapePose(t, duration, model) {
   const p = duration ? Math.min(1, Math.max(0, t / duration)) : 0;
-  const { core, full, l, r } = reelRadii(p, model.roll);
+  const { core, full, l, r } = reelRadii(p);
   const travel = (2 * tapeSpeed * duration * p * 180) / Math.PI;
   const direction = model.clockwise ? 1 : -1;
   return {l, r,
@@ -167,7 +181,7 @@ function showTape(frame) {
   const ready = manual || (!audio.seeking && audio.readyState >= 3);
   if (running && !starting && ready && runHubMotion(frame,t,d,model,rate)) {
     // For short tracks allow at most a quarter unit of radius change.
-    const {core = 174, full = 268} = model.roll || {};
+    const core = reelCore, full = reelFull;
     const interval = 500 * core * d / (full * full - core * core);
     reels.nextRadius = wind ? 0 : Math.min(frame + Math.min(125, interval), reels.nextCheck);
     return;
