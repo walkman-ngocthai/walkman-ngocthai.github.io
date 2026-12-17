@@ -37,7 +37,7 @@ const tapeSpeed = 560;
 function mountVerticalTape(art, selector) {
   const cassette = tapeTemplate.content;
   art.querySelector('defs').append(...Array.from(cassette.querySelector('defs').children)
-    .filter(el => ['film','nylon','chrome','tdkWheel','bearing'].includes(el.id))
+    .filter(el => el.id === 'film')
     .map(el => el.cloneNode(true)));
   const tape = art.querySelector(selector);
   for (const id of ['supply','takeup','wheelL','wheelR']) {
