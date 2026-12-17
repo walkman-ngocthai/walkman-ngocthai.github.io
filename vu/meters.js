@@ -1,5 +1,5 @@
 // The two analysers share the audible stereo bus, including reverse playback.
-let vuBus, vuSource, vuFrame, vuTime;
+let vuBus, vuSplitter, vuSource, vuFrame, vuTime;
 const channels = [...document.querySelectorAll('.dial')].map((dial) => ({
   needle: dial.querySelector('.needle'),
   level: 0,
@@ -10,7 +10,18 @@ function syncStereoVolume() {
   const faders = document.querySelectorAll('.wm3-side input');
   const stereo = document.querySelector('.d6Volume input');
   channels.forEach((channel,i) => {
-    if (channel.levelGain) channel.levelGain.gain.setTargetAtTime(
+    if (!channel.levelGain) return;
+    // Only the D6C lamps need an independent signal before headphone gain.
+    if (stereo && !channel.peakTap) {
+      const analyser = context.createAnalyser();
+      analyser.fftSize = channel.analyser.fftSize;
+      vuSplitter.connect(analyser, i);
+      channel.peakTap = { analyser, samples:new Float32Array(analyser.fftSize), envelope:0 };
+    } else if (!stereo && channel.peakTap) {
+      vuSplitter.disconnect(channel.peakTap.analyser);
+      channel.peakTap = null;
+    }
+    channel.levelGain.gain.setTargetAtTime(
       ((stereo ?? faders[i])?.valueAsNumber ?? 10) / 10, context.currentTime, .008);
   });
 }
@@ -26,14 +37,14 @@ function startVU() {
       bus.channelCountMode = 'explicit';
       const output = context.createChannelMerger(2);
       output.connect(context.destination);
-      const splitter = context.createChannelSplitter(2);
-      bus.connect(splitter);
+      vuSplitter = context.createChannelSplitter(2);
+      bus.connect(vuSplitter);
       channels.forEach((m, i) => {
         m.analyser = context.createAnalyser();
         m.analyser.fftSize = 4096;
         m.samples = new Float32Array(m.analyser.fftSize);
         m.levelGain = context.createGain();
-        splitter.connect(m.levelGain, i);
+        vuSplitter.connect(m.levelGain, i);
         m.levelGain.connect(m.analyser);
         m.levelGain.connect(output, 0, i);
       });
@@ -159,12 +170,14 @@ function renderVU(time) {
   const dt = Math.max(0, (time - vuTime) / 1000);
   vuTime = time;
   const live = !audio.paused || Boolean(wind?.source);
-  let moving = false;
+  let moving = false, lampPeak = 0;
   for (const m of channels) {
+    const tap = m.peakTap;
     if (live && dt > 0) {
       const data = m.samples,
         rate = context.sampleRate;
       m.analyser.getFloatTimeDomainData(data);
+      if (tap) tap.analyser.getFloatTimeDomainData(tap.samples);
       const size = Math.min(data.length, Math.max(1, Math.round(dt * rate)));
       for (let i = data.length - size; i < data.length; i += 128) {
         const end = Math.min(i + 128, data.length);
@@ -175,19 +188,26 @@ function renderVU(time) {
           total += amplitude;
           peak = Math.max(peak, amplitude);
         }
+        if (tap) {
+          let rawPeak = 0;
+          for (let j = i; j < end; j++) rawPeak = Math.max(rawPeak, Math.abs(tap.samples[j]));
+          updateEnvelope(tap, rawPeak, (end - i) / rate, true);
+        }
         driveBars(m, peak, (end - i) / rate, true);
         moveCoil(m, (vuFactor * total) / (end - i) / reference, (end - i) / rate);
       }
     } else if (!live) {
+      if (tap) tap.envelope = 0;
       driveBars(m, 0, Math.max(dt, 0.001), false);
       moveCoil(m, 0, Math.max(dt, 0.001));
       if (m.level < 0.0001 && Math.abs(m.speed) < 0.01) m.level = m.speed = 0;
     }
+    lampPeak = Math.max(lampPeak, (tap ?? m).envelope);
     if (!analog.hidden) paintNeedle(m);
     if (!display.hidden) paintBars(m);
     if (m.level || m.speed || m.held || m.envelope) moving = true;
   }
-  recorder.level(live ? Math.max(channels[0].envelope, channels[1].envelope) * vuFactor : 0);
+  recorder.level(live ? lampPeak * vuFactor : 0);
   vuFrame = live || moving ? requestAnimationFrame(renderVU) : 0;
 }
 
@@ -233,12 +253,15 @@ function paintBars(m) {
   m.lit = count;
   m.marker = marker;
 }
-function driveBars(m, peak, dt, live) {
+function updateEnvelope(m, peak, dt, live) {
   // Fast rise, logarithmic release and a brief, fading peak memory per channel.
   const input = peak / 10 ** (-16 / 20);
   const rise = 1 - Math.exp(-dt / 0.007);
   if (input > m.envelope) m.envelope += (input - m.envelope) * rise;
   else m.envelope = Math.max(input, m.envelope * Math.exp(-dt * (live ? 3.9 : 10)));
+}
+function driveBars(m, peak, dt, live) {
+  updateEnvelope(m, peak, dt, live);
   if (m.envelope >= m.held) {
     m.held = m.envelope;
     m.hold = 0.32;
