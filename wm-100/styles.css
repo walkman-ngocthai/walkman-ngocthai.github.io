@@ -19,9 +19,9 @@ body.wm100 .machine :is(.original,.backcase) {
   filter: none;
   border-radius: 0;
   box-shadow: none;
-  background: url(front-logos.svg?v=23) center / contain no-repeat, url(front.png?v=dolby2) center / contain no-repeat;
+  background: url(../rendered/100-front.webp?v=flat1) center / contain no-repeat;
 }
-body.wm100 .machine .backcase { background-image: url(back-logo.svg?v=23), url(back.png); }
+body.wm100 .machine .backcase { background-image: url(../rendered/100-back.webp?v=flat1); }
 body.wm100 .original::after { content: none; }
 body.wm100 .backcase::before { content: none; }
 body.wm100 .original > svg {
