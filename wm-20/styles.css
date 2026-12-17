@@ -58,6 +58,7 @@ body.wm20 .photo .cassette {
   transform-origin: center;
 }
 body.wm20 .photo .sonySticker {
+  position: absolute; pointer-events: none;
   left: 12.75%;
   top: 59.45%;
   width: 14.45%;
@@ -174,7 +175,7 @@ body.wm20 .backcase::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: url(back.png?v=rear1) center / 100% 100% no-repeat;
+  background: url(../rendered/20-back.webp) center / 100% 100% no-repeat;
 }
 
 /* The WM-20 has a rectangular body, exposed keys and a front window. */
