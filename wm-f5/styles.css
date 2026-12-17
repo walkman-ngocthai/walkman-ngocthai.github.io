@@ -2,14 +2,14 @@
 body.f5 .machine { aspect-ratio: 562 / 710; }
 body.f5 .machine::before { inset: 5% 5% 1%; border-radius: 5%; }
 body.f5 .original, body.f5 .backcase {
-  background: url(front-logos.svg?v=23) center / contain no-repeat, url(front.png) center / contain no-repeat;
+  background: url(../rendered/f5-front.webp?v=flat1) center / contain no-repeat;
   box-shadow: none;
   border-radius: 0;
   filter: none;
 }
 body.f5 .original::after, body.f5 .backcase::before { content: none; }
 body.f5 .backcase {
-  background-image: url(back-logo.svg?v=23), url(back.png);
+  background-image: url(../rendered/f5-back.webp?v=flat1);
   aspect-ratio: 720 / 610;
   width: min(128%, 47vw);
   filter: drop-shadow(2px 10px 9px #25160036);

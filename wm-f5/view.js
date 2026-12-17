@@ -28,7 +28,9 @@
     <div class="backcase" aria-hidden="true" role="img" aria-label="WM-F5 cassette window">
       <svg class="f5-art" viewBox="0 0 720 610" aria-hidden="true">
         <g id="f5Cassette"></g>
-        <g id="f5Decal" transform="translate(226 288) rotate(-90) scale(.215) translate(-80 -933)" opacity=".94"></g>
+        <image href="rendered/f5-sticker.png" x="35" y="894" width="372" height="409"
+          transform="translate(226 288) rotate(-90) scale(.215) translate(-80 -933)" opacity=".94"/>
+
       </svg>
     </div>
   </template>
@@ -59,11 +61,4 @@
 
   const f5 = document.querySelector('#f5Model').content;
   f5.querySelector('#f5Cassette').append(tape);
-  // Use the WM-20 vector dots and hand-drawn lettering, printed vertically in red.
-  const decal = document.querySelector("#otherModel").content.querySelector(`g[aria-label="It's a Sony"]`).cloneNode(true);
-  const [dots, lettering] = decal.querySelectorAll(':scope > g');
-  dots.setAttribute('fill', '#ff4535');
-  lettering.setAttribute('stroke', '#fd4336');
-  lettering.setAttribute('stroke-width', '5');
-  f5.querySelector('#f5Decal').append(dots, lettering);
 })();
