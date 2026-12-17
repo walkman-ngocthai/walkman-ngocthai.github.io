@@ -68,8 +68,8 @@
 
   const f5 = document.querySelector('#f5Model').content;
   f5.querySelector('#f5Cassette').append(tape);
-  // Use the DD vector dots and hand-drawn lettering, printed vertically in red.
-  const decal = document.querySelector(`.original g[aria-label="It's a Sony"]`).cloneNode(true);
+  // Use the WM-20 vector dots and hand-drawn lettering, printed vertically in red.
+  const decal = document.querySelector("#otherModel").content.querySelector(`g[aria-label="It's a Sony"]`).cloneNode(true);
   const [dots, lettering] = decal.querySelectorAll(':scope > g');
   dots.setAttribute('fill', '#ff4535');
   lettering.setAttribute('stroke', '#fd4336');
