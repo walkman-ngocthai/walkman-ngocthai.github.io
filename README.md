@@ -453,7 +453,7 @@ Có thể bấm hoặc kéo công tắc. Mã giữ con trỏ, bỏ qua chuyển 
 
 **TAPE COUNTER** đếm vòng cuộn thu mô phỏng, không tính số giây. `turns()` suy ra số vòng từ vị trí bài và bán kính cuộn. `paint()` hiển thị ba trống số trong khoảng 000–999. Hàng đơn vị di chuyển liên tục, các hàng cao hơn bắt đầu chuyển ở phần cuối chu kỳ 9 sang 0. Nút reset nằm bên phải chữ số cuối trên D3 và phía dưới trên D6C. Reset ghi mốc vòng hiện tại vào `origin`, cho ba trống về 000 với thời gian hơi lệch nhau và không đổi vị trí nhạc. Tua ngược qua mốc 000 có thể đưa số về 999. Khi đổi bài, mốc được khởi tạo lại.
 
-**Năm đèn mức tín hiệu** dùng giá trị lớn hơn của hai kênh sau khi chỉnh độ nhạy. Hàm `level()` giảm thêm 5 dB riêng cho đèn rồi so với −10, −5, 0, +3 và +6 dB. Thay đổi phần giảm riêng này không đổi thang kim Analog.
+**Năm đèn PEAK trên WM-D3 và WM-D6C** lấy mức cao hơn của hai kênh. Hệ số cố định `recorderFactor` tương ứng −7 dB giữ nguyên độ nhạy mặc định trước đây. Thanh VU sensitivity chỉ điều chỉnh đồng hồ Analog và VFD bên ngoài. Hàm `level()` giảm thêm 5 dB riêng cho đèn rồi so với −10, −5, 0, +3 và +6 dB. Thay đổi phần giảm riêng này không đổi thang kim Analog.
 
 ### Các vùng bấm riêng của WM-D6C
 
