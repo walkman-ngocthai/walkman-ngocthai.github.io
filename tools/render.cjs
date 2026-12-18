@@ -11,10 +11,10 @@ const server = http.createServer((req, res) => {
   res.setHeader('Cache-Control','no-store');
   if (req.headers.host !== origin.slice(7)) return res.writeHead(403).end();
   if (!file) return res.end(fs.readFileSync(path.join(__dirname,'render.html')));
-  if (req.method === 'GET' && /^(wm-[a-z0-9]+|cassette)\/[a-z0-9-]+\.(png|svg)$/.test(file)) {
+  if (req.method === 'GET' && /^(wm-[a-z0-9]+|cassette)\/[a-z0-9-]+\.(png|jpg|svg)$/.test(file)) {
     const source = path.join(root,file);
     if (!fs.existsSync(source)) return res.writeHead(404).end();
-    res.setHeader('Content-Type',file.endsWith('.svg') ? 'image/svg+xml' : 'image/png');
+    res.setHeader('Content-Type',file.endsWith('.svg') ? 'image/svg+xml' : file.endsWith('.jpg') ? 'image/jpeg' : 'image/png');
     return res.end(fs.readFileSync(source));
   }
   if (req.method === 'POST' && req.headers.origin === origin &&

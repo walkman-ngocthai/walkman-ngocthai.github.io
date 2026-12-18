@@ -1,5 +1,5 @@
 <!doctype html><meta charset="utf-8"><title>Walkman artwork build</title>
-<button>Render decks</button><pre></pre><main></main>
+<button>Render decks</button> <button id="wm2">Render WM-2</button><pre></pre><main></main>
 <script>
 const statusBox = document.querySelector('pre');
 const load = async src => {
@@ -125,8 +125,129 @@ function matchPaint(ctx,id,face='back') {
   }
   ctx.putImageData(pixels,0,0);
 }
+// Sample only the volume dial. The oblique photo also contains shadows
+// and key edges that would otherwise be visible beneath the live caps.
+async function wm2Dial(ctx){
+  const photo=await load('wm-2/keys.jpg');
+  const scale=ctx.canvas.width/536;
+  const k=.1275*scale, radius=414;
+  const size=Math.round(2*radius*k);
+  const layer=surface(size,size);
+  layer.imageSmoothingQuality='high';
+  layer.drawImage(photo,2155-radius,582-radius,2*radius,2*radius,0,0,size,size);
+  const img=layer.getImageData(0,0,size,size);
+  const d=img.data;
+  for(let i=0;i<d.length;i+=4){
+    const x=i/4%size+.5-size/2, y=Math.floor(i/4/size)+.5-size/2;
+    const alpha=Math.max(0,Math.min(1,(size/2-Math.hypot(x,y))/(9*k)));
+    d[i+3]=255*alpha;
+    const v=(d[i]+2*d[i+1]+d[i+2])/4;
+    const base=.79*v+Math.max(0,v-239)*2.6;
+    const tone=base+(v-base)*alpha*.5;
+    d[i]=tone;d[i+1]=tone-1;d[i+2]=tone+9;
+  }
+  layer.putImageData(img,0,0);
+  ctx.drawImage(layer.canvas,Math.round(181*scale+2155*k-size/2),Math.round(-16*scale+582*k-size/2));
+}
+// Relative reflectance sampled across the pressed metal in wm-2/keys.jpg.
+// One sample per artwork unit, from the lip inwards. The lower bend has
+// a much narrower dark band and a bright return where it meets the floor.
+const wm2Upper = [1,.60,.27,.18,.19,.25,.34,.46,.57,.66,.78,.88,.94,.97,.98];
+const wm2End   = [1,.39,.18,.17,.21,.27,.36,.52,.73,.91,.98,1,1,.99,.98];
+const wm2Lower = [1,.34,.22,.27,.39,.62,.93,1.19,1.15,1.05,1,.99,.98,.98,.98];
+// Cap centres and dimensions match the moving parts in wm-2/view.js.
+const wm2Caps=[[-35,212,29,29],[43,212,29,29],[-101,286,120,38],[8,357,105,26]];
+const wm2Cos=Math.cos(40.5*Math.PI/180), wm2Sin=Math.sin(40.5*Math.PI/180);
+function wm2Well(x,y){
+  // Undo the artwork transform. Each straight wall continues tangentially
+  // around the rounded end, with no translated copy of a key or its shadow.
+  const u=(x-181)*wm2Cos-(y+16)*wm2Sin;
+  const v=(x-181)*wm2Sin+(y+16)*wm2Cos;
+  if(u>87 || v<180 || v>389) return 1;
+  const row=v<249 ? 212 : v<322 ? 286 : 357;
+  const end=row===286 ? -146 : -46;
+  const dy=v-row, r=Math.hypot(Math.min(0,u-end),dy);
+  const depth=31-r;
+  if(depth<=0) return 1;
+  // The socket meets the floor in a small rolled edge. Keep this transition
+  // outside the live socket and vary the reflection around its perimeter.
+  let contact=1;
+  const [cx,,w,h]=wm2Caps[row===212 ? (u<4 ? 0 : 1) : row===286 ? 2 : 3];
+  const distance=Math.hypot(Math.max(0,Math.abs(u-cx)-(w-h)/2),dy);
+  const gap=distance-h/2-3;
+  if(gap<7 && gap>-.5){
+    const normal=dy/distance;
+    const reflection=Math.exp(-(((gap-1.6)/.84)**2));
+    contact=1-(.64+.15*normal)*Math.exp(-Math.max(gap,0)/1.65)
+      +(.22-.28*normal)*reflection;
+  }
+  if(depth>=14) return .98*contact;
+  const wall=dy<0?wm2Upper:wm2Lower;
+  const t=dy/r, weight=t*t;
+  const i=Math.floor(depth), f=depth-i;
+  const side=wall[i]+f*(wall[i+1]-wall[i]);
+  const cap=wm2End[i]+f*(wm2End[i+1]-wm2End[i]);
+  return (cap+weight*(side-cap))*contact;
+}
+async function renderWM2(){
+  for(const face of ['front','back']){
+    const art=await vector('wm-2/case.svg',face==='front'?3:2,s=>face==='back'?s.replaceAll('#rear:target','#rear'):s);
+    const c=surface(art.width,art.height);
+    c.drawImage(art,0,0);
+    // Identical fine powder-coat grain on the two silver panels.
+    const p=c.getImageData(0,0,art.width,art.height);
+    const scale=art.width/536;
+    let seed=1979;
+    for(let i=0;i<p.data.length;i+=4){
+      const v=p.data[i];
+      if(v<110||v>211||!p.data[i+3])continue;
+      seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+      const grain=((seed>>>24)-127.5)*.135;
+      // Only silver paint passes the range check, keeping legends and ribs intact.
+      const x=(i/4%art.width+.5)/scale, y=(Math.floor(i/4/art.width)+.5)/scale;
+      const light=face==='front' && x>200 && y<365 ? wm2Well(x,y) : 1;
+      for(let j=0;j<3;j++)p.data[i+j]=(p.data[i+j]+grain)*light;
+    }
+    c.putImageData(p,0,0);
+    if(face==='back'){
+      const rear=surface(art.height,art.width);
+      rear.translate(0,art.width);
+      rear.rotate(-Math.PI/2);
+      rear.drawImage(c.canvas,0,0);
+      await save(rear,'wm2-back.webp');
+      continue;
+    }
+    await wm2Dial(c);
+    await save(c,'wm2-front.webp');
+    // Only the small menu thumbnail needs static keys.
+    const icon=surface(83,114);
+    icon.imageSmoothingQuality='high';
+    icon.drawImage(c.canvas,0,0,83,114);
+    icon.scale(83/536,114/735);
+    icon.translate(181,-16);
+    icon.rotate(-40.5*Math.PI/180);
+    for(const [x,y,w,h] of wm2Caps){
+      icon.beginPath();
+      icon.roundRect(x-w/2,y-h/2,w,h,h/2);
+      icon.strokeStyle='#15151c';
+      icon.lineWidth=6;
+      icon.stroke();
+      icon.fillStyle='#d7d6e1';
+      icon.fill();
+    }
+    icon.beginPath();icon.arc(-142,286,14,0,2*Math.PI);
+    icon.fillStyle='#00883a';icon.fill();
+    await save(icon,'wm2-icon.webp');
+  }
+}
+document.querySelector('#wm2').onclick=async()=>{
+  document.querySelector('main').replaceChildren();
+  await renderWM2();
+  statusBox.textContent='Complete: 3 files';
+};
 async function build(){
   document.querySelector('main').replaceChildren();
+  await renderWM2();
   const dd=await load('wm-dd/front.png');
   await raster('cassette/reel.svg','wheel.png',2,s=>s.replace('<use href="#bearing"/>',''));
   await raster('cassette/reel.svg','bearing.png',3,s=>s.replace('-174 -174 348 348','-32 -32 64 64').replace('<use href="#tdkWheel"/>',''));
