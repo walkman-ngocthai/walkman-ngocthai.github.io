@@ -55,19 +55,19 @@ document.querySelectorAll('.glass-action').forEach(LiquidGlass.button);
 const modelMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const wm3Sounds = makeKeySounds({play:'wm-3/play.wav', stop:'wm-3/stop.wav', wind:'wm-3/wind.wav'});
 const models = [
-  { name: 'WM-DD', body: new DocumentFragment(), icons: new DocumentFragment(), sounds: ddSounds },
-  { name: 'WM-2', body: $('#wm2Model').content, icons: $('#wm2Icons').content, sounds: ddSounds },
-  { name: 'WM-20', body: $('#otherModel').content, icons: $('#otherIcons').content, sounds: wm20Sounds, frontTape: true },
-  { name: 'WM-F5', body: $('#f5Model').content, icons: $('#f5Icons').content, sounds: ddSounds },
-  { name: 'TPS-L2', body: $('#tpsL2Model').content, icons: $('#tpsL2Icons').content,
+  { name: 'WM-DD', year: 1982, body: new DocumentFragment(), icons: new DocumentFragment(), sounds: ddSounds },
+  { name: 'WM-2', year: 1981, body: $('#wm2Model').content, icons: $('#wm2Icons').content, sounds: ddSounds },
+  { name: 'WM-F5', year: 1983, body: $('#f5Model').content, icons: $('#f5Icons').content, sounds: ddSounds },
+  { name: 'WM-20', year: 1983, body: $('#otherModel').content, icons: $('#otherIcons').content, sounds: wm20Sounds, frontTape: true },
+  { name: 'TPS-L2', year: 1979, body: $('#tpsL2Model').content, icons: $('#tpsL2Icons').content,
     sounds: wm3Sounds, frontTape:true },
-  { name: 'WM-3', body: $('#wm3Model').content, icons: $('#wm3Icons').content,
+  { name: 'WM-3', year: 1981, body: $('#wm3Model').content, icons: $('#wm3Icons').content,
     sounds: wm3Sounds, frontTape:true },
-  { name: 'WM-50', body: $('#wm50Model').content, icons: $('#wm50Icons').content, sounds: wm20Sounds, frontTape: true },
-  { name: 'WM-100', body: $('#wm100Model').content, icons: $('#wm100Icons').content, sounds: wm20Sounds, frontTape: true, clockwise: true },
-  { name: 'WM-D3', body: $('#d3Model').content, icons: $('#d3Icons').content, sounds: ddSounds },
-  { name: 'WM-D6C', body: $('#d6cModel').content, icons: $('#d6cIcons').content, sounds: { ...ddSounds, play: wm3Sounds.play }, frontTape: true },
-];
+  { name: 'WM-50', year: 1985, body: $('#wm50Model').content, icons: $('#wm50Icons').content, sounds: wm20Sounds, frontTape: true },
+  { name: 'WM-100', year: 1986, body: $('#wm100Model').content, icons: $('#wm100Icons').content, sounds: wm20Sounds, frontTape: true, clockwise: true },
+  { name: 'WM-D3', year: 1985, body: $('#d3Model').content, icons: $('#d3Icons').content, sounds: ddSounds },
+  { name: 'WM-D6C', year: 1984, body: $('#d6cModel').content, icons: $('#d6cIcons').content, sounds: { ...ddSounds, play: wm3Sounds.play }, frontTape: true },
+].sort((a, b) => a.year - b.year);
 // Detect proximity without expanding the hit area over the transport controls.
 const mouseHover = matchMedia('(hover: hover) and (pointer: fine)');
 let arrowFrame = 0;
@@ -99,7 +99,8 @@ for (const model of models) {
     toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
   };
 }
-let modelIndex = 0;
+// WM-DD is already mounted in index.html, regardless of menu order.
+let modelIndex = models.findIndex(model => model.name === 'WM-DD');
 connectLidGestures(deck, () => models[modelIndex].lid);
 bindTape();
 connectTape();

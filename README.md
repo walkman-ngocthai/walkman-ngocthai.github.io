@@ -27,6 +27,8 @@ Walkman Player mô phỏng mười máy cassette Sony trên trình duyệt. Bạ
 
 Lần đầu mở trang, bạn sẽ thấy **WM-DD · Front**, đồng hồ **Analog**, độ nhạy **−7 dB** và bài *Complicated Heart* của Michael Learns to Rock. Nhấn PLAY để bắt đầu. Trang lấy giao diện sáng hoặc tối theo trình duyệt. Tải lại trang sẽ khởi tạo phiên mới, kể cả bài mẫu và các giá trị mặc định.
 
+Menu chọn máy xếp 10 mẫu theo năm ra mắt, từ **TPS-L2** đến **WM-100**. Khi mở hoặc tải lại trang, dấu chọn nằm ở **WM-DD**, dòng thứ tư.
+
 Trên **WM-2**, nhấn **FWD** có chấm xanh để phát nhạc. Vùng bấm của **FWD** và **STOP** bám theo góc nghiêng của phím. Hai nút tua **FF** và **REW** có vùng bấm tròn riêng, chừa khoảng trống ở giữa để tránh tua nhầm. Chọn **Back** có biểu tượng máy nằm ngang rồi bấm cửa sổ băng để phát hoặc dừng.
 
 Trên màn hình cảm ứng, **WM-DD** chỉ làm nổi phím trong lúc chạm. Trên **WM-2**, hiệu ứng ôm theo hai đầu bo tròn của FWD và STOP, còn FF và REW có hiệu ứng hình tròn. Vùng nhận chạm vẫn rộng hơn phần được tô để bạn dễ bấm.
@@ -513,7 +515,7 @@ Khi kiểm tra, hãy so sánh các vùng sơn trống ở hai mặt trong cùng 
 | --- | --- |
 | Đổi tên thẻ trình duyệt hoặc dòng cuối trang | Sửa `<title>` hoặc `<footer>` trong `index.html`. |
 | Đổi bài mẫu | Đặt tệp mới trong `music/`, cập nhật đường dẫn và đuôi tệp trong `demo.js`, rồi sửa tên bài, nghệ sĩ và album trong `index.html`. |
-| Đổi máy mặc định | WM-DD đang nằm sẵn trong DOM. Cần đồng bộ thân máy, biểu tượng, tên, `modelIndex` và âm phím. Chỉ đổi chỉ số sẽ làm trạng thái khác hình đang hiện. |
+| Đổi máy mặc định | Trong [controls.js](controls.js), danh sách được sắp theo `year` rồi tìm WM-DD theo tên. Mặt máy WM-DD có sẵn trong DOM. Cần đồng bộ thân máy, biểu tượng, tên, `modelIndex` và âm phím. Chỉ đổi chỉ số sẽ làm trạng thái khác hình đang hiện. |
 | Sắp xếp menu máy | Sửa thứ tự trong `models` ở `controls.js`, chú ý máy đang gắn lúc khởi động. Giữ thứ tự phụ thuộc script trong HTML. |
 | Đổi vị trí nút hoặc kích thước một máy | Mở `styles.css` của máy đó. Kiểm tra vùng bấm thật lẫn hình phím ở cả hai mặt. |
 | Đổi âm thanh phím | Kiểm tra `ddSounds`, `wm20Sounds` trong `player.js` và trường `sounds` của từng máy. Thay WAV chung ảnh hưởng mọi máy dùng nó. |
@@ -543,7 +545,7 @@ Trang công khai lấy mã từ nhánh `main` của kho liên kết ở đầu t
 - [ ] Mở phiên mới qua HTTP, kiểm tra WM-DD, Front, bài mẫu, Analog và −7 dB.
 - [ ] Trên Safari iPhone, tải lại trang và kéo bài mẫu đến 02:04 trước lần nhấn PLAY đầu tiên. Xác nhận tiếng nhạc đúng đoạn, thời gian tăng qua 02:05 và trạng thái chuyển từ Starting sang Playing. Thử thêm một lần bằng cửa sổ băng sau khi tải lại.
 - [ ] Nhấn PLAY rồi STOP ngay trong tiếng phím. Nhạc không được tự bật sau khi đã dừng.
-- [ ] Thử lần lượt WM-DD → WM-2 → WM-20 → WM-F5 → TPS-L2 → WM-3 → WM-50 → WM-100 → WM-D3 → WM-D6C. Đổi mặt, bấm cửa sổ và thử cả hai hướng tua trên mỗi máy.
+- [ ] Thử lần lượt TPS-L2 → WM-2 → WM-3 → WM-DD → WM-F5 → WM-20 → WM-D6C → WM-50 → WM-D3 → WM-100. Đổi mặt, bấm cửa sổ và thử cả hai hướng tua trên mỗi máy.
 - [ ] Trên WM-2, thử bấm vào tâm và sát mép FWD, STOP, FF và REW bằng chuột và màn hình cảm ứng. Bấm giữa FF và REW không được kích hoạt tua. Kiểm tra biểu tượng Back nằm ngang và thử phát qua cửa sổ băng ở mặt sau.
 - [ ] Trên điện thoại, nhấn rồi nhả STOP trên WM-DD và WM-2. Kiểm tra vùng sáng biến mất khi nhấc tay. Trên WM-2, hiệu ứng phải nằm trong hốc từng phím.
 - [ ] Kiểm tra băng ở đầu, giữa và cuối bài. Ở giữa bài hai cuộn có bán kính bằng nhau. Quan sát cả kim khi băng đang quay, sau khi đổi máy và khi trở về từ thẻ khác.
