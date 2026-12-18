@@ -27,6 +27,24 @@ body.wm2 main:not(.rear) .transport button {
   rotate:-40.5deg;
   background:transparent;
   height:8%;
+  -webkit-tap-highlight-color:transparent;
+}
+/* Keep touch feedback inside each recess without shrinking the hit target. */
+body.wm2 main:not(.rear) .transport button::after {
+  content:"";
+  position:absolute;
+  inset:8% 2%;
+  border-radius:999px;
+  background:rgba(20,18,33,.1);
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .12s;
+}
+body.wm2 main:not(.rear) #stop::after { inset:16% 2.5%; }
+body.wm2 main:not(.rear) :is(#ff, #rew)::after { inset:21%; }
+body.wm2 main:not(.rear) .transport button:active::after {
+  opacity:1;
+  transition:none;
 }
 body.wm2 main:not(.rear) :is(#ff, #rew) {
   width:13.43%;
