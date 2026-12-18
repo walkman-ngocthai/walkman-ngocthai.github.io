@@ -25,7 +25,9 @@ Walkman Player mô phỏng mười máy cassette Sony trên trình duyệt. Bạ
 <a id="su-dung"></a>
 ## 1. Cách sử dụng
 
-Lần đầu mở trang, bạn sẽ thấy **WM-DD · Front**, đồng hồ **Analog**, độ nhạy **−7 dB** và bài *Complicated Heart* của Michael Learns to Rock. Nhấn PLAY để bắt đầu. Trên **WM-2**, phím phát nhạc ghi **FWD** và có chấm xanh. Chọn **Back** để xem băng nằm ngang rồi bấm cửa sổ băng để phát hoặc dừng. Trang lấy giao diện sáng hoặc tối theo trình duyệt. Tải lại trang sẽ khởi tạo phiên mới, kể cả bài mẫu và các giá trị mặc định.
+Lần đầu mở trang, bạn sẽ thấy **WM-DD · Front**, đồng hồ **Analog**, độ nhạy **−7 dB** và bài *Complicated Heart* của Michael Learns to Rock. Nhấn PLAY để bắt đầu. Trang lấy giao diện sáng hoặc tối theo trình duyệt. Tải lại trang sẽ khởi tạo phiên mới, kể cả bài mẫu và các giá trị mặc định.
+
+Trên **WM-2**, nhấn **FWD** có chấm xanh để phát nhạc. Vùng bấm của **FWD** và **STOP** bám theo góc nghiêng của phím. Hai nút tua **FF** và **REW** có vùng bấm tròn riêng, chừa khoảng trống ở giữa để tránh tua nhầm. Chọn **Back** có biểu tượng máy nằm ngang rồi bấm cửa sổ băng để phát hoặc dừng.
 
 | Bạn muốn | Thao tác |
 | --- | --- |
@@ -540,7 +542,7 @@ Trang công khai lấy mã từ nhánh `main` của kho liên kết ở đầu t
 - [ ] Trên Safari iPhone, tải lại trang và kéo bài mẫu đến 02:04 trước lần nhấn PLAY đầu tiên. Xác nhận tiếng nhạc đúng đoạn, thời gian tăng qua 02:05 và trạng thái chuyển từ Starting sang Playing. Thử thêm một lần bằng cửa sổ băng sau khi tải lại.
 - [ ] Nhấn PLAY rồi STOP ngay trong tiếng phím. Nhạc không được tự bật sau khi đã dừng.
 - [ ] Thử lần lượt WM-DD → WM-2 → WM-20 → WM-F5 → TPS-L2 → WM-3 → WM-50 → WM-100 → WM-D3 → WM-D6C. Đổi mặt, bấm cửa sổ và thử cả hai hướng tua trên mỗi máy.
-- [ ] Trên WM-2, thử FWD, STOP, FF và REW. Kiểm tra tâm phím khi nhấn và nhả, sau đó lật sang mặt sau và thử phát bằng cửa sổ băng.
+- [ ] Trên WM-2, thử bấm vào tâm và sát mép FWD, STOP, FF và REW bằng chuột và màn hình cảm ứng. Bấm giữa FF và REW không được kích hoạt tua. Kiểm tra biểu tượng Back nằm ngang và thử phát qua cửa sổ băng ở mặt sau.
 - [ ] Kiểm tra băng ở đầu, giữa và cuối bài. Ở giữa bài hai cuộn có bán kính bằng nhau. Quan sát cả kim khi băng đang quay, sau khi đổi máy và khi trở về từ thẻ khác.
 - [ ] Thử STOP/EJECT ở cạnh WM-3 và trên bảng. Kéo từng kênh âm lượng, đổi máy và kiểm tra lại âm thanh hai bên.
 - [ ] Mở và thu bảng WM-D6C trên điện thoại khi đang phát. Kiểm tra mũi tên không chạm VU và nhạc vẫn liên tục.
