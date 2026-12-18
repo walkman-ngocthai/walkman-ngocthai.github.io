@@ -1,35 +1,34 @@
-// Use the same tag reader and playback path for the demo and imported files.
+// Use the first-paint labels even before the media server responds.
 const demoDownload = new AbortController();
 let demoTrack = null;
 
-async function installDemo() {
+function installDemo() {
+  const title = $('#song').textContent;
+  const artist = $('#artist').textContent;
+  const album = $('#album').textContent;
   const src = 'music/complicated-heart.m4a';
-  const name = 'Michael Learns to Rock – Complicated Heart.m4a';
-  const { signal } = demoDownload;
-  if (location.protocol === 'file:' && !src.startsWith('data:')) {
-    // Local file URLs can play media even when the browser blocks reading its bytes.
-    demoTrack = { name, src };
-    tagCache.set(
-      demoTrack,
-      Promise.resolve({
-        title: 'Complicated Heart',
-        artist: 'Michael Learns to Rock',
-        album: 'Michael Learns to Rock: Greatest Hits',
-      }),
-    );
-  } else {
-    try {
-      const response = await fetch(src, { signal });
-      if (!response.ok) throw new Error('Demo not found');
-      const blob = await response.blob();
-      if (signal.aborted) return;
-      demoTrack = new File([blob], name, { type: 'audio/mp4' });
-    } catch {
-      if (!signal.aborted) label('Add music from your device');
-      return;
-    }
-  }
+  let reverseFile;
+  demoTrack = {
+    name: artist + ' – ' + title + '.m4a',
+    src,
+    // Forward playback streams directly. Only reverse decoding needs all bytes.
+    async arrayBuffer() {
+      if (location.protocol === 'file:') throw new Error('Reverse audio requires HTTP');
+      reverseFile ??= fetch(src, { signal: demoDownload.signal })
+        .then(response => {
+          if (!response.ok) throw new Error('Demo not available');
+          return response.blob();
+        })
+        .catch(error => {
+          reverseFile = null;
+          throw error;
+        });
+      return (await reverseFile).arrayBuffer();
+    },
+  };
+  tagCache.set(demoTrack, Promise.resolve({ title, artist, album }));
   songs.push(demoTrack);
+  audio.preload = 'auto';
   load(0, false);
 }
 installDemo();

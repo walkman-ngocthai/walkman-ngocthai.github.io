@@ -60,7 +60,7 @@ Mở [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Nhấn Ctrl+C trong Termi
 
 - Website là tập hợp tệp tĩnh. Python 3 trong ví dụ chỉ phục vụ tệp trên máy cá nhân. Không cần cơ sở dữ liệu, tài khoản nghe nhạc hay bước cài thư viện npm.
 - Giữ nguyên cấu trúc thư mục và chữ hoa, chữ thường trong đường dẫn. Chỉ sao chép mỗi HTML sẽ làm thiếu giao diện, mã điều khiển và âm thanh.
-- Có thể mở trực tiếp bằng `file://` để xem nhanh. Khi đó bài mẫu dùng thông tin dự phòng. Trình phát bỏ qua việc đưa nguồn âm thanh dạng `file:` vào Web Audio để tránh mất tiếng. Hãy dùng HTTP để thử VU và âm thanh tua ngược của bài mẫu.
+- Có thể mở trực tiếp bằng `file://` để xem nhanh. Trình phát bỏ qua việc đưa nguồn âm thanh dạng `file:` vào Web Audio để tránh mất tiếng. Hãy dùng HTTP để thử VU và âm thanh tua ngược của bài mẫu.
 - Chỉ cần Node.js khi muốn tạo lại mã đồ họa băng sau khi sửa SVG. Tệp tạo sẵn đã có trong kho.
 
 <a id="luong"></a>
@@ -108,7 +108,7 @@ Các thẻ script là **script cổ điển** dùng chung phạm vi toàn trang.
 | [player.js](player.js) | Trạng thái bài và âm thanh. `load()`, `play()`, `stopMusic()`, `beginWind()`, `releaseWind()` điều khiển phát. `importMusic()` nhập nhạc, `render()` dựng danh sách, `update()` và `draw()` cập nhật thời gian và tiến trình. |
 | [metadata.js](metadata.js) | `readInfo()` đọc dữ liệu nhị phân của tệp. `showInfo()` chọn tên, nghệ sĩ, album để hiển thị và kiểm tra bài hiện hành trước khi áp dụng kết quả đọc bất đồng bộ. |
 | [playlist.js](playlist.js) | `reorderHandle()` tạo tay nắm. `positionTrack()` tính vị trí khi kéo. `moveTrack()` cập nhật thứ tự. `finishReorder()` hoàn tất hoặc hủy. Việc phát và xóa bài nằm trong `player.js`. |
-| [demo.js](demo.js) | Khai báo đường dẫn và tên bài mẫu, tải tệp qua HTTP hoặc dùng đường dẫn trực tiếp, xử lý tải thất bại và cho phép hủy bằng `AbortController`. |
+| [demo.js](demo.js) | Đưa bài mẫu vào playlist ngay khi khởi động, dùng thông tin có sẵn trong HTML và cho trình duyệt tải nhạc ngầm. |
 
 ### Khi đổi mặt hoặc đổi máy
 
@@ -220,13 +220,15 @@ Khi hệ thống bật **Reduce Motion**, mã bỏ qua chuyển động lò xo v
 
 ### Bài mẫu và tệp do bạn chọn
 
-[music/complicated-heart.m4a](music/complicated-heart.m4a) là tệp âm thanh riêng của bài mẫu. Qua HTTP, `installDemo()` dùng `fetch` để tải bài, lấy `Blob` và tạo một đối tượng `File`. Từ đây bài mẫu được đưa qua cùng bộ đọc thông tin và cùng đường phát với tệp người nghe chọn. Nếu tải thất bại, trang vẫn cho phép thêm nhạc từ thiết bị.
+Tên bài **Complicated Heart**, nghệ sĩ, album và số **1** trên nút playlist có sẵn trong [index.html](index.html). Khi khởi động, [demo.js](demo.js) dùng các thông tin này để tạo mục đầu tiên trong playlist rồi gán [tệp M4A](music/complicated-heart.m4a) trực tiếp cho trình phát. Bạn có thể mở playlist hoặc nhấn PLAY ngay cả khi mạng chậm.
+
+Trình duyệt tự tải nhạc ngầm theo `preload="auto"`. Tùy kết nối và chế độ tiết kiệm dữ liệu, bạn có thể phải đợi một chút để nghe tiếng sau khi nhấn PLAY. Thời lượng hiện khi trình duyệt đọc được thông tin âm thanh. Khi tua ngược có tiếng qua HTTP, trình phát mới yêu cầu toàn bộ dữ liệu để giải mã và đảo mẫu âm thanh.
 
 Khi bạn thêm nhạc, các bước sau diễn ra trong [player.js](player.js).
 
 1. **Nhận tệp.** Hai ô chọn tệp phục vụ chọn nhiều bài và chọn thư mục. Thả từ máy tính sử dụng `DataTransfer`. Trình duyệt có hỗ trợ đọc mục thư mục sẽ cho phép `readMusicEntry()` đi qua thư mục con và đọc nhiều đợt cho đến khi hết mục. Khi chọn thư mục, trang sắp xếp đường dẫn có xét phần số, để bài 2 đứng trước bài 10.
 2. **Lọc.** `isMusicFile()` bỏ tệp rỗng, tên bắt đầu bằng `._` và danh sách M3U, M3U8, PLS, CUE. Trang nhận MIME dạng `audio/*` hoặc phần mở rộng quen thuộc như MP3, M4A, AAC, WAV, FLAC, OGG, OPUS, AIFF, ALAC, WEBA và WMA. Trình duyệt vẫn cần hỗ trợ codec bên trong.
-3. **Thay bài mẫu.** Nếu không có tệp hợp lệ, menu báo lỗi và giữ bài mẫu. Khi có tệp phù hợp, `demoDownload.abort()` ngăn bài mẫu tải muộn chen vào danh sách. Nếu danh sách chỉ chứa demo, mã bỏ demo rồi thêm các bài mới. Những lần nhập tiếp theo nối vào cuối danh sách.
+3. **Thay bài mẫu.** Nếu không có tệp hợp lệ, menu báo lỗi và giữ bài mẫu. Khi có tệp phù hợp, `demoDownload.abort()` hủy yêu cầu tải dữ liệu tua ngược nếu có. Đổi nguồn âm thanh sẽ dừng tải bài mẫu. Nếu danh sách chỉ chứa demo, mã bỏ demo rồi thêm các bài mới. Những lần nhập tiếp theo nối vào cuối danh sách.
 4. **Quét thẻ.** Tối đa ba tác vụ đọc song song. Thanh tiến trình tính theo số tệp đã xử lý chia tổng số tệp, làm tròn xuống phần trăm nguyên. Ví dụ đã xử lý 3/4 tệp sẽ hiện 75% dù tệp cuối lớn hơn ba tệp đầu cộng lại. Đây là tiến độ đọc tại máy.
 5. **Mở bài.** `load()` tạo một địa chỉ tạm bằng `URL.createObjectURL()` nếu nguồn là tệp. Khi đổi bài, trang thu hồi địa chỉ `blob:` cũ, bỏ bộ đệm âm thanh đảo ngược và đặt lại góc khởi động của băng.
 
@@ -504,7 +506,7 @@ Khi kiểm tra, hãy so sánh các vùng sơn trống ở hai mặt trong cùng 
 | Nhu cầu | Nơi bắt đầu và các phần cần kiểm tra |
 | --- | --- |
 | Đổi tên thẻ trình duyệt hoặc dòng cuối trang | Sửa `<title>` hoặc `<footer>` trong `index.html`. |
-| Đổi bài mẫu | Đặt tệp mới trong `music/`, sửa `src`, `name`, MIME và thông tin dự phòng trong `demo.js`. Kiểm tra thẻ thật của tệp qua HTTP. |
+| Đổi bài mẫu | Đặt tệp mới trong `music/`, cập nhật đường dẫn và đuôi tệp trong `demo.js`, rồi sửa tên bài, nghệ sĩ và album trong `index.html`. |
 | Đổi máy mặc định | WM-DD đang nằm sẵn trong DOM. Cần đồng bộ thân máy, biểu tượng, tên, `modelIndex` và âm phím. Chỉ đổi chỉ số sẽ làm trạng thái khác hình đang hiện. |
 | Sắp xếp menu máy | Sửa thứ tự trong `models` ở `controls.js`, chú ý máy đang gắn lúc khởi động. Giữ thứ tự phụ thuộc script trong HTML. |
 | Đổi vị trí nút hoặc kích thước một máy | Mở `styles.css` của máy đó. Kiểm tra vùng bấm thật lẫn hình phím ở cả hai mặt. |
@@ -531,6 +533,7 @@ Trang công khai lấy mã từ nhánh `main` của kho liên kết ở đầu t
 
 ### Danh sách kiểm tra sau khi sửa
 
+- [ ] Giả lập mạng chậm, kiểm tra tên bài và playlist có một bài trước khi nhận dữ liệu nhạc. Nhập nhạc riêng trong lúc chờ và kiểm tra bài mẫu không xuất hiện lại.
 - [ ] Mở phiên mới qua HTTP, kiểm tra WM-DD, Front, bài mẫu, Analog và −7 dB.
 - [ ] Trên Safari iPhone, tải lại trang và kéo bài mẫu đến 02:04 trước lần nhấn PLAY đầu tiên. Xác nhận tiếng nhạc đúng đoạn, thời gian tăng qua 02:05 và trạng thái chuyển từ Starting sang Playing. Thử thêm một lần bằng cửa sổ băng sau khi tải lại.
 - [ ] Nhấn PLAY rồi STOP ngay trong tiếng phím. Nhạc không được tự bật sau khi đã dừng.

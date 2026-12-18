@@ -29,9 +29,9 @@
           id="queue" class="glass-action"
           aria-controls="playlist"
           aria-expanded="false"
-          aria-label="Playlist"
+          aria-label="Playlist, 1 track"
         >
-          <span aria-hidden="true"><b id="queueCount">0</b><svg viewBox="0 0 24 24">
+          <span aria-hidden="true"><b id="queueCount">1</b><svg viewBox="0 0 24 24">
             <path d="M3 5h17M3 11h11M3 17h7M18 18V10l4 1" />
             <ellipse cx="15.5" cy="18" rx="2.5" ry="2" fill="currentColor" /></svg
           ></span>
@@ -39,7 +39,7 @@
         <aside id="playlist" tabindex="-1" aria-label="Playlist" hidden>
           <div class="playlist-content">
             <div class="row">
-              <h2>Playlist <span id="trackCount">0</span></h2>
+              <h2>Playlist <span id="trackCount">1</span></h2>
             </div>
             <span id="orderHint" hidden>Drag or use the up and down arrow keys to reorder.</span>
             <span id="orderStatus" role="status" aria-live="polite"></span>
@@ -130,11 +130,11 @@
       <!-- Track information and meters -->
       <section>
         <header class="record" aria-live="polite">
-          <h1 id="song">No track selected</h1>
-          <div id="artist"></div>
-          <div id="album"></div>
+          <h1 id="song">Complicated Heart</h1>
+          <div id="artist">Michael Learns to Rock</div>
+          <div id="album">Michael Learns to Rock: Greatest Hits</div>
         </header>
-        <div class="meter-line"><p id="status" aria-live="polite">Add music from your device</p></div>
+        <div class="meter-line"><p id="status" aria-live="polite">Ready · Press PLAY to start</p></div>
         <div class="meter-bay">
           <template id="digitalView"></template>
           <template id="analogView"></template>
@@ -209,6 +209,6 @@
     <script src="liquid-glass.js?v=model-menu2"></script>
     <script src="cassette/lid.js?v=drag2"></script>
     <script src="controls.js?v=baked2"></script>
-    <script src="demo.js?v=audio1"></script>
+    <script src="demo.js?v=instant1"></script>
   </body>
 </html>
