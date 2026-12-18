@@ -37,8 +37,10 @@
   width: 25%;
   translate: -50% -50%;
 }
-.machine button:hover {
-  background: #ffffff12;
+@media (hover: hover) and (pointer: fine) {
+  .machine button:hover {
+    background: #ffffff12;
+  }
 }
 .machine button:active {
   background: #0003;
@@ -299,8 +301,10 @@
   height: 42px;
   border-radius: 50%;
 }
-.rear .machine .transport button:hover {
-  background: #8882;
+@media (hover: hover) and (pointer: fine) {
+  .rear .machine .transport button:hover {
+    background: #8882;
+  }
 }
 .rear .machine .transport button:active {
   transform: scale(0.9);
