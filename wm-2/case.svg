@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 536 735" font-family="Arial, Helvetica, sans-serif">
+<style>#rear:target ~ .front{display:none} #rear:target ~ .back{display:inline}</style>
+<g id="rear"/>
+<defs>
+  <linearGradient id="silver" x2="0" y2="1">
+    <stop stop-color="#c4c2cf"/><stop offset=".38" stop-color="#a9a9b1"/><stop offset="1" stop-color="#858493"/>
+  </linearGradient>
+  <linearGradient id="edge">
+    <stop stop-color="#51515a"/><stop offset=".009" stop-color="#50505a" stop-opacity=".23"/><stop offset=".018" stop-color="#50505a" stop-opacity="0"/>
+    <stop offset=".953" stop-color="#15151a" stop-opacity="0"/><stop offset=".992" stop-color="#2a2930" stop-opacity=".45"/><stop offset="1" stop-color="#22222a"/>
+  </linearGradient>
+  <linearGradient id="lip" x2="0" y2="1">
+    <stop stop-color="#71717a"/><stop offset=".004" stop-color="#fff" stop-opacity=".8"/><stop offset=".014" stop-color="#fff" stop-opacity="0"/>
+    <stop offset=".98" stop-color="#17171b" stop-opacity="0"/><stop offset=".995" stop-color="#292932" stop-opacity=".52"/><stop offset="1" stop-color="#dddde0"/>
+  </linearGradient>
+  <pattern id="rib" patternUnits="userSpaceOnUse" width="6" height="6">
+    <rect width="6" height="6" fill="#16161e"/><path d="M1 0V6" stroke="#393944" stroke-width="1.7"/><path d="M4 0V6" stroke="#08080c"/>
+  </pattern>
+  <pattern id="ridges" width="8" height="6.65" patternUnits="userSpaceOnUse">
+    <path d="M0 2H8" stroke="#33323d" stroke-opacity=".67" stroke-width="1.15"/>
+    <path d="M0 3.5H8" stroke="#fff" stroke-opacity=".65" stroke-width="1.15"/>
+  </pattern>
+  <linearGradient id="rearEdge">
+    <stop stop-color="#282831" stop-opacity=".74"/><stop offset=".013" stop-color="#282831" stop-opacity="0"/>
+    <stop offset=".987" stop-color="#282831" stop-opacity="0"/><stop offset="1" stop-color="#282831" stop-opacity=".74"/>
+  </linearGradient>
+  <linearGradient id="rolled" x2="0" y2="1">
+    <stop stop-color="#39383e"/><stop offset=".03" stop-color="#fff" stop-opacity=".53"/>
+    <stop offset=".06" stop-color="#fff" stop-opacity="0"/><stop offset=".95" stop-color="#fff" stop-opacity="0"/>
+    <stop offset=".97" stop-color="#fff" stop-opacity=".23"/><stop offset="1" stop-color="#191820" stop-opacity=".66"/>
+  </linearGradient>
+  <linearGradient id="trim" x2=".32" y2="1">
+    <stop stop-color="#484750"/><stop offset=".57" stop-color="#eeedf3"/><stop offset="1" stop-color="#63616c"/>
+  </linearGradient>
+  <radialGradient id="rivet" cx=".5" cy=".5" r=".5">
+    <stop stop-color="#6a5c59"/><stop offset=".57" stop-color="#746562"/>
+    <stop offset=".69" stop-color="#a2928b"/><stop offset=".82" stop-color="#635452"/>
+    <stop offset="1" stop-color="#443c3f"/>
+  </radialGradient>
+  <radialGradient id="batteryLens">
+    <stop stop-color="#504052"/><stop offset=".82" stop-color="#211421"/><stop offset="1" stop-color="#16121c"/>
+  </radialGradient>
+  <path id="body" d="M14 9H522Q535 9 535 22V721Q535 734 522 734H14Q1 734 1 721V22Q1 9 14 9Z"/>
+  <g id="logo" fill-rule="evenodd"><path d="M45 5Q46 2 48 2H50Q52 2 52 5V16Q52 18 50 18H47Q45 18 44 15C41 5 12 4 11 13C10 17 14 18 23 19L36 20C49 21 55 26 55 35C55 47 42 53 28 53Q16 53 8 49L6 52H3Q1 52 1 49V37Q1 35 3 35H6Q8 35 9 38C13 47 43 49 43 39C43 34 39 34 28 33L16 32C5 31 0 26 0 18C0 7 12 1 27 1Q37 1 45 5Z"/>
+<path fill-rule="evenodd" d="M96 0C114 0 127.5 11 127.5 27S114 54 96 54S64.5 43 64.5 27S78 0 96 0ZM96 7C85 7 78 15 78 27S85 47 96 47S114 39 114 27S107 7 96 7Z"/>
+<path d="M138 2H155Q158 2 160 4L184 29V11Q184 8 181 8H178Q176 8 176 5T179 2H197Q200 2 200 5T197 8H195Q192 8 192 11V49Q192 52 189 52H186Q184 52 182 50L152 17V43Q152 46 155 46H158Q160 46 160 49T157 52H138Q135 52 135 49T138 46H141Q144 46 144 43V11Q144 8 141 8H138Q135 8 135 5T138 2Z"/>
+<path d="M210 2H233Q236 2 236 5T233 8H231Q228 8 230 11L241 25L252 11Q254 8 251 8H250Q247 8 247 5T250 2H267Q270 2 270 5T267 8H265Q262 8 259 12L245 31V43Q245 46 249 46H250Q253 46 253 49T250 52H228Q225 52 225 49T228 46H230Q233 46 233 43V31L217 11Q215 8 212 8H210Q207 8 207 5T210 2Z"/>
+</g>
+  <g id="base"><use href="#body" fill="url(#silver)"/><use href="#body" fill="url(#edge)"/><use href="#body" fill="url(#lip)"/></g>
+  <radialGradient id="nub" cx=".31" cy=".22" r=".77">
+    <stop stop-color="#454551"/><stop offset=".42" stop-color="#21212b"/><stop offset="1" stop-color="#0c0c13"/>
+  </radialGradient>
+</defs>
+<g class="front">
+  <use href="#base"/>
+  <!-- Local axes match the live caps in view.js. -->
+  <g transform="translate(181 -16) rotate(-40.5)">
+    <!-- The stamped channels are shaded with the silver paint in renderWM2. -->
+    <g fill="#fafafd" font-size="13.5" text-anchor="middle">
+      <text x="-23" y="171">FF</text>
+      <text x="22" y="171">REW</text>
+      <path d="M-59 166l10-5.5v11ZM-47 166l10-5.5v11ZM69 166l-10-5.5v11ZM57 166l-10-5.5v11Z"/>
+      <path d="M-108 243l14-5.5v11Z"/>
+      <rect x="2" y="392" width="12" height="12"/>
+    </g>
+    <text x="10" y="290.5" text-anchor="middle" font-size="12.5" textLength="60" lengthAdjust="spacingAndGlyphs" fill="#393744">BATTERY</text>
+    <circle cx="59" cy="286" r="10" fill="url(#batteryLens)" stroke="#706f7b" stroke-width="1.2"/>
+  </g>
+  <path d="M323 9H522Q535 9 535 22V721Q535 734 522 734H506V231L323 30Z" fill="url(#rib)" stroke="#17171d" stroke-width="2"/>
+  <path d="M324 32L505 231V726" fill="none" stroke="#07070c" stroke-width="3"/>
+  <g transform="translate(355 28)">
+    <circle r="10" fill="#070710"/>
+    <circle r="8.5" fill="url(#nub)"/>
+  </g>
+  <use href="#logo" transform="translate(47 40) scale(.65 .57)" fill="#575760"/>
+  <use href="#logo" transform="translate(46 38) scale(.65 .57)" fill="#fafafa"/>
+  <text x="55" y="636" font-size="35" textLength="147" lengthAdjust="spacingAndGlyphs" fill="#fff">STEREO</text>
+<g transform="translate(55 644) scale(1.22 1.06)" fill="#f5f5f3" stroke="#f5f5f3" stroke-linejoin="round">
+ <g fill="none" stroke-width="9.6">
+ <path d="M5 1V42C5 57 26 57 26 42V1M26 42C26 57 47 57 47 42V1"/>
+ <path d="M63 57V23C63 -1 95 -1 95 23V57M244 57V23C244 -1 276 -1 276 23V57"/>
+ <path d="M111 1V48Q111 53 116 53H136M145 1V57M145 29H153Q172 29 172 9V1M153 29Q172 29 172 48V57"/>
+ <path d="M187 57V16C187 1 207.5 1 207.5 16V57M207.5 16C207.5 1 228 1 228 16V57M291 57V23C291 -1 320 -1 320 23V57"/>
+ </g>
+ <g stroke="none"><circle cx="79" cy="36" r="8.6"/><circle cx="260" cy="36" r="8.6"/></g>
+</g>
+
+</g>
+<g class="back" display="none">
+  <g transform="translate(536 0) rotate(90)">
+    <!-- Use a single landscape outline for the paint, grip and rolled edges. -->
+    <clipPath id="shellClip"><rect width="735" height="536" rx="13"/></clipPath>
+    <g clip-path="url(#shellClip)">
+      <rect width="735" height="536" fill="url(#silver)"/>
+      <rect y="456" width="735" height="80" fill="url(#ridges)"/>
+      <rect width="735" height="536" fill="url(#rearEdge)"/>
+      <rect width="735" height="536" fill="url(#rolled)"/>
+    </g>
+    <g transform="translate(321 480)">
+      <circle r="10.5" fill="#c5c1c4"/>
+      <circle r="9.7" fill="url(#rivet)" stroke="#393339" stroke-width="1"/>
+      <path d="M5.6-6.1a8.3 8.3 0 0 1 2.5 4.4" fill="none" stroke="#ded3cb" stroke-linecap="round" stroke-width="1.15"/>
+    </g>
+    <!-- 444 units across the bezel, 434 across the dark rim, 412 clear. -->
+    <path d="M173 82H569Q593 82 593 104V222A63 63 0 0 1 530 285H212A63 63 0 0 1 149 222V104Q149 82 173 82Z" fill="none" stroke="url(#trim)" stroke-width="2.5"/>
+    <path d="M173 88H569Q588 88 588 104V222A58 55 0 0 1 530 277H212A58 55 0 0 1 154 222V104Q154 88 173 88Z" fill="#100f15" stroke="#dedce3" stroke-width="1.7"/>
+    <path d="M173 93H569Q580 93 580 104V222A50 50 0 0 1 530 272H212A50 50 0 0 1 162 222V104Q162 93 173 93Z" fill="#22212b" stroke="#5b5663" stroke-width="2"/>
+    <path d="M313 317H376V302L429 326L376 350V336H313Z" stroke="#f8f8fa" stroke-width="3.7" stroke-linejoin="round" fill="none"/>
+    <g fill="#f9f9fb">
+      <text x="371" y="409" text-anchor="middle" font-size="19" letter-spacing=".8" textLength="388" lengthAdjust="spacingAndGlyphs">STEREO CASSETTE PLAYER WM-2</text>
+      <use href="#logo" transform="translate(307 420) scale(.475 .425)"/>
+    </g>
+  </g>
+</g>
+</svg>
