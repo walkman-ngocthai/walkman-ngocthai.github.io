@@ -56,6 +56,7 @@ const modelMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const wm3Sounds = makeKeySounds({play:'wm-3/play.wav', stop:'wm-3/stop.wav', wind:'wm-3/wind.wav'});
 const models = [
   { name: 'WM-DD', body: new DocumentFragment(), icons: new DocumentFragment(), sounds: ddSounds },
+  { name: 'WM-2', body: $('#wm2Model').content, icons: $('#wm2Icons').content, sounds: ddSounds },
   { name: 'WM-20', body: $('#otherModel').content, icons: $('#otherIcons').content, sounds: wm20Sounds, frontTape: true },
   { name: 'WM-F5', body: $('#f5Model').content, icons: $('#f5Icons').content, sounds: ddSounds },
   { name: 'TPS-L2', body: $('#tpsL2Model').content, icons: $('#tpsL2Icons').content,
@@ -119,6 +120,7 @@ function swapModel(index) {
   if (current.frontTape) deck.insertBefore(tapeKey, $('.transport'));
   else $('.backcase').append(tapeKey);
   bindTape();
+  document.body.classList.toggle('wm2', model === 'WM-2');
   document.body.classList.toggle('wm20', model === 'WM-20');
   document.body.classList.toggle('wm100', model === 'WM-100');
   document.body.classList.toggle('wm3', model === 'WM-3' || model === 'TPS-L2');
