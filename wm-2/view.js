@@ -15,9 +15,13 @@
         <circle cx="22" cy="5" r="1.7"/>
       </svg>
       <svg viewBox="0 0 32 28" aria-hidden="true">
-        <rect x="7" y="2" width="18" height="24" rx="1.5"/>
-        <path d="M10 2v24m3-15v6m-1.5-2L13 17l1.5-2M22 7h-4q-2 0-2 2v10q0 2 2 2h4z" stroke-width="1.35"/>
-        <g fill="currentColor" stroke="none"><circle cx="19" cy="10" r="1.4"/><circle cx="19" cy="18" r="1.4"/></g>
+        <rect x="1.5" y="3.4" width="29" height="21.2" rx="1.5"/>
+        <path d="M7.6 7h17v4.3a2.8 2.8 0 0 1-2.8 2.8H10.4a2.8 2.8 0 0 1-2.8-2.8Z" stroke-width="1.5"/>
+        <g fill="currentColor" stroke="none">
+          <circle cx="10.6" cy="11" r="1.4"/>
+          <circle cx="21.5" cy="11" r="1.4"/>
+        </g>
+        <path d="M13 17.7h6.2m-2.2-1.6 2.2 1.6-2.2 1.6M2 21.3h28" stroke-width="1.5"/>
       </svg>
     </template>`;
   const body = document.querySelector('#wm2Model').content;
