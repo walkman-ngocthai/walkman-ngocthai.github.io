@@ -29,6 +29,8 @@ Lần đầu mở trang, bạn sẽ thấy **WM-DD · Front**, đồng hồ **An
 
 Trên **WM-2**, nhấn **FWD** có chấm xanh để phát nhạc. Vùng bấm của **FWD** và **STOP** bám theo góc nghiêng của phím. Hai nút tua **FF** và **REW** có vùng bấm tròn riêng, chừa khoảng trống ở giữa để tránh tua nhầm. Chọn **Back** có biểu tượng máy nằm ngang rồi bấm cửa sổ băng để phát hoặc dừng.
 
+Trên màn hình cảm ứng, **WM-DD** chỉ làm nổi phím trong lúc chạm. Trên **WM-2**, hiệu ứng ôm theo hai đầu bo tròn của FWD và STOP, còn FF và REW có hiệu ứng hình tròn. Vùng nhận chạm vẫn rộng hơn phần được tô để bạn dễ bấm.
+
 | Bạn muốn | Thao tác |
 | --- | --- |
 | Chọn máy | Bấm tên máy trên thanh công cụ rồi chọn một trong mười mẫu. Chọn lại đúng máy hiện tại chỉ đóng menu. |
@@ -543,6 +545,7 @@ Trang công khai lấy mã từ nhánh `main` của kho liên kết ở đầu t
 - [ ] Nhấn PLAY rồi STOP ngay trong tiếng phím. Nhạc không được tự bật sau khi đã dừng.
 - [ ] Thử lần lượt WM-DD → WM-2 → WM-20 → WM-F5 → TPS-L2 → WM-3 → WM-50 → WM-100 → WM-D3 → WM-D6C. Đổi mặt, bấm cửa sổ và thử cả hai hướng tua trên mỗi máy.
 - [ ] Trên WM-2, thử bấm vào tâm và sát mép FWD, STOP, FF và REW bằng chuột và màn hình cảm ứng. Bấm giữa FF và REW không được kích hoạt tua. Kiểm tra biểu tượng Back nằm ngang và thử phát qua cửa sổ băng ở mặt sau.
+- [ ] Trên điện thoại, nhấn rồi nhả STOP trên WM-DD và WM-2. Kiểm tra vùng sáng biến mất khi nhấc tay. Trên WM-2, hiệu ứng phải nằm trong hốc từng phím.
 - [ ] Kiểm tra băng ở đầu, giữa và cuối bài. Ở giữa bài hai cuộn có bán kính bằng nhau. Quan sát cả kim khi băng đang quay, sau khi đổi máy và khi trở về từ thẻ khác.
 - [ ] Thử STOP/EJECT ở cạnh WM-3 và trên bảng. Kéo từng kênh âm lượng, đổi máy và kiểm tra lại âm thanh hai bên.
 - [ ] Mở và thu bảng WM-D6C trên điện thoại khi đang phát. Kiểm tra mũi tên không chạm VU và nhạc vẫn liên tục.
