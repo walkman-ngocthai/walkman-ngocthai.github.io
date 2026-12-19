@@ -141,9 +141,19 @@ body.d6c .machine .transport :is(#play,#stop,#ff,#rew) {rotate:none;translate:no
   background:repeating-linear-gradient(90deg,#18181a 0 1px,#343436 1px 2px);
   border-radius:0 0 2px 2px;
 }
+/* Stationary targets over the two exposed keys, clear of the panel at y=592. */
+body.d6c .original .d6Edge {
+  top:84.6%; height:clamp(7.5%,32px,14%); z-index:2;
+  rotate:none; translate:0 -50%; transform:none; border-radius:2px;
+  pointer-events:auto; touch-action:manipulation;
+  background:none; -webkit-tap-highlight-color:transparent;
+}
+body.d6c .rear .d6Edge {display:none}
+body.d6c #d6Stop {left:73.6%; width:14.8%}
+body.d6c #d6Pause {left:88.4%; width:8.4%}
 body.d6c .machine:is(.running,.d3Held,:has(#play:active)) .d6Keys .playCap,
-body.d6c .machine:has(.stopCap.pressed,#stop:active) .d6Keys .stopCap,
-body.d6c .machine:has(#d3Pause:is(:active,[aria-pressed=true])) .d6Keys .pauseCap,
+body.d6c .machine:has(.stopCap.pressed,#stop:active,#d6Stop:active) .d6Keys .stopCap,
+body.d6c .machine:has(#d3Pause:is(:active,[aria-pressed=true]),#d6Pause:active) .d6Keys .pauseCap,
 body.d6c .machine:has(#ff:is(:active,[aria-pressed=true])) .d6Keys .ffCap,
 body.d6c .machine:has(#rew:is(:active,[aria-pressed=true])) .d6Keys .rewCap {
   translate:0 var(--travel); filter:brightness(.63);

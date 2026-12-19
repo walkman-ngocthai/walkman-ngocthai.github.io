@@ -30,6 +30,8 @@
           </span>
         </span>
         ${caps}
+        <button type="button" class="d6Edge" id="d6Stop" aria-label="Stop / Eject (front)"></button>
+        <button type="button" class="d6Edge" id="d6Pause" aria-label="Pause tape (front)" aria-pressed="false"></button>
       </div>
       <div class="backcase" aria-hidden="true" role="group" aria-label="Sony WM-D6C back">
         <span class="d6Back"></span>
@@ -43,6 +45,8 @@
       <svg viewBox="0 0 32 28" aria-hidden="true"><rect x="1" y="5" width="30" height="17" rx="2"/><path d="M5 9h.4M5 18h.4M27 9h.4M27 18h.4M10 17h6"/></svg>
     </template>`;
   const front = document.querySelector('#d6cModel').content.querySelector('.original');
+  // Use the same stop/eject action even when the lower panel is folded away.
+  front.querySelector('#d6Stop').onclick = () => stopKey.click();
   const tape = createExposedCassette();
   front.querySelector('.d6Front').after(tape);
   const parts = document.querySelector('#d3Model').content;
