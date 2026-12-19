@@ -2,6 +2,7 @@
 function makeRecorder(templateId) {
   const part = document.querySelector(templateId).content;
   const latch = part.querySelector('#d3Pause'), reset = part.querySelector('#d3Reset');
+  const edgePause = part.querySelector('#d6Pause');
   const count = part.querySelector('#d3Count'), drums = [...count.querySelectorAll('b')];
   const lights = [...part.querySelectorAll('.d3Levels i')];
   const meter = part.querySelector('.meterSwitch');
@@ -23,6 +24,7 @@ function makeRecorder(templateId) {
     if (next === held) return;
     held = next;
     latch.setAttribute('aria-pressed',String(held));
+    edgePause?.setAttribute('aria-pressed',String(held));
     applyPause();
   }
   function applyPause() {
@@ -77,6 +79,10 @@ function makeRecorder(templateId) {
       setPause(e.key === 'ArrowLeft');
     }
   };
+  if (edgePause) {
+    edgePause.onclick = () => setPause(!held);
+    edgePause.onkeydown = latch.onkeydown;
+  }
   function turns() {
     const d = audio.duration;
     if (!Number.isFinite(d) || !d) return 0;
