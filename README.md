@@ -441,7 +441,9 @@ Nhạc hoặc nguồn đảo khi REW → vuBus → tách kênh trái và phải
 Ba máy dùng chung nút `.side-toggle`. [controls.js](controls.js) đổi `aria-expanded` và thu bảng khi chuyển sang máy khác. [styles.css](styles.css) vẽ hai nét mũi tên bằng mặt nạ SVG. CSS từng máy xác định hướng trượt, vị trí phím và hành trình 460 ms. Khi bật giảm chuyển động, bảng đổi trạng thái ngay.
 
 - **TPS-L2 và WM-3** mở bảng bên phải. Phím đen nhô ở cạnh máy và STOP/EJECT trên bảng cùng kích hoạt `#stop`. Nhấn khi đang phát hoặc tua để dừng, nhấn tiếp để mở nắp sang trái trong im lặng. Bấm cửa sổ vẫn phát hoặc dừng nhạc.
-- **WM-D6C** mở bảng bên dưới. Trên màn hình rộng tối đa 740 px, thân máy dịch lên và cụm VU cùng thông tin bài dịch xuống để chừa chỗ cho bảng. Thu bảng sẽ trả các phần về vị trí cũ. Thao tác này giữ nguyên trạng thái phát và PAUSE.
+- **WM-D6C** có hai phím bấm được ngay ở mép dưới mặt trước, kể cả khi thu bảng. Nhấn **STOP/EJECT** màu xanh để dừng phát hoặc tua. Nhấn khi máy đã dừng để mở nắp. Nhấn **PAUSE** màu cam để tạm dừng, nhấn lại để nhả. Hai phím chuyển động đồng bộ với các phím tương ứng trên bảng bên dưới.
+
+Khi mở bảng WM-D6C trên màn hình rộng tối đa 740 px, thân máy dịch lên và cụm VU cùng thông tin bài dịch xuống để chừa chỗ cho bảng. Thu bảng sẽ trả các phần về vị trí cũ và giữ nguyên trạng thái phát và PAUSE.
 
 **Kéo nắp bằng tay hoặc chuột.** [cassette/lid.js](cassette/lid.js) nhận thao tác trên cả nắp và cửa sổ băng. Khi kéo ít nhất 5 px theo chiều mở hoặc đóng, nắp đi theo con trỏ và lần thả đó không kích hoạt Play/Stop. Chạm nhanh vào kính vẫn phát hoặc dừng, chạm phần nắp ngoài kính vẫn mở hoặc đóng.
 
@@ -551,6 +553,7 @@ Trang công khai lấy mã từ nhánh `main` của kho liên kết ở đầu t
 - [ ] Kiểm tra băng ở đầu, giữa và cuối bài. Ở giữa bài hai cuộn có bán kính bằng nhau. Quan sát cả kim khi băng đang quay, sau khi đổi máy và khi trở về từ thẻ khác.
 - [ ] Thử STOP/EJECT ở cạnh WM-3 và trên bảng. Kéo từng kênh âm lượng, đổi máy và kiểm tra lại âm thanh hai bên.
 - [ ] Mở và thu bảng WM-D6C trên điện thoại khi đang phát. Kiểm tra mũi tên không chạm VU và nhạc vẫn liên tục.
+- [ ] Khi thu bảng WM-D6C, thử PAUSE và STOP/EJECT ở mép máy. Gài PAUSE ở mặt trước rồi nhả trên bảng và thử chiều ngược lại. Các thao tác này phải giữ nguyên mặt máy.
 - [ ] Thử công tắc PAUSE và reset trên D3, D6C. Thử STOP lần hai, cửa sổ, nắp và PEAK/OFF/BATT trên D6C.
 - [ ] Nhập nhiều tệp và thư mục con, thử bài có và thiếu thẻ. Kiểm tra demo được bỏ, danh sách sắp xếp đúng và bài đang nghe không phát lại khi kéo.
 - [ ] Thử Liquid Glass bằng bấm nhanh, bấm rồi kéo ngay, đổi hướng, lăn chuột và vuốt ngang trước lần bấm đầu. Kiểm tra vuốt dọc vẫn cuộn trang.
