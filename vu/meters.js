@@ -5,13 +5,24 @@ const channels = [...document.querySelectorAll('.dial')].map((dial) => ({
   level: 0,
   speed: 0,
 }));
+// An opaque file: URL cannot be routed through the Web Audio splitter. Its
+// media element has one volume control. Some mobile browsers only allow mute.
+let fileVolumeMuted = false;
+function setFileVolume(value) {
+  audio.volume = value;
+  const mute = value === 0 && audio.volume !== 0;
+  if (mute === fileVolumeMuted) return;
+  fileVolumeMuted = mute;
+  if (!queuedSeek?.restore) audio.muted = mute;
+}
 // WM-D6C uses one stereo fader, WM-3 has independent channels.
 function syncStereoVolume() {
   const faders = document.querySelectorAll('.wm3-side input');
   const stereo = document.querySelector('.d6Volume input');
+  const direct = location.protocol === 'file:' && audio.src.startsWith('file:');
   channels.forEach((channel,i) => {
     const gain = ((stereo ?? faders[i])?.valueAsNumber ?? 10) / 10;
-    if (songs[index]?.meter) {
+    if (direct) {
       channel.fileGain = gain;
       channel.fileTap ??= { envelope: 0 };
       return;
@@ -29,6 +40,7 @@ function syncStereoVolume() {
     }
     channel.levelGain.gain.setTargetAtTime(gain, context.currentTime, .008);
   });
+  if (direct) setFileVolume((channels[0].fileGain + channels[1].fileGain) / 2);
 }
 function requestVU() {
   if (vuFrame || document.hidden) return;
@@ -38,10 +50,8 @@ function requestVU() {
 function startVU() {
   // Keep direct file playback audible. Imported blob: tracks still use Web Audio.
   if (location.protocol === 'file:' && audio.src.startsWith('file:')) {
-    if (songs[index]?.meter) {
-      syncStereoVolume();
-      requestVU();
-    }
+    syncStereoVolume();
+    if (songs[index]?.meter) requestVU();
     return;
   }
   try {
@@ -203,7 +213,7 @@ function renderVU(time) {
   const meter = songs[index]?.meter;
   const playing = !audio.paused || Boolean(wind?.source);
   const live = playing && (meter
-    ? !audio.muted && !audio.seeking && audio.readyState >= 3 && Math.abs(audio.duration - meter.duration) < .1
+    ? (!audio.muted || fileVolumeMuted) && !audio.seeking && audio.readyState >= 3 && Math.abs(audio.duration - meter.duration) < .1
     : Boolean(vuBus));
   if (meter && live && dt > 0) driveFileMeters(meter, dt);
   let moving = false, lampPeak = 0;
