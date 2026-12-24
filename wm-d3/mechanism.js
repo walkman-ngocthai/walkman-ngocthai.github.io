@@ -31,7 +31,13 @@ function makeRecorder(templateId) {
     if (held) {
       cancelStart();
       if (wind) suspendWind(wind);
+      // WebKit can report an older decoder position just after pause().
+      // Commit the current playhead without interrupting a pending seek or wind.
+      const pin = navigator.vendor === 'Apple Computer, Inc.' && !wind && !queuedSeek &&
+        !audio.paused && !audio.ended && !audio.seeking && Number.isFinite(audio.duration);
+      const position = audio.currentTime;
       audio.pause();
+      if (pin) audio.currentTime = position;
       label('Paused');
     } else if (wind) runWind(wind);
     else if (armed && index >= 0 && !audio.error) play();
