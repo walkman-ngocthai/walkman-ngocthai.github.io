@@ -77,22 +77,18 @@
         stroke-width="5"
         stroke-linecap="butt"
       />
-      <path
-        d="M370 480l15 26h-30zM354 487h32l-16 20z"
-        fill="none"
-        stroke="#e3dfd6"
-        stroke-width="2"
-      />
-      <text
-        x="391"
-        y="506"
-        font-size="34"
-        font-family="Georgia"
-        textLength="105"
-        lengthAdjust="spacingAndGlyphs"
-      >
-        TDK
-      </text>
+      <g id="tdk-logo" transform="translate(353 478.5) scale(.136)">
+        <path d="M81.2 0H174.5L127.9 46.7Z M127.9 46.7L174.5 93.4H81.2Z
+                 M0 140.1L81.2 0V93.4Z M255.7 140.1L174.5 0V93.4Z
+                 M0 140.1L64 157.3L46.8 221.2Z M255.7 140.1L191.7 157.3L208.9 221.2Z
+                 M81.2 93.4L64 157.3L127.9 174.4Z M174.5 93.4L191.7 157.3L127.9 174.4Z
+                 M46.8 221.2L127.9 174.4L208.9 221.2Z" />
+        <path d="M249 0H509.1V47.2H409.3V221.2H348.6V47.2H249Z" />
+        <path fill-rule="evenodd"
+              d="M520.6 0H657.8C740.9 0 781.1 58 781.1 110.7S740.9 221.2 657.8 221.2H520.6Z
+                 M578.7 47.2H667.9C691.5 47.2 724.8 72.3 724.8 110.1S691.5 173 667.9 173H578.7Z" />
+        <path d="M790.9 0H851.8V221.2H790.9Z M852.9 105.7L966.3 0H1046.7L927.9 105.7L1053.2 221.2H969.4Z" />
+      </g>
       <rect x="525" y="484" width="53" height="18" />
       <text x="593" y="504" font-size="27" textLength="305" lengthAdjust="spacingAndGlyphs">
         Metal Position TYPE Ⅳ
