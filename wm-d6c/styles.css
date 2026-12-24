@@ -21,7 +21,7 @@ body.d6c .backcase::before,body.d6c .original::after,body.d6c .led { display:non
 .d6Front::after {background-image:url(../rendered/d6c-front.webp)}
 .d6Back::after {background-image:url(../rendered/d6c-back.webp?v=paint1)}
 .d6Lid::after {background-image:url(../rendered/d6c-lid.webp)}
-.d6Side::before {background-image:url(../rendered/d6c-side.webp); z-index:1}
+.d6Side::before {background-image:url(../rendered/d6c-side.webp?v=quartz1); z-index:1}
 body.d6c .original :is(#d3Reset,#d3Pause,#d6Door) {
   rotate:none; translate:none; pointer-events:auto; border-radius:3px;
   touch-action:none; background:none; transform:none;
