@@ -10,6 +10,12 @@ function syncStereoVolume() {
   const faders = document.querySelectorAll('.wm3-side input');
   const stereo = document.querySelector('.d6Volume input');
   channels.forEach((channel,i) => {
+    const gain = ((stereo ?? faders[i])?.valueAsNumber ?? 10) / 10;
+    if (songs[index]?.meter) {
+      channel.fileGain = gain;
+      channel.fileTap ??= { envelope: 0 };
+      return;
+    }
     if (!channel.levelGain) return;
     // Only the D6C lamps need an independent signal before headphone gain.
     if (stereo && !channel.peakTap) {
@@ -21,13 +27,23 @@ function syncStereoVolume() {
       vuSplitter.disconnect(channel.peakTap.analyser);
       channel.peakTap = null;
     }
-    channel.levelGain.gain.setTargetAtTime(
-      ((stereo ?? faders[i])?.valueAsNumber ?? 10) / 10, context.currentTime, .008);
+    channel.levelGain.gain.setTargetAtTime(gain, context.currentTime, .008);
   });
 }
+function requestVU() {
+  if (vuFrame || document.hidden) return;
+  vuTime = document.timeline.currentTime ?? performance.now();
+  vuFrame = requestAnimationFrame(renderVU);
+}
 function startVU() {
-  // A file URL can be silenced when routed into a cross-origin Web Audio graph.
-  if (location.protocol === 'file:' && audio.src.startsWith('file:')) return;
+  // Keep direct file playback audible. Imported blob: tracks still use Web Audio.
+  if (location.protocol === 'file:' && audio.src.startsWith('file:')) {
+    if (songs[index]?.meter) {
+      syncStereoVolume();
+      requestVU();
+    }
+    return;
+  }
   try {
     context ||= new AudioContext();
     if (context.state !== 'running') context.resume().catch(() => {});
@@ -53,10 +69,7 @@ function startVU() {
       vuSource.connect(bus);
       vuBus = bus;
     }
-    if (!vuFrame && !document.hidden) {
-      vuTime = document.timeline.currentTime ?? performance.now();
-      vuFrame = requestAnimationFrame(renderVU);
-    }
+    requestVU();
   } catch (err) {
     console.warn('VU unavailable', err);
   }
@@ -66,10 +79,7 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
     cancelAnimationFrame(vuFrame);
     vuFrame = 0;
-  } else if (vuBus && !vuFrame) {
-    vuTime = document.timeline.currentTime ?? performance.now();
-    vuFrame = requestAnimationFrame(renderVU);
-  }
+  } else if (vuBus || songs[index]?.meter) requestVU();
 });
 // Rectified sine reference at -16 dBFS. Values are matched to the photographed ticks.
 const reference = (2 / Math.PI) * 10 ** (-16 / 20);
@@ -156,7 +166,7 @@ function coilStep(seconds) {
 let blockStep;
 function moveCoil(m, input, seconds) {
   // Full 128-sample blocks share the same response on both channels.
-  const {decay, c, s, k, w} = seconds === 128 / context.sampleRate
+  const {decay, c, s, k, w} = context && seconds === 128 / context.sampleRate
     ? (blockStep ??= coilStep(seconds)) : coilStep(seconds);
   const offset = m.level - input;
   m.level = input + decay * (offset * c + (m.speed + k * offset) * s);
@@ -166,16 +176,40 @@ function moveCoil(m, input, seconds) {
     m.speed = 0;
   }
 }
+// Integrate the measured 10 ms blocks crossed by this display frame. Anchor each
+// interval to the media clock so seeking, fast forward and tab switches stay in sync.
+function driveFileMeters(meter, dt) {
+  const rate = 100 * audio.playbackRate;
+  const end = Math.min(meter.levels.length / 4, audio.currentTime * 100);
+  for (let pos = Math.max(0, end - Math.min(dt, .1) * rate); pos < end;) {
+    const block = Math.floor(pos);
+    const next = Math.min(block + 1, end);
+    const seconds = (next - pos) / rate;
+    for (let i = 0; i < channels.length; i++) {
+      const m = channels[i], offset = block * 4 + i * 2;
+      const mean = meter.levels[offset], peak = meter.levels[offset + 1];
+      updateEnvelope(m.fileTap, peak, seconds, true);
+      driveBars(m, peak * m.fileGain, seconds, true);
+      moveCoil(m, vuFactor * mean * m.fileGain / reference, seconds);
+    }
+    pos = next;
+  }
+}
 // The audio device advances in blocks. Integrate the needle over actual
 // display intervals so it moves on every frame, even between audio blocks.
 function renderVU(time) {
   const dt = Math.max(0, (time - vuTime) / 1000);
   vuTime = time;
-  const live = !audio.paused || Boolean(wind?.source);
+  const meter = songs[index]?.meter;
+  const playing = !audio.paused || Boolean(wind?.source);
+  const live = playing && (meter
+    ? !audio.muted && !audio.seeking && audio.readyState >= 3 && Math.abs(audio.duration - meter.duration) < .1
+    : Boolean(vuBus));
+  if (meter && live && dt > 0) driveFileMeters(meter, dt);
   let moving = false, lampPeak = 0;
   for (const m of channels) {
-    const tap = m.peakTap;
-    if (live && dt > 0) {
+    const tap = meter ? m.fileTap : m.peakTap;
+    if (!meter && live && dt > 0) {
       const data = m.samples,
         rate = context.sampleRate;
       m.analyser.getFloatTimeDomainData(data);
@@ -210,7 +244,7 @@ function renderVU(time) {
     if (m.level || m.speed || m.held || m.envelope) moving = true;
   }
   recorder.level(live ? lampPeak * recorderFactor : 0);
-  vuFrame = live || moving ? requestAnimationFrame(renderVU) : 0;
+  vuFrame = playing || moving ? requestAnimationFrame(renderVU) : 0;
 }
 
 // Printed labels align with alternating segments, including the final +15 dB cell.
