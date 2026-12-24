@@ -2,6 +2,16 @@
 const demoDownload = new AbortController();
 let demoTrack = null;
 
+// A classic script can load the bundled meter readings even when file: blocks fetch().
+function setDemoLevels(src, duration, encoded) {
+  if (!demoTrack || demoTrack.src !== src) return;
+  demoTrack.meter = {
+    duration,
+    levels: Float32Array.from(atob(encoded), ch => 2 * (ch.charCodeAt(0) / 255) ** 2),
+  };
+  if (songs[index] === demoTrack && !audio.paused) startVU();
+}
+
 function installDemo() {
   const title = $('#song').textContent;
   const artist = $('#artist').textContent;
@@ -30,5 +40,10 @@ function installDemo() {
   songs.push(demoTrack);
   audio.preload = 'auto';
   load(0, false);
+  if (location.protocol === 'file:') {
+    const script = document.createElement('script');
+    script.src = 'vu/demo-levels.js?v=1';
+    document.head.append(script);
+  }
 }
 installDemo();

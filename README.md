@@ -66,7 +66,7 @@ Mở [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Nhấn Ctrl+C trong Termi
 
 - Website là tập hợp tệp tĩnh. Python 3 trong ví dụ chỉ phục vụ tệp trên máy cá nhân. Không cần cơ sở dữ liệu, tài khoản nghe nhạc hay bước cài thư viện npm.
 - Giữ nguyên cấu trúc thư mục và chữ hoa, chữ thường trong đường dẫn. Chỉ sao chép mỗi HTML sẽ làm thiếu giao diện, mã điều khiển và âm thanh.
-- Có thể mở trực tiếp bằng `file://` để xem nhanh. Trình phát bỏ qua việc đưa nguồn âm thanh dạng `file:` vào Web Audio để tránh mất tiếng. Hãy dùng HTTP để thử VU và âm thanh tua ngược của bài mẫu.
+- Khi mở trực tiếp `index.html` bằng `file://`, VU, VFD và đèn PEAK của bài mẫu dùng mức tín hiệu đã đo sẵn. Dùng Live Server hoặc HTTP để đo trực tiếp bài mẫu và nghe tiếng tua ngược. Nhạc thêm bằng **Add music** vẫn dùng Web Audio ở cả hai cách mở.
 - Node.js dùng để [kết xuất lại ảnh thân máy và đồ họa băng](#sua). Kho đã có sẵn các tệp này để chạy trình phát.
 
 <a id="luong"></a>
@@ -371,8 +371,11 @@ Cả mười máy dùng chung r = 174, R = 268 và khoảng cách hai trục 542
 | [vfd.js](vu/vfd.js) | Dựng thang số, ký hiệu và hai hàng ô sáng bằng mã. Mỗi hàng có 25 ô. Vì thế không cần tệp ảnh chụp màn hình VFD. |
 | [styles.css](vu/styles.css) | Định dạng mặt đồng hồ, vị trí kim, màu nền VFD, ô đang sáng và vùng sáng giữ đỉnh. |
 | [meters.js](vu/meters.js) | Khởi tạo Web Audio, lấy mẫu hai kênh, tính độ lệch kim, đỉnh tín hiệu và cập nhật đồng hồ, VFD cùng đèn trên máy. |
+| [demo-levels.js](vu/demo-levels.js) | Chỉ tải khi mở trực tiếp bằng `file://`. Mỗi 10 ms lưu mức trung bình trị tuyệt đối và mức đỉnh của từng kênh trái, phải. Trình phát đọc theo vị trí bài mẫu, kể cả sau khi tua. |
 
 ### Tín hiệu đi đâu?
+
+Sơ đồ dưới đây áp dụng cho nhạc thêm bằng **Add music** và cho bài mẫu khi chạy qua Live Server hoặc GitHub Pages. Riêng khi mở `index.html` bằng `file://`, trình phát đọc mức tín hiệu đã đo của bài mẫu theo thời gian phát.
 
 ```text
 Nhạc hoặc nguồn đảo khi REW → vuBus → tách kênh trái và phải
@@ -389,7 +392,7 @@ Nhạc hoặc nguồn đảo khi REW → vuBus → tách kênh trái và phải
 
 - **Analog.** Tính trung bình trị tuyệt đối của mẫu, chuẩn hóa theo sóng sin tham chiếu −16 dBFS. `moveCoil()` giữ cả vị trí lẫn vận tốc kim theo mô hình dao động có giảm chấn. `deflection()` nội suy bảng `graduations` ra góc trên mặt số. Kim có quán tính ngay cả khi nhạc vừa dừng.
 - **VFD.** `driveBars()` lấy đỉnh từng nhóm, cho mức sáng tăng nhanh rồi giảm dần và giữ đỉnh khoảng 0,32 giây. `paintBars()` đổi biên độ sang dB, so với 25 ngưỡng từ −40 đến +15 dB và chỉ cập nhật khi số ô hoặc vị trí đỉnh đổi. Do cách đo khác nhau, kim và thanh sáng có thể phản ứng khác nhau với cùng một tiếng trống.
-- **Độ nhạy.** `setTrim()` chuyển dB thành hệ số `10 ** (dB / 20)`. Ở −7 dB, hệ số xấp xỉ 0,447. Hệ số này chỉ áp dụng cho phần đo, kể cả đèn mức tín hiệu của máy. Chấm đặt lại lấy vị trí từ `defaultValue` của thanh trượt.
+- **Độ nhạy.** `setTrim()` chuyển dB thành hệ số `10 ** (dB / 20)`. Ở −7 dB, hệ số xấp xỉ 0,447. Thanh này chỉ điều chỉnh đồng hồ Analog và VFD bên ngoài. Đèn PEAK trên WM-D3 và WM-D6C giữ độ nhạy cố định. Chấm đặt lại lấy vị trí từ `defaultValue` của thanh trượt.
 - **Khi dừng.** Vòng cập nhật chạy thêm đến khi kim và các đỉnh sáng trở về nghỉ. Khi đổi kiểu hiển thị, `chooseMeter()` bật phần đang chọn và dùng ngay giá trị hiện tại, không cần khởi động lại âm thanh.
 
 <a id="may"></a>
@@ -429,7 +432,7 @@ Nhạc hoặc nguồn đảo khi REW → vuBus → tách kênh trái và phải
 | [wm-d3/mechanism.js](wm-d3/mechanism.js) | Hàm `makeRecorder()` tạo hai bộ điều khiển PAUSE, đèn và bộ đếm cho D3 và D6C. Sửa tệp này cần thử cả hai máy. |
 | [wm-d6c/lid.svg](wm-d6c/lid.svg) | Hình nắp riêng để di chuyển độc lập với thân và băng khi mở. |
 | [wm-d6c/keys.svg](wm-d6c/keys.svg) | Hình năm phím trên bảng điều khiển mặt cạnh. Ở mặt trước, CSS vẽ riêng mép phím và vân nổi theo màu vỏ máy. Hai mặt dùng chung vị trí ngang và trạng thái nhấn. |
-| [wm-d6c/side.svg](wm-d6c/side.svg) | Hình cạnh điều khiển đặt dưới máy, gồm khu vực âm lượng và nền cụm phím. |
+| [wm-d6c/side.svg](wm-d6c/side.svg) | Trên mặt dưới WM-D6C, nhãn **QUARTZ** nằm bên trái rãnh HEADPHONE VOLUME, với dòng **AMORPHOUS HEAD** phía trên **CAPSTAN SERVO**. Trình phát dùng [ảnh kết xuất sẵn](rendered/d6c-side.webp). |
 
 **Phạm vi mô phỏng.** WM-F5 dùng OFF để dừng và FM là chi tiết ngoại hình. Các chữ REC, Dolby và AUTO REVERSE trên vỏ không kích hoạt thu âm, xử lý giảm nhiễu hoặc tự đảo mặt bài. Trên WM-D6C, kéo thanh HEADPHONE VOLUME để chỉnh hai kênh cùng lúc. Mức 10 mặc định giữ nguyên âm lượng bài hát, mức 0 tắt tiếng nhạc. Âm thanh phím cơ giữ nguyên. Trang phát nhạc với âm lượng phần tử audio bằng 100%.
 
@@ -516,7 +519,7 @@ Khi kiểm tra, hãy so sánh các vùng sơn trống ở hai mặt trong cùng 
 | Nhu cầu | Nơi bắt đầu và các phần cần kiểm tra |
 | --- | --- |
 | Đổi tên thẻ trình duyệt hoặc dòng cuối trang | Sửa `<title>` hoặc `<footer>` trong `index.html`. |
-| Đổi bài mẫu | Đặt tệp mới trong `music/`, cập nhật đường dẫn và đuôi tệp trong `demo.js`, rồi sửa tên bài, nghệ sĩ và album trong `index.html`. |
+| Đổi bài mẫu | Đặt tệp mới trong `music/`, cập nhật đường dẫn trong `demo.js` và thông tin bài trong `index.html`. Để cập nhật VU cho `file://`, chạy [công cụ đo](tools/measure-demo.swift) trên macOS từ thư mục gốc bằng `swift tools/measure-demo.swift music/complicated-heart.m4a` với đường dẫn mới. |
 | Đổi máy mặc định | Trong [controls.js](controls.js), danh sách được sắp theo `year` rồi tìm WM-DD theo tên. Mặt máy WM-DD có sẵn trong DOM. Cần đồng bộ thân máy, biểu tượng, tên, `modelIndex` và âm phím. Chỉ đổi chỉ số sẽ làm trạng thái khác hình đang hiện. |
 | Sắp xếp menu máy | Sửa thứ tự trong `models` ở `controls.js`, chú ý máy đang gắn lúc khởi động. Giữ thứ tự phụ thuộc script trong HTML. |
 | Đổi vị trí nút hoặc kích thước một máy | Mở `styles.css` của máy đó. Kiểm tra vùng bấm thật lẫn hình phím ở cả hai mặt. |
@@ -545,6 +548,7 @@ Trang công khai lấy mã từ nhánh `main` của kho liên kết ở đầu t
 
 - [ ] Giả lập mạng chậm, kiểm tra tên bài và playlist có một bài trước khi nhận dữ liệu nhạc. Nhập nhạc riêng trong lúc chờ và kiểm tra bài mẫu không xuất hiện lại.
 - [ ] Mở phiên mới qua HTTP, kiểm tra WM-DD, Front, bài mẫu, Analog và −7 dB.
+- [ ] Mở trực tiếp `index.html`, phát bài mẫu, thử Analog và VFD, tua, dừng rồi thêm nhạc riêng. Kiểm tra kim trở về vị trí nghỉ khi dừng và tiếp tục chạy khi phát bài mới.
 - [ ] Trên Safari iPhone, tải lại trang và kéo bài mẫu đến 02:04 trước lần nhấn PLAY đầu tiên. Xác nhận tiếng nhạc đúng đoạn, thời gian tăng qua 02:05 và trạng thái chuyển từ Starting sang Playing. Thử thêm một lần bằng cửa sổ băng sau khi tải lại.
 - [ ] Nhấn PLAY rồi STOP ngay trong tiếng phím. Nhạc không được tự bật sau khi đã dừng.
 - [ ] Thử lần lượt TPS-L2 → WM-2 → WM-3 → WM-DD → WM-F5 → WM-20 → WM-D6C → WM-50 → WM-D3 → WM-100. Đổi mặt, bấm cửa sổ và thử cả hai hướng tua trên mỗi máy.
@@ -553,6 +557,7 @@ Trang công khai lấy mã từ nhánh `main` của kho liên kết ở đầu t
 - [ ] Kiểm tra băng ở đầu, giữa và cuối bài. Ở giữa bài hai cuộn có bán kính bằng nhau. Quan sát cả kim khi băng đang quay, sau khi đổi máy và khi trở về từ thẻ khác.
 - [ ] Thử STOP/EJECT ở cạnh WM-3 và trên bảng. Kéo từng kênh âm lượng, đổi máy và kiểm tra lại âm thanh hai bên.
 - [ ] Mở và thu bảng WM-D6C trên điện thoại khi đang phát. Kiểm tra mũi tên không chạm VU và nhạc vẫn liên tục.
+- [ ] Mở bảng phím WM-D6C, kéo HEADPHONE VOLUME từ 10 về 0 và kiểm tra nhãn QUARTZ vẫn hiện trọn vẹn.
 - [ ] Khi thu bảng WM-D6C, thử PAUSE và STOP/EJECT ở mép máy. Gài PAUSE ở mặt trước rồi nhả trên bảng và thử chiều ngược lại. Các thao tác này phải giữ nguyên mặt máy.
 - [ ] Thử công tắc PAUSE và reset trên D3, D6C. Thử STOP lần hai, cửa sổ, nắp và PEAK/OFF/BATT trên D6C.
 - [ ] Nhập nhiều tệp và thư mục con, thử bài có và thiếu thẻ. Kiểm tra demo được bỏ, danh sách sắp xếp đúng và bài đang nghe không phát lại khi kéo.
@@ -564,7 +569,7 @@ Trang công khai lấy mã từ nhánh `main` của kho liên kết ở đầu t
 | Hiện tượng | Kiểm tra đầu tiên |
 | --- | --- |
 | Có khung trang nhưng thiếu máy hoặc nút | Mở Console tìm lỗi đầu tiên. Trong Network, kiểm tra đường dẫn, phân biệt chữ hoa/thường và tài nguyên báo 404. |
-| Bài mẫu có tiếng nhưng VU đứng yên | Kiểm tra có đang mở `file://` không. Thử HTTP, bấm PLAY và tìm cảnh báo `VU unavailable`. |
+| Bài mẫu có tiếng nhưng VU đứng yên | Với `file://`, kiểm tra `vu/demo-levels.js` có đúng với bài mẫu. Với HTTP, bấm PLAY và tìm cảnh báo `VU unavailable`. |
 | Thêm được tệp nhưng không phát được | Kiểm tra codec và thử một tệp khác. Bộ lọc nhận tên tệp không bảo đảm bộ giải mã của trình duyệt hỗ trợ. |
 | Tên trong playlist khác tên đang hiển thị | So tên tệp với thẻ tiêu đề. Kiểm tra thẻ artist, albumartist và album nếu thiếu dòng. |
 | Đổi SVG nhưng hình băng chưa đổi | Tạo lại `artwork.js`, kiểm tra đường dẫn phiên bản và tải lại trang. |
