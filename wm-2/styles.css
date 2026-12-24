@@ -54,6 +54,17 @@ body.wm2 main:not(.rear) :is(#ff, #rew) {
 }
 body.wm2 main:not(.rear) #ff { left:54.49%; top:22.85%; }
 body.wm2 main:not(.rear) #rew { left:65.56%; top:15.96%; }
+/* A touch between the two caps must hit the gap even after pixel rounding.
+   Centre the divider halfway between FF and REW, across their shared slot. */
+body.wm2 main:not(.rear) .transport::after {
+  content:"";
+  position:absolute;
+  left:60.025%; top:19.405%;
+  width:clamp(.8%, 3% - 3px, 1.8%); height:8%;
+  translate:-50% -50%;
+  rotate:-40.5deg;
+  cursor:default;
+}
 body.wm2 main:not(.rear) #play { left:54.09%; top:36.34%; width:24.25%; }
 body.wm2 main:not(.rear) #stop { left:78.16%; top:34.05%; width:22%; }
 body.wm2 .machine .led { left:76.79%; top:22.20%; width:2.22%; filter:brightness(.8); }
