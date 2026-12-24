@@ -30,9 +30,9 @@ function prepareFirstSeek() {
     gain.value = 0;
     request.restore = () => { gain.value = previous; };
   } else {
-    const previous = audio.muted;
+    const previous = audio.muted && !fileVolumeMuted;
     audio.muted = true;
-    request.restore = () => { audio.muted = previous; };
+    request.restore = () => { audio.muted = previous || fileVolumeMuted; };
   }
   request.timer = setTimeout(() => {
     if (request !== queuedSeek) return;
@@ -162,6 +162,10 @@ function render() {
     x.ariaLabel = 'Remove ' + file.name;
     x.onclick = () => {
       const i = rowIndex(row);
+      if (songs[i] === demoTrack) {
+        demoDownload.abort();
+        demoTrack = null;
+      }
       songs.splice(i, 1);
       if (i === index) load(Math.min(i, songs.length - 1), !audio.paused);
       else {
@@ -175,7 +179,54 @@ function render() {
     list.append(row);
   });
 }
-function load(i, start) {
+// WebKit can feed silence to a MediaElementSource for 8 kHz WAV files.
+// Only prepare the selected file. Keep the original File for tags and the list.
+let preparingTrack = null;
+async function playableWave(file, request) {
+  const header = new DataView(await file.slice(0, 65536).arrayBuffer());
+  if (header.byteLength < 28 || header.getUint32(0) !== 0x52494646 ||
+      header.getUint32(8) !== 0x57415645) return file; // RIFF, WAVE
+  let pos = 12;
+  while (pos + 16 <= header.byteLength && header.getUint32(pos) !== 0x666d7420) {
+    const size = header.getUint32(pos + 4, true);
+    pos += 8 + size + (size & 1);
+  }
+  if (pos + 16 > header.byteLength || header.getUint32(pos + 12, true) !== 8000 ||
+      preparingTrack !== request) return file;
+  const bytes = await file.arrayBuffer();
+  if (preparingTrack !== request) return file;
+  const decoder = new OfflineAudioContext(2, 1, 32000);
+  const decoded = await decoder.decodeAudioData(bytes);
+  if (preparingTrack !== request || decoded.numberOfChannels > 2) return file;
+  // Pack the browser's resampled frames into a temporary PCM WAV for the
+  // existing transport, so seeking, the two volume controls and PEAK stay in sync.
+  const count = decoded.numberOfChannels, stride = count * 2;
+  const size = decoded.length * stride, rate = decoded.sampleRate;
+  const data = new DataView(new ArrayBuffer(44 + size));
+  data.setUint32(0, 0x52494646); // RIFF
+  data.setUint32(4, 36 + size, true);
+  data.setUint32(8, 0x57415645); // WAVE
+  data.setUint32(12, 0x666d7420); // fmt
+  data.setUint32(16, 16, true);
+  data.setUint16(20, 1, true);
+  data.setUint16(22, count, true);
+  data.setUint32(24, rate, true);
+  data.setUint32(28, rate * stride, true);
+  data.setUint16(32, stride, true);
+  data.setUint16(34, 16, true);
+  data.setUint32(36, 0x64617461); // data
+  data.setUint32(40, size, true);
+  for (let c = 0; c < count; c++) {
+    const samples = decoded.getChannelData(c);
+    for (let i = 0, p = 44 + c * 2; i < samples.length; i++, p += stride) {
+      const value = Math.max(-32768, Math.min(32767, Math.round(samples[i] * 32768)));
+      data.setInt16(p, value, true);
+    }
+  }
+  return new Blob([data], {type: 'audio/wav'});
+}
+async function load(i, start) {
+  preparingTrack = null;
   clearQueuedSeek();
   playbackStarted = false;
   clearAutoStop();
@@ -186,6 +237,8 @@ function load(i, start) {
   reverseBuffer = null;
   resetTapePhase();
   audio.pause();
+  // Imported tracks use channel gains. Never apply the demo volume twice.
+  if (audio.src.startsWith('file:')) setFileVolume(1);
   if (url.startsWith('blob:')) URL.revokeObjectURL(url);
   url = '';
   index = i;
@@ -197,7 +250,25 @@ function load(i, start) {
     update();
     return;
   }
-  url = songs[i].src || URL.createObjectURL(songs[i]);
+  let file = songs[i];
+  const checkWave = !file.src && navigator.vendor === 'Apple Computer, Inc.' &&
+    (/\.wave?$/i.test(file.name) || /wav/i.test(file.type));
+  if (file.localFile || checkWave) {
+    const request = preparingTrack = {start};
+    audio.removeAttribute('src');
+    audio.load();
+    label('Loading…');
+    syncMechanism();
+    try {
+      file = file.localFile ? (await file.localFile ?? file) : await playableWave(file, request);
+    } catch {
+      // Keep the native source if preparation fails.
+    }
+    if (preparingTrack !== request) return;
+    preparingTrack = null;
+    start = request.start;
+  }
+  url = file.src || URL.createObjectURL(file);
   audio.src = url;
   label('Ready · Press PLAY to start');
   update();
@@ -207,6 +278,7 @@ function play() {
   if (autoStop) return;
   if (recorder.active && !wind) recorder.setPlay(true);
   if (recorder.paused) { label('Paused'); return; }
+  if (preparingTrack) { preparingTrack.start = true; label('Starting'); return; }
   startVU();
   let current = url;
   prepareFirstSeek();
@@ -519,7 +591,7 @@ function startWithClick() {
     tapeAction();
     return;
   }
-  startVU();
+  if (!preparingTrack) startVU();
   const clip = keySounds.play;
   const request = (starting = {
     clip,
@@ -552,7 +624,7 @@ function startWithClick() {
   syncMechanism();
 }
 function transportActive() {
-  return Boolean(autoStop || starting || wind || !audio.paused || (recorder.active && recorder.playing));
+  return Boolean(autoStop || starting || preparingTrack?.start || wind || !audio.paused || (recorder.active && recorder.playing));
 }
 function pressPlay() {
   if (!wind && transportActive()) return;
@@ -565,6 +637,7 @@ function pressPlay() {
 }
 function stopMusic() {
   if (!transportActive()) return;
+  if (preparingTrack) preparingTrack.start = false;
   clearAutoStop();
   if (recorder.active) recorder.setPlay(false);
   cancelStart();
@@ -657,6 +730,7 @@ function releaseWind(resume = true) {
   w.source?.stop();
   w.button.ariaPressed = 'false';
   audio.playbackRate = 1;
+  if (w.pitch !== undefined) audio.preservesPitch = w.pitch;
   if (!resume) return;
   if (recorder.paused) { label('Paused'); syncMechanism(); return; }
   if (w.playing && audio.currentTime < audio.duration) {
@@ -717,15 +791,28 @@ function runWind(w) {
   w.start = performance.now();
   label(w.direction > 0 ? 'Fast-forward 10×' : 'Rewind 10×');
   if (w.native) {
+    // WebKit's pitch correction can stall a 10× media source feeding Web Audio.
+    w.pitch ??= audio.preservesPitch;
+    audio.preservesPitch = false;
     audio.playbackRate = WIND_RATE;
     play();
-  } else {
-    audio.pause();
-    if (w.playing && w.direction < 0) reverseSound(w);
     w.timer = setInterval(() => {
-      if (wind === w && moveTape(w)) reachTapeEnd();
-    }, 35);
-  }
+      // Keep winding on the tape clock if the decoder still falls behind.
+      if (wind !== w || windPosition(w) - audio.currentTime < WIND_RATE * .5) return;
+      clearInterval(w.timer);
+      w.native = false;
+      audio.playbackRate = 1;
+      audio.preservesPitch = w.pitch;
+      manualWind(w);
+    }, 200);
+  } else manualWind(w);
+}
+function manualWind(w) {
+  audio.pause();
+  if (w.playing && w.direction < 0) reverseSound(w);
+  w.timer = setInterval(() => {
+    if (wind === w && moveTape(w)) reachTapeEnd();
+  }, 35);
 }
 for (const [id, dir] of [
   ['ff', 1],

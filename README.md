@@ -6,6 +6,12 @@ Walkman Player mô phỏng mười máy cassette Sony trên trình duyệt. Bạ
 
 **Cả mười máy dùng chung một trình phát nhạc.** Khi bạn chuyển từ WM-DD sang WM-50 giữa bài, trang giữ nguyên bài hát, thời gian và danh sách phát. Phần thay đổi là thân máy, vị trí phím, góc nhìn băng và bộ âm thanh cơ khí. Máy mới luôn hiện mặt trước. Nếu máy có công tắc PAUSE đang gài, công tắc vẫn có thể chặn phát.
 
+### Các thay đổi gần đây
+
+- **Trên điện thoại**, chạm giữa hai phím FF và REW của WM-2 sẽ giữ nguyên vị trí băng. Khi xoay ngang, menu **Add music** cuộn vào vùng nhìn thấy để bạn chọn tệp hoặc thư mục.
+- **Trên WebKit**, khi giữ FF, băng vẫn tua nếu trình duyệt ngừng cập nhật thời gian phát. WM-D3 và WM-D6C giữ vị trí khi bấm PAUSE ngay sau khi chọn đoạn. Đồng hồ Analog và VFD nhận tín hiệu từ tệp WAV 8 kHz mono hoặc stereo.
+- **Khi mở trực tiếp từ ổ đĩa**, bạn có thể [tạo gói âm thanh cho bài mẫu](#chay) để chỉnh riêng LEFT và RIGHT trên TPS-L2 và WM-3. Trang GitHub Pages dùng trực tiếp tệp M4A.
+
 ## Mục lục
 
 1. [Cách sử dụng](#su-dung)
@@ -29,7 +35,7 @@ Lần đầu mở trang, bạn sẽ thấy **WM-DD · Front**, đồng hồ **An
 
 Menu chọn máy xếp 10 mẫu theo năm ra mắt, từ **TPS-L2** đến **WM-100**. Khi mở hoặc tải lại trang, dấu chọn nằm ở **WM-DD**, dòng thứ tư.
 
-Trên **WM-2**, nhấn **FWD** có chấm xanh để phát nhạc. Vùng bấm của **FWD** và **STOP** bám theo góc nghiêng của phím. Hai nút tua **FF** và **REW** có vùng bấm tròn riêng, chừa khoảng trống ở giữa để tránh tua nhầm. Chọn **Back** có biểu tượng máy nằm ngang rồi bấm cửa sổ băng để phát hoặc dừng.
+Trên **WM-2**, nhấn **FWD** có chấm xanh để phát nhạc. Vùng bấm của **FWD** và **STOP** bám theo góc nghiêng của phím. Hai nút tua **FF** và **REW** có vùng bấm tròn riêng, với một dải trống giữa hai phím. Chạm vào dải này sẽ giữ nguyên vị trí băng và mặt máy. Chọn **Back** có biểu tượng máy nằm ngang rồi bấm cửa sổ băng để phát hoặc dừng.
 
 Trên màn hình cảm ứng, **WM-DD** chỉ làm nổi phím trong lúc chạm. Trên **WM-2**, hiệu ứng ôm theo hai đầu bo tròn của FWD và STOP, còn FF và REW có hiệu ứng hình tròn. Vùng nhận chạm vẫn rộng hơn phần được tô để bạn dễ bấm.
 
@@ -66,8 +72,17 @@ Mở [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Nhấn Ctrl+C trong Termi
 
 - Website là tập hợp tệp tĩnh. Python 3 trong ví dụ chỉ phục vụ tệp trên máy cá nhân. Không cần cơ sở dữ liệu, tài khoản nghe nhạc hay bước cài thư viện npm.
 - Giữ nguyên cấu trúc thư mục và chữ hoa, chữ thường trong đường dẫn. Chỉ sao chép mỗi HTML sẽ làm thiếu giao diện, mã điều khiển và âm thanh.
-- Khi mở trực tiếp `index.html` bằng `file://`, VU, VFD và đèn PEAK của bài mẫu dùng mức tín hiệu đã đo sẵn. Dùng Live Server hoặc HTTP để đo trực tiếp bài mẫu và nghe tiếng tua ngược. Nhạc thêm bằng **Add music** vẫn dùng Web Audio ở cả hai cách mở.
 - Node.js dùng để [kết xuất lại ảnh thân máy và đồ họa băng](#sua). Kho đã có sẵn các tệp này để chạy trình phát.
+
+### Mở trực tiếp index.html
+
+Nếu bạn vừa tải mã nguồn và muốn mở trực tiếp bằng cách nhấp đúp vào `index.html`, hãy chạy lệnh sau một lần trong thư mục dự án với Node.js để tạo gói âm thanh cho bài mẫu.
+
+```sh
+node tools/pack-local-demo.cjs
+```
+
+Giữ tệp `music/demo.local.js` vừa tạo để hai thanh âm lượng hoạt động độc lập, VU đo tín hiệu đang phát và REW có tiếng. Khi thiếu gói này, bài mẫu vẫn phát với âm lượng chung và dữ liệu VU đã đo sẵn. Bạn có thể bỏ qua bước này nếu dùng GitHub Pages, máy chủ HTTP hoặc chỉ nghe nhạc tự thêm qua **Add music**.
 
 <a id="luong"></a>
 ## 3. Luồng hoạt động và thứ tự nạp
@@ -205,7 +220,7 @@ Thanh VU vẫn là `input[type=range]`. `LiquidGlass.slider()` thêm chuyển đ
 
 `LiquidGlass.panel()` dùng chung cho chọn máy, VU, Playlist và Add music. `setupPanel()` đo kích thước nút và bảng đích. `morph()` tạo bốn hoạt ảnh đồng thời cho vỏ bảng, nội dung, nút gốc và nhãn nút. Vỏ lớn dần bằng `scale(sx, sy)`. Nội dung được bù tỷ lệ theo hai trục bằng `zoom / sx` và `zoom / sy`, đồng thời giảm mờ từ 8 px về 0. Bán kính cũng được bù theo từng trục để góc bo giữ dáng.
 
-Bảng thường mở trong 480 ms. Ở khoảng 69% hành trình, chiều cao đạt 101,6% rồi hạ về 100%, tạo nhịp nảy nhẹ. Add music dùng 360 ms và bỏ hai mốc chờ đầu. Trên màn hình rộng nó mở theo chiều ngang, ở chiều rộng tối đa 740 px nó tính thêm chỗ theo chiều dọc và cuộn trang nếu cần. Khi đóng, hoạt ảnh chạy ngược với tốc độ 1,35×. Đổi ý giữa chừng sẽ đảo chiều hoạt ảnh đang chạy.
+Bảng thường mở trong 480 ms. Ở khoảng 69% hành trình, chiều cao đạt 101,6% rồi hạ về 100%, tạo nhịp nảy nhẹ. Add music dùng 360 ms và bỏ hai mốc chờ đầu. Menu mở ngang khi màn hình rộng hơn 740 px và xếp dọc trên màn hình hẹp hơn. Cả hai cách đều cuộn trang nếu cần để giữ khoảng cách 14 px với mép màn hình. Khi đóng, hoạt ảnh chạy ngược với tốc độ 1,35×. Đổi ý giữa chừng sẽ đảo chiều hoạt ảnh đang chạy.
 
 `aria-expanded` báo trạng thái nút, `inert` ngăn bấm vào bảng đang đóng và `hidden` ẩn hẳn khi kết thúc. Bấm ngoài bảng, Escape hoặc bấm vùng trống trong bảng sẽ đóng. Nhãn VU sensitivity và số dB cũng được tính là vùng trống. Thao tác kéo bắt đầu trên một điều khiển được ghi nhớ để khi thả ra ngoài điều khiển không vô tình đóng bảng.
 
@@ -226,7 +241,9 @@ Khi hệ thống bật **Reduce Motion**, mã bỏ qua chuyển động lò xo v
 
 ### Bài mẫu và tệp do bạn chọn
 
-Tên bài **Complicated Heart**, nghệ sĩ, album và số **1** trên nút playlist có sẵn trong [index.html](index.html). Khi khởi động, [demo.js](demo.js) dùng các thông tin này để tạo mục đầu tiên trong playlist rồi gán [tệp M4A](music/complicated-heart.m4a) trực tiếp cho trình phát. Bạn có thể mở playlist hoặc nhấn PLAY ngay cả khi mạng chậm.
+Tên bài **Complicated Heart**, nghệ sĩ, album và số **1** trên nút playlist có sẵn trong [index.html](index.html). Khi khởi động, [demo.js](demo.js) dùng các thông tin này để tạo mục đầu tiên trong playlist. Qua HTTP, trình phát đọc trực tiếp [tệp M4A](music/complicated-heart.m4a). Bạn có thể mở playlist hoặc nhấn PLAY ngay cả khi mạng chậm.
+
+Khi mở trực tiếp từ ổ đĩa, trình duyệt có thể chặn Web Audio đọc nhạc từ đường dẫn `file://`. [Công cụ đóng gói](tools/pack-local-demo.cjs) lưu dữ liệu M4A dưới dạng Base64 trong `music/demo.local.js`. Tệp này chiếm khoảng 9,5 MB cho bài mẫu hiện tại và được bỏ qua khi dùng Git. Trình phát đọc tệp ở chế độ mở trực tiếp rồi tạo một `Blob` trong bộ nhớ, giống nguồn nhạc thêm bằng **Add music**. Bấm STOP hoặc thêm bài khác trong lúc chuẩn bị sẽ hủy yêu cầu phát đang chờ.
 
 Trình duyệt tự tải nhạc ngầm theo `preload="auto"`. Tùy kết nối và chế độ tiết kiệm dữ liệu, bạn có thể phải đợi một chút để nghe tiếng sau khi nhấn PLAY. Thời lượng hiện khi trình duyệt đọc được thông tin âm thanh. Khi tua ngược có tiếng qua HTTP, trình phát mới yêu cầu toàn bộ dữ liệu để giải mã và đảo mẫu âm thanh.
 
@@ -237,6 +254,8 @@ Khi bạn thêm nhạc, các bước sau diễn ra trong [player.js](player.js).
 3. **Thay bài mẫu.** Nếu không có tệp hợp lệ, menu báo lỗi và giữ bài mẫu. Khi có tệp phù hợp, `demoDownload.abort()` hủy yêu cầu tải dữ liệu tua ngược nếu có. Đổi nguồn âm thanh sẽ dừng tải bài mẫu. Nếu danh sách chỉ chứa demo, mã bỏ demo rồi thêm các bài mới. Những lần nhập tiếp theo nối vào cuối danh sách.
 4. **Quét thẻ.** Tối đa ba tác vụ đọc song song. Thanh tiến trình tính theo số tệp đã xử lý chia tổng số tệp, làm tròn xuống phần trăm nguyên. Ví dụ đã xử lý 3/4 tệp sẽ hiện 75% dù tệp cuối lớn hơn ba tệp đầu cộng lại. Đây là tiến độ đọc tại máy.
 5. **Mở bài.** `load()` tạo một địa chỉ tạm bằng `URL.createObjectURL()` nếu nguồn là tệp. Khi đổi bài, trang thu hồi địa chỉ `blob:` cũ, bỏ bộ đệm âm thanh đảo ngược và đặt lại góc khởi động của băng.
+
+Trên WebKit của Apple, tệp WAV 8 kHz có thể phát mà không đưa tín hiệu đến bộ đo. Khi chọn bài, `playableWave()` nhờ trình duyệt chuyển tạm âm thanh mono hoặc stereo sang WAV 32 kHz trong bộ nhớ. Tên bài và thông tin thẻ vẫn lấy từ tệp gốc. Nếu bạn đổi bài trong lúc chuyển, kết quả cũ sẽ được bỏ qua.
 
 ### Cách đọc tên bài, ca sĩ và album
 
@@ -277,7 +296,7 @@ Khi xóa bài đang chọn, trang chọn bài ở cùng vị trí mới hoặc b
 - `startWithClick()` gài phím và phát WAV. Băng quay ngay trong khoảng chờ nhờ `spinUp()`. Khi nhận `ended` của âm phím, hàm `finish()` mới gọi `play()`. Nếu WAV lỗi, bị từ chối phát hoặc không kết thúc sau 2,5 giây, mã có đường dự phòng để tiếp tục.
 - STOP hủy lần khởi động đang chờ, kết thúc tua và gọi `audio.pause()`. Không đặt `currentTime` về 0. Hiệu ứng nhấn STOP giữ khoảng 180 ms để chạm nhanh trên trackpad vẫn nhìn thấy.
 - Chọn bài trực tiếp trong danh sách hoặc chuyển tự động ở cuối bài đi qua `load(i, true)`. Đường này gọi `play()` trực tiếp vì người dùng không bấm phím cơ.
-- Nhạc và đoạn WAV đều có `volume = 1`. Âm lượng nghe thực tế còn phụ thuộc bản ghi và âm lượng thiết bị. Các WAV đã xử lý sẵn theo mức FX 100% của phiên bản có thanh điều chỉnh. Đổi độ nhạy VU không đổi âm lượng.
+- Tiếng phím luôn dùng `volume = 1`. Nhạc qua Web Audio có bộ chỉnh âm lượng riêng. Âm lượng nghe thực tế còn phụ thuộc bản ghi và âm lượng thiết bị. Các WAV đã xử lý sẵn theo mức FX 100% của phiên bản có thanh điều chỉnh. Đổi độ nhạy VU không đổi âm lượng.
 
 ### Chọn vị trí trước lần phát đầu tiên
 
@@ -302,7 +321,7 @@ Nhấn STOP trong khoảng chờ sẽ nhả phím ngay và hủy hẹn giờ. Đ
 
 | Tình huống | Cách xử lý |
 | --- | --- |
-| FF khi đang phát | Trình duyệt phát ở `audio.playbackRate = 10`. Khả năng nghe tiếng ở tốc độ cao tùy trình duyệt. |
+| FF khi đang phát | Trình phát tạm tắt tính năng giữ cao độ khi tua 10× để WebKit tiếp tục phát. Nếu bộ giải mã bị chậm hơn nửa giây thao tác tua, băng tiếp tục tua theo thời gian thực, có thể không có tiếng cho đến khi nhả phím. |
 | REW khi đang phát | Tạm dừng nguồn chính. `reverseSound()` giải mã bài, đảo thứ tự mẫu trong từng kênh rồi phát bộ đệm đảo với tốc độ 10×. |
 | FF hoặc REW khi đang dừng | Di chuyển vị trí mà không cần phát bài. |
 | Kết thúc tua | `releaseWind()` dọn bộ hẹn giờ, dừng nguồn đảo, trả tốc độ về 1 và xét trạng thái trước khi tua cùng công tắc PAUSE. |
@@ -371,11 +390,11 @@ Cả mười máy dùng chung r = 174, R = 268 và khoảng cách hai trục 542
 | [vfd.js](vu/vfd.js) | Dựng thang số, ký hiệu và hai hàng ô sáng bằng mã. Mỗi hàng có 25 ô. Vì thế không cần tệp ảnh chụp màn hình VFD. |
 | [styles.css](vu/styles.css) | Định dạng mặt đồng hồ, vị trí kim, màu nền VFD, ô đang sáng và vùng sáng giữ đỉnh. |
 | [meters.js](vu/meters.js) | Khởi tạo Web Audio, lấy mẫu hai kênh, tính độ lệch kim, đỉnh tín hiệu và cập nhật đồng hồ, VFD cùng đèn trên máy. |
-| [demo-levels.js](vu/demo-levels.js) | Chỉ tải khi mở trực tiếp bằng `file://`. Mỗi 10 ms lưu mức trung bình trị tuyệt đối và mức đỉnh của từng kênh trái, phải. Trình phát đọc theo vị trí bài mẫu, kể cả sau khi tua. |
+| [demo-levels.js](vu/demo-levels.js) | Dữ liệu dự phòng khi mở trực tiếp mà thiếu gói âm thanh. Mỗi 10 ms lưu mức trung bình trị tuyệt đối và mức đỉnh của từng kênh trái, phải. |
 
 ### Tín hiệu đi đâu?
 
-Sơ đồ dưới đây áp dụng cho nhạc thêm bằng **Add music** và cho bài mẫu khi chạy qua Live Server hoặc GitHub Pages. Riêng khi mở `index.html` bằng `file://`, trình phát đọc mức tín hiệu đã đo của bài mẫu theo thời gian phát.
+Bài mẫu qua HTTP, bài mẫu đã đóng gói trên máy và nhạc thêm bằng **Add music** đều dùng chung đường tín hiệu sau.
 
 ```text
 Nhạc hoặc nguồn đảo khi REW → vuBus → tách kênh trái và phải
@@ -386,7 +405,9 @@ Nhạc hoặc nguồn đảo khi REW → vuBus → tách kênh trái và phải
 
 **Âm lượng WM-D6C.** Đèn PEAK trên thân máy đo tín hiệu trước thanh HEADPHONE VOLUME. Khi nhạc chạy ở mức âm lượng 0, tai nghe im tiếng nhưng đèn vẫn nhảy theo bài hát. Đồng hồ Analog và VFD bên ngoài đo tín hiệu sau thanh âm lượng. Khi đổi sang máy khác, `syncStereoVolume()` ngắt nhánh đo riêng của WM-D6C.
 
-**Âm lượng TPS-L2 và WM-3.** Hai thanh LEFT và RIGHT điều chỉnh riêng từng kênh từ 0 đến 10. `syncStereoVolume()` chia giá trị cho 10 rồi thay đổi hệ số của `levelGain` với hằng số thời gian 8 ms. Hạ một bên sẽ giảm cả tiếng lẫn mức đo bên đó. Khi chuyển máy khác, cả hai kênh trở về hệ số 1.
+**Âm lượng TPS-L2 và WM-3.** Hai thanh LEFT và RIGHT điều chỉnh riêng từng kênh từ 0 đến 10. `syncStereoVolume()` chia giá trị cho 10 rồi thay đổi hệ số của `levelGain` với hằng số thời gian 8 ms. Hạ một bên sẽ giảm cả tiếng lẫn mức đo bên đó. Khi chuyển máy, trình phát áp dụng mức âm lượng của máy vừa chọn.
+
+**Khi thiếu gói âm thanh trên máy.** Nếu mở bằng `file://` mà thiếu `music/demo.local.js`, trình phát dùng tệp M4A và số đo VU có sẵn. Lúc này bài mẫu chỉ có một mức âm lượng chung, bằng trung bình LEFT và RIGHT trên TPS-L2 và WM-3. Chạy `node tools/pack-local-demo.cjs` rồi tải lại trang để khôi phục hai kênh.
 
 `startVU()` tạo đường âm thanh khi cần rồi dùng lại. Mỗi kênh có bộ đệm 4.096 mẫu. `renderVU()` ước tính số mẫu mới theo thời gian giữa hai khung hình và tần số lấy mẫu, chia thành nhóm tối đa 128 mẫu. Tiếng phím được phát bằng các đối tượng Audio riêng, ngoài đường đo nhạc.
 
@@ -465,7 +486,7 @@ Hai máy có hai biến trạng thái riêng trong từng lần gọi `makeRecor
 | Nhấn STOP khi PAUSE đang gài | PLAY nhả, PAUSE giữ nguyên. Gạt PAUSE về phải sau đó không tự phát nhạc. |
 | Gạt PAUSE sang phải khi PLAY còn gài | Phát tiếp từ vị trí đang giữ. Nếu đang tạm ngưng tua, thao tác tua được tiếp tục. |
 
-Có thể bấm hoặc kéo công tắc. Mã giữ con trỏ, bỏ qua chuyển động nhỏ dưới 3 px và chọn nấc gần hơn khi thả.
+Có thể bấm hoặc kéo công tắc. Mã giữ con trỏ, bỏ qua chuyển động nhỏ dưới 3 px và chọn nấc gần hơn khi thả. Trên WebKit, khi bấm PAUSE sau khi chọn vị trí và nhấn PLAY, bộ điều khiển ghi lại thời điểm ngay khi bấm để giữ băng ở đúng chỗ. Thao tác này bỏ qua các lệnh tua và yêu cầu chuyển vị trí còn đang xử lý.
 
 **TAPE COUNTER** đếm vòng cuộn thu mô phỏng, không tính số giây. `turns()` suy ra số vòng từ vị trí bài và bán kính cuộn. `paint()` hiển thị ba trống số trong khoảng 000–999. Hàng đơn vị di chuyển liên tục, các hàng cao hơn bắt đầu chuyển ở phần cuối chu kỳ 9 sang 0. Nút reset nằm bên phải chữ số cuối trên D3 và phía dưới trên D6C. Reset ghi mốc vòng hiện tại vào `origin`, cho ba trống về 000 với thời gian hơi lệch nhau và không đổi vị trí nhạc. Tua ngược qua mốc 000 có thể đưa số về 999. Khi đổi bài, mốc được khởi tạo lại.
 
@@ -519,7 +540,7 @@ Khi kiểm tra, hãy so sánh các vùng sơn trống ở hai mặt trong cùng 
 | Nhu cầu | Nơi bắt đầu và các phần cần kiểm tra |
 | --- | --- |
 | Đổi tên thẻ trình duyệt hoặc dòng cuối trang | Sửa `<title>` hoặc `<footer>` trong `index.html`. |
-| Đổi bài mẫu | Đặt tệp mới trong `music/`, cập nhật đường dẫn trong `demo.js` và thông tin bài trong `index.html`. Để cập nhật VU cho `file://`, chạy [công cụ đo](tools/measure-demo.swift) trên macOS từ thư mục gốc bằng `swift tools/measure-demo.swift music/complicated-heart.m4a` với đường dẫn mới. |
+| Đổi bài mẫu | Thay tệp M4A, cập nhật thông tin trong `index.html`, chạy `node tools/pack-local-demo.cjs` để tạo lại gói mở trực tiếp. Nếu đổi tên tệp, sửa cả đường dẫn trong `demo.js` và `tools/pack-local-demo.cjs`. Cập nhật mức VU dự phòng bằng [công cụ đo](tools/measure-demo.swift) trên macOS với lệnh `swift tools/measure-demo.swift music/complicated-heart.m4a` và đường dẫn tương ứng. |
 | Đổi máy mặc định | Trong [controls.js](controls.js), danh sách được sắp theo `year` rồi tìm WM-DD theo tên. Mặt máy WM-DD có sẵn trong DOM. Cần đồng bộ thân máy, biểu tượng, tên, `modelIndex` và âm phím. Chỉ đổi chỉ số sẽ làm trạng thái khác hình đang hiện. |
 | Sắp xếp menu máy | Sửa thứ tự trong `models` ở `controls.js`, chú ý máy đang gắn lúc khởi động. Giữ thứ tự phụ thuộc script trong HTML. |
 | Đổi vị trí nút hoặc kích thước một máy | Mở `styles.css` của máy đó. Kiểm tra vùng bấm thật lẫn hình phím ở cả hai mặt. |
@@ -550,9 +571,13 @@ Trang công khai lấy mã từ nhánh `main` của kho liên kết ở đầu t
 - [ ] Mở phiên mới qua HTTP, kiểm tra WM-DD, Front, bài mẫu, Analog và −7 dB.
 - [ ] Mở trực tiếp `index.html`, phát bài mẫu, thử Analog và VFD, tua, dừng rồi thêm nhạc riêng. Kiểm tra kim trở về vị trí nghỉ khi dừng và tiếp tục chạy khi phát bài mới.
 - [ ] Trên Safari iPhone, tải lại trang và kéo bài mẫu đến 02:04 trước lần nhấn PLAY đầu tiên. Xác nhận tiếng nhạc đúng đoạn, thời gian tăng qua 02:05 và trạng thái chuyển từ Starting sang Playing. Thử thêm một lần bằng cửa sổ băng sau khi tải lại.
+- [ ] Khi mở trực tiếp, hạ âm lượng bài mẫu về 0 trên WM-D6C, WM-3 và TPS-L2. Kiểm tra đầu ra tắt tiếng, PEAK của WM-D6C vẫn nhảy và đổi máy hoặc thêm bài mới khôi phục đúng mức âm lượng.
+- [ ] Trên WM-3 và TPS-L2, thử LEFT/RIGHT ở 0/10, 10/0 và 0/0 với bài mẫu khi mở từ ổ đĩa và qua HTTP. Kiểm tra riêng âm thanh và kim mỗi bên.
+- [ ] Trên WebKit, kiểm tra WAV 8 kHz ở cả Analog và VFD. Chờ phát ổn định rồi giữ FF hai giây. Thả phím và kiểm tra tốc độ trở về 1×.
+- [ ] Mở Add music tại 844 × 390 và kiểm tra cả viền dưới của menu.
 - [ ] Nhấn PLAY rồi STOP ngay trong tiếng phím. Nhạc không được tự bật sau khi đã dừng.
 - [ ] Thử lần lượt TPS-L2 → WM-2 → WM-3 → WM-DD → WM-F5 → WM-20 → WM-D6C → WM-50 → WM-D3 → WM-100. Đổi mặt, bấm cửa sổ và thử cả hai hướng tua trên mỗi máy.
-- [ ] Trên WM-2, thử bấm vào tâm và sát mép FWD, STOP, FF và REW bằng chuột và màn hình cảm ứng. Bấm giữa FF và REW không được kích hoạt tua. Kiểm tra biểu tượng Back nằm ngang và thử phát qua cửa sổ băng ở mặt sau.
+- [ ] Trên WM-2, thử bấm vào tâm và sát mép FWD, STOP, FF và REW bằng chuột và màn hình cảm ứng. Chạm giữa FF và REW ở 390 × 844 phải giữ nguyên mặt máy và vị trí băng. Kiểm tra biểu tượng Back nằm ngang và thử phát qua cửa sổ băng ở mặt sau.
 - [ ] Trên điện thoại, nhấn rồi nhả STOP trên WM-DD và WM-2. Kiểm tra vùng sáng biến mất khi nhấc tay. Trên WM-2, hiệu ứng phải nằm trong hốc từng phím.
 - [ ] Kiểm tra băng ở đầu, giữa và cuối bài. Ở giữa bài hai cuộn có bán kính bằng nhau. Quan sát cả kim khi băng đang quay, sau khi đổi máy và khi trở về từ thẻ khác.
 - [ ] Thử STOP/EJECT ở cạnh WM-3 và trên bảng. Kéo từng kênh âm lượng, đổi máy và kiểm tra lại âm thanh hai bên.
@@ -560,6 +585,7 @@ Trang công khai lấy mã từ nhánh `main` của kho liên kết ở đầu t
 - [ ] Mở bảng phím WM-D6C, kéo HEADPHONE VOLUME từ 10 về 0 và kiểm tra nhãn QUARTZ vẫn hiện trọn vẹn.
 - [ ] Khi thu bảng WM-D6C, thử PAUSE và STOP/EJECT ở mép máy. Gài PAUSE ở mặt trước rồi nhả trên bảng và thử chiều ngược lại. Các thao tác này phải giữ nguyên mặt máy.
 - [ ] Thử công tắc PAUSE và reset trên D3, D6C. Thử STOP lần hai, cửa sổ, nắp và PEAK/OFF/BATT trên D6C.
+- [ ] Với WM-D6C trên WebKit, chọn vị trí 00:52 trước khi phát, bấm PAUSE ngay sau khi nhạc bắt đầu. Kiểm tra bộ đếm và thanh thời gian giữ nguyên đến khi nhả PAUSE.
 - [ ] Nhập nhiều tệp và thư mục con, thử bài có và thiếu thẻ. Kiểm tra demo được bỏ, danh sách sắp xếp đúng và bài đang nghe không phát lại khi kéo.
 - [ ] Thử Liquid Glass bằng bấm nhanh, bấm rồi kéo ngay, đổi hướng, lăn chuột và vuốt ngang trước lần bấm đầu. Kiểm tra vuốt dọc vẫn cuộn trang.
 - [ ] Thử màn hình hẹp, hai giao diện sáng/tối và chế độ giảm chuyển động. Kiểm tra các menu không tràn mép, Escape và bấm ngoài đóng được bảng.
@@ -569,7 +595,7 @@ Trang công khai lấy mã từ nhánh `main` của kho liên kết ở đầu t
 | Hiện tượng | Kiểm tra đầu tiên |
 | --- | --- |
 | Có khung trang nhưng thiếu máy hoặc nút | Mở Console tìm lỗi đầu tiên. Trong Network, kiểm tra đường dẫn, phân biệt chữ hoa/thường và tài nguyên báo 404. |
-| Bài mẫu có tiếng nhưng VU đứng yên | Với `file://`, kiểm tra `vu/demo-levels.js` có đúng với bài mẫu. Với HTTP, bấm PLAY và tìm cảnh báo `VU unavailable`. |
+| Bài mẫu có tiếng nhưng VU đứng yên hoặc hai kênh cùng đổi âm lượng | Khi mở trực tiếp, tạo lại `music/demo.local.js` bằng `node tools/pack-local-demo.cjs` rồi tải lại trang. Qua HTTP, bấm PLAY và tìm cảnh báo `VU unavailable`. |
 | Thêm được tệp nhưng không phát được | Kiểm tra codec và thử một tệp khác. Bộ lọc nhận tên tệp không bảo đảm bộ giải mã của trình duyệt hỗ trợ. |
 | Tên trong playlist khác tên đang hiển thị | So tên tệp với thẻ tiêu đề. Kiểm tra thẻ artist, albumartist và album nếu thiếu dòng. |
 | Đổi SVG nhưng hình băng chưa đổi | Tạo lại `artwork.js`, kiểm tra đường dẫn phiên bản và tải lại trang. |

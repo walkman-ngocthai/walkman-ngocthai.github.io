@@ -26,7 +26,7 @@ function chooseView(back) {
   $('.backcase').setAttribute('aria-hidden', String(!back));
 }
 deck.addEventListener('click', (event) => {
-  if (event.defaultPrevented || event.target.closest('button')) return;
+  if (event.defaultPrevented || event.target.closest('button, .transport')) return;
   const back = stage.classList.contains('rear');
   const surface = back ? $('.backcase') : $('.original');
   const rect = surface.getBoundingClientRect();

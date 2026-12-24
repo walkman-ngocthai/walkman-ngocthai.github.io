@@ -352,18 +352,20 @@ const LiquidGlass = (() => {
       animations[0].onfinish = finish;
     }
     function positionMenu() {
-      const anchor = button.parentElement;
+      const anchor = button.parentElement, bounds = anchor.getBoundingClientRect();
+      // The wide menu is centred on the button, even on short landscape screens.
+      const height = panel.offsetHeight;
+      const top = bounds.top + (narrow.matches ? 0 : (bounds.height - height) / 2);
+      const bottom = top + height;
       if (narrow.matches) {
-        const bottom = anchor.getBoundingClientRect().top + panel.offsetHeight;
         const extra = Math.max(0, bottom + 48 - anchor.closest('main').getBoundingClientRect().bottom);
         document.body.style.setProperty('--menu-space', extra + 'px');
-        if (bottom + 14 > window.innerHeight) {
-          window.scrollBy({top: bottom + 14 - window.innerHeight,
-            behavior: reducedMotion.matches ? 'instant' : 'smooth'});
-        }
       } else {
         document.body.style.removeProperty('--menu-space');
       }
+      const overflow = bottom + 14 - window.innerHeight;
+      const delta = top < 14 ? top - 14 : Math.max(0, overflow);
+      if (delta) window.scrollBy({top: delta, behavior: reducedMotion.matches ? 'instant' : 'smooth'});
     }
     // Keep the menu centred on the trigger until it reaches the playlist.
     const modelPanel = panel.id === 'modelPanel';
