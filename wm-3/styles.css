@@ -61,8 +61,10 @@ body.wm3 .original::after {
 }
 .wm3-lid, .wm3-cover { position:absolute; inset:0; }
 .wm3-cover {
-  -webkit-mask:url(cover-mask.svg) center/100% 100% no-repeat;
-  mask:url(cover-mask.svg) center/100% 100% no-repeat;
+  /* Inline cover-mask.svg so file:// can paint the lid without a cross-origin mask request. */
+  --lid-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 1000' preserveAspectRatio='none'%3E%3Cpath fill='white' fill-rule='evenodd' d='M0 185H525V1000H0Z M142 342H304Q321 342 321 359V805Q321 822 304 822H142Q126 822 126 805V359Q126 342 142 342Z'/%3E%3C/svg%3E");
+  -webkit-mask:var(--lid-mask) center/100% 100% no-repeat;
+  mask:var(--lid-mask) center/100% 100% no-repeat;
 }
 .wm3-lid { transform-origin:left 59%; }
 body.wm3 .machine #wm3Door, body.wm3 main:not(.rear) .machine #tapeKey {
