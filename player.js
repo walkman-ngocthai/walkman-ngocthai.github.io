@@ -280,6 +280,7 @@ function play() {
   if (recorder.paused) { label('Paused'); return; }
   if (preparingTrack) { preparingTrack.start = true; label('Starting'); return; }
   startVU();
+  prepareStopSound();
   let current = url;
   prepareFirstSeek();
   audio.play().catch((e) => {
@@ -315,6 +316,8 @@ function clearAutoStop() {
 function reachTapeEnd() {
   clearQueuedSeek();
   if (autoStop) return;
+  // Give a failed preload another chance during the latch delay.
+  prepareStopSound();
   const button = wind?.button;
   const playing = wind ? wind.playing : true;
   releaseWind(false);
@@ -323,7 +326,7 @@ function reachTapeEnd() {
     button.ariaPressed = 'true';
     machine.classList.add('winding');
   }
-  autoStop = { button, playing, timer: setTimeout(stopMusic, 2000) };
+  autoStop = { button, playing, timer: setTimeout(() => stopMusic(true), 2000) };
   label(audio.currentTime === 0 ? 'Start of tape' : 'End of tape');
   syncMechanism();
   update();
@@ -568,6 +571,43 @@ const wm20Sounds = makeKeySounds({
 });
 let keySounds = ddSounds;
 
+// A timer cannot reliably start a separate media element on mobile.
+// Decode the active key once and reuse the audio context unlocked by playback.
+const stopBuffers = new WeakMap();
+let localStopFiles;
+async function prepareStopSound() {
+  const clip = keySounds.stop;
+  const src = location.protocol === 'file:' ? localStopFiles?.[clip.getAttribute('src')] : clip.src;
+  if (!src) return;
+  try {
+    context ||= new AudioContext();
+    if (context.state !== 'running') context.resume().catch(() => {});
+    if (stopBuffers.has(clip)) return;
+    stopBuffers.set(clip, null);
+    const response = await fetch(src, { cache: 'force-cache' });
+    if (!response.ok) throw new Error('STOP sound unavailable');
+    stopBuffers.set(clip, await context.decodeAudioData(await response.arrayBuffer()));
+  } catch {
+    // Keep the normal button sound available and retry on the next transport action.
+    stopBuffers.delete(clip);
+  }
+}
+
+function playAutoStopSound() {
+  const buffer = stopBuffers.get(keySounds.stop);
+  if (buffer && context.state === 'running') {
+    try {
+      const source = context.createBufferSource();
+      source.buffer = buffer;
+      // Mechanical sounds bypass headphone gain, VU and PEAK.
+      source.connect(context.destination);
+      source.start();
+      return;
+    } catch { /* Fall back to the ordinary button sound. */ }
+  }
+  clickSound('stop');
+}
+
 function clickSound(action) {
   const clip = keySounds[action];
   clip.currentTime = 0;
@@ -584,6 +624,7 @@ function cancelStart() {
   syncMechanism();
 }
 function startWithClick() {
+  prepareStopSound();
   if (recorder.active) recorder.setPlay(true);
   if (recorder.paused) {
     clickSound('play');
@@ -635,13 +676,14 @@ function pressPlay() {
   }
   startWithClick();
 }
-function stopMusic() {
+function stopMusic(automatic = false) {
   if (!transportActive()) return;
   if (preparingTrack) preparingTrack.start = false;
   clearAutoStop();
   if (recorder.active) recorder.setPlay(false);
   cancelStart();
-  clickSound('stop');
+  if (automatic) playAutoStopSound();
+  else clickSound('stop');
   if (index < 0 || audio.error) return;
   releaseWind(false);
   audio.pause();
@@ -754,6 +796,7 @@ function beginWind(button, direction) {
     label('Stopped');
   }
   if (index < 0 || !Number.isFinite(audio.duration) || audio.error) return;
+  prepareStopSound();
   const playing = wind ? wind.playing : recorder.active ? recorder.playing : !audio.paused;
   if (wind?.button === button) {
     releaseWind();
@@ -826,6 +869,8 @@ for (const [id, dir] of [
     held = beginWind(button, dir);
   };
   button.onpointerup = () => {
+    // Touch input can unlock Web Audio on release instead of pointerdown.
+    if (held && context && context.state !== 'running') prepareStopSound();
     if (held && wind === held && performance.now() - held.start >= 260) releaseWind();
     held = null;
   };

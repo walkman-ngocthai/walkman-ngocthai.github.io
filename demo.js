@@ -22,8 +22,9 @@ async function readLocalDemo(track) {
       script.onload = script.onerror = resolve;
       document.head.append(script);
     });
-    if (demoTrack !== track) return null;
     const pack = script.localDemo;
+    localStopFiles = pack?.stops;
+    if (demoTrack !== track) return null;
     if (pack?.src === track.src) {
       let bytes;
       if (Uint8Array.fromBase64) {

@@ -113,6 +113,7 @@ function swapModel(index) {
   const current = models[modelIndex];
   const model = current.name;
   keySounds = current.sounds;
+  if (transportActive()) prepareStopSound();
   if (wind?.suspended) releaseWind(false);
   $('.side-toggle')?.setAttribute('aria-expanded', 'false');
   old.body.append($('.original'), $('.backcase'));

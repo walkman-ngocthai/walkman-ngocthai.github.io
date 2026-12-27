@@ -243,7 +243,7 @@ Khi hệ thống bật **Reduce Motion**, mã bỏ qua chuyển động lò xo v
 
 Tên bài **Complicated Heart**, nghệ sĩ, album và số **1** trên nút playlist có sẵn trong [index.html](index.html). Khi khởi động, [demo.js](demo.js) dùng các thông tin này để tạo mục đầu tiên trong playlist. Qua HTTP, trình phát đọc trực tiếp [tệp M4A](music/complicated-heart.m4a). Bạn có thể mở playlist hoặc nhấn PLAY ngay cả khi mạng chậm.
 
-Khi mở trực tiếp từ ổ đĩa, trình duyệt có thể chặn Web Audio đọc nhạc từ đường dẫn `file://`. [Công cụ đóng gói](tools/pack-local-demo.cjs) lưu dữ liệu M4A dưới dạng Base64 trong `music/demo.local.js`. Tệp này chiếm khoảng 9,5 MB cho bài mẫu hiện tại và được bỏ qua khi dùng Git. Trình phát đọc tệp ở chế độ mở trực tiếp rồi tạo một `Blob` trong bộ nhớ, giống nguồn nhạc thêm bằng **Add music**. Bấm STOP hoặc thêm bài khác trong lúc chuẩn bị sẽ hủy yêu cầu phát đang chờ.
+Khi mở trực tiếp từ ổ đĩa, trình duyệt có thể chặn Web Audio đọc tệp từ đường dẫn `file://`. [Công cụ đóng gói](tools/pack-local-demo.cjs) lưu bài mẫu M4A và các tệp `stop.wav` vào `music/demo.local.js`. Gói hiện có dung lượng khoảng 9,7 MB và được bỏ qua khi dùng Git. Nếu đang dùng gói cũ hoặc vừa thay tiếng STOP, chạy lại `node tools/pack-local-demo.cjs`. Trình phát tạo một `Blob` cho bài mẫu, giống nguồn nhạc thêm bằng **Add music**. Bấm STOP hoặc thêm bài khác trong lúc chuẩn bị sẽ hủy yêu cầu phát đang chờ.
 
 Trình duyệt tự tải nhạc ngầm theo `preload="auto"`. Tùy kết nối và chế độ tiết kiệm dữ liệu, bạn có thể phải đợi một chút để nghe tiếng sau khi nhấn PLAY. Thời lượng hiện khi trình duyệt đọc được thông tin âm thanh. Khi tua ngược có tiếng qua HTTP, trình phát mới yêu cầu toàn bộ dữ liệu để giải mã và đảo mẫu âm thanh.
 
@@ -312,6 +312,8 @@ Một số phiên bản WebKit có thể hiển thị đúng thời gian đã ch
 Mã thử đặt vị trí tối đa ba lần. Nếu sau 8 giây vẫn chưa xác nhận được, máy dừng và hiện **Unable to seek. Try again.** Hãy chọn lại vị trí rồi nhấn PLAY. Khi bài đã phát thành công, những lần kéo tiếp theo cập nhật trực tiếp thời gian phát.
 
 ### Auto Stop
+
+Trên điện thoại, trình duyệt có thể chặn tiếng phím nếu bộ hẹn giờ khởi động một phần tử âm thanh riêng. Khi phát hoặc tua, `prepareStopSound()` chuẩn bị tệp WAV của máy đang dùng. Đến lúc nhả phím, `playAutoStopSound()` dùng chung `AudioContext` với trình phát và đưa tiếng STOP thẳng ra loa hoặc tai nghe. Vì vậy, chỉnh âm lượng trên thân máy không làm thay đổi tiếng phím và tiếng phím không tác động lên VU hoặc PEAK.
 
 Khi phát hết bài cuối, tua nhanh đến cuối bài hoặc tua ngược về đầu bài, `reachTapeEnd()` dừng chuyển động ngay và giữ các phím đang gài trong khoảng 2 giây. Sau đó `stopMusic()` nhả phím và phát tiếng STOP của máy đang hiển thị. Khi chỉ tua từ trạng thái dừng, phím tua được giữ và nhả, PLAY vẫn ở vị trí nghỉ. Tua đến ranh giới bài không tự chuyển bài.
 
@@ -579,6 +581,7 @@ Trang công khai lấy mã từ nhánh `main` của kho liên kết ở đầu t
 - [ ] Thử lần lượt TPS-L2 → WM-2 → WM-3 → WM-DD → WM-F5 → WM-20 → WM-D6C → WM-50 → WM-D3 → WM-100. Đổi mặt, bấm cửa sổ và thử cả hai hướng tua trên mỗi máy.
 - [ ] Trên WM-2, thử bấm vào tâm và sát mép FWD, STOP, FF và REW bằng chuột và màn hình cảm ứng. Chạm giữa FF và REW ở 390 × 844 phải giữ nguyên mặt máy và vị trí băng. Kiểm tra biểu tượng Back nằm ngang và thử phát qua cửa sổ băng ở mặt sau.
 - [ ] Trên điện thoại, nhấn rồi nhả STOP trên WM-DD và WM-2. Kiểm tra vùng sáng biến mất khi nhấc tay. Trên WM-2, hiệu ứng phải nằm trong hốc từng phím.
+- [ ] Trên điện thoại, để hai bài phát liên tiếp. Kiểm tra máy chỉ phát một tiếng STOP khoảng 2 giây sau khi hết bài cuối. Thử tua đến hai đầu băng, đổi máy trong lúc chờ và bấm STOP sớm để kiểm tra tiếng phím không lặp lại.
 - [ ] Kiểm tra băng ở đầu, giữa và cuối bài. Ở giữa bài hai cuộn có bán kính bằng nhau. Quan sát cả kim khi băng đang quay, sau khi đổi máy và khi trở về từ thẻ khác.
 - [ ] Thử STOP/EJECT ở cạnh WM-3 và trên bảng. Kéo từng kênh âm lượng, đổi máy và kiểm tra lại âm thanh hai bên.
 - [ ] Mở và thu bảng WM-D6C trên điện thoại khi đang phát. Kiểm tra mũi tên không chạm VU và nhạc vẫn liên tục.
